@@ -4,6 +4,7 @@
   <meta charset="utf-8"/>
   <script src="../site-common.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="두 센서의 I2C 버스 경합과 뮤텍스를 이용한 해결 과정">
   <title>I2C 버스 Hang 트러블슈팅 — Dev.Embedded</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230ea5e9'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='system-ui' font-weight='800' font-size='14' fill='%23fff'%3E%3E_%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -104,6 +105,7 @@
   </header>
 
   <!-- Post Header -->
+  <main>
   <div class="post-header">
     <h1 data-ko="I2C 버스 Hang 현상 분석: MPU6050 + HMC5883L 동시 접근 트러블슈팅"
         data-en="I2C Bus Hang Analysis: MPU6050 + HMC5883L Concurrent Access Troubleshooting">I2C 버스 Hang 현상 분석: MPU6050 + HMC5883L 동시 접근 트러블슈팅</h1>
@@ -218,7 +220,7 @@
 
       <!-- 사진 첨부 예시 — src를 실제 이미지 경로로 변경하세요 -->
       <figure class="img-block">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/I2C_controller-target.svg/640px-I2C_controller-target.svg.png" alt="I2C Bus Architecture">
+        <img src="../images/i2c-bus.svg" alt="STM32 · I²C · MPU6050 · HMC5883L" width="680" height="182" style="height:auto;max-width:100%">
         <figcaption data-ko="I2C 버스 구조: Controller(STM32) → 2개 Target(MPU6050, HMC5883L)"
                     data-en="I2C Bus Architecture: Controller(STM32) → 2 Targets(MPU6050, HMC5883L)">I2C 버스 구조: Controller(STM32) → 2개 Target(MPU6050, HMC5883L)</figcaption>
       </figure>
@@ -374,6 +376,7 @@ bool Mag_Read(mag_data_t *data) {
   </div>
 
   <!-- Footer -->
+  </main>
   <footer class="post-footer">
     <a href="../blog.html">← Blog 목록</a>
     <span>© 2026 Dev.Embedded</span>

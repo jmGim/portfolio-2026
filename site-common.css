@@ -2,7 +2,7 @@
 :root { --muted: #64748b; }
 [data-theme="dark"] { color-scheme: dark; --muted: #8b9bb1; }
 
-body { word-break: keep-all; overflow-wrap: break-word; }
+body { word-break: keep-all; overflow-wrap: anywhere; }
 h1, h2, h3, h4, .post-title, .project-card-title { text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 :focus-visible { outline: 2px solid #0ea5e9; outline-offset: 3px; border-radius: 6px; }
@@ -34,8 +34,47 @@ p, li, dd { text-wrap: pretty; }
 .language-pending body { visibility: hidden; }
 
 /* 아주 좁은 화면: 상단바 버튼이 밀려나지 않게 */
-@media (max-width: 400px) {
+@media (max-width: 470px) {
   .topbar-back { margin-left: 0 !important; }
   .topbar:has(.topbar-back) .topbar-brand, .navbar .nav-home { display: none !important; }
   .topbar:has(.topbar-back) .site-controls { margin-left: auto !important; }
+}
+
+/* The title, language button and close button share the same header at every width. */
+.modal-header { flex: none; gap: 10px; }
+.modal-title { min-width: 0; flex: 1; line-height: 1.45; }
+.dialog-lang { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; min-width: 42px; min-height: 36px; font: 700 13px system-ui; cursor: pointer; }
+.modal-content { transition: transform .24s ease-out; }
+.modal-overlay, .modal-overlay.active { transition-duration: .24s, 0s; }
+.modal-overlay:not(.active) { transition-delay: 0s, .24s; }
+.modal-body { min-height: 0; overflow-anchor: none; scrollbar-gutter: stable; }
+.modal-body > *, .modal-hero > *, .post-card, .snippet-card, .skill-grid > *, .contact-wrap > * { min-width: 0; }
+.modal-body pre, .section pre, .snippet-code { max-width: 100%; word-break: normal; overflow-wrap: normal; }
+.modal-body p, .modal-body li { font-size: 15px; line-height: 1.8; }
+:lang(en) { word-break: normal; }
+:root { --cyan: #036e9b; --green: #087963; --muted: #526479; }
+:root[data-theme="dark"] { --cyan: #62cff8; --green: #52dcbc; --muted: #a5b5ca; }
+.lang-switch button.active, .tab-btn.active, .btn.primary, .brand-mark, .navbar-brand .icon, .tab-nav a.active .tab-num { background: #036e9b; color: white; }
+.topbar .site-controls, .navbar .site-controls { flex-shrink: 0; }
+@media (max-width: 560px) {
+  .navbar .nav-home { display: none !important; }
+  .navbar-inner { padding-inline: 14px; gap: 6px; }
+  .navbar-brand { font-size: 15px; }
+  .modal-header { padding: 18px 15px 12px; gap: 7px; }
+  .modal-title { font-size: 14px; }
+  .modal-body { padding: 14px 16px 28px; }
+  .modal-body > div:has(> div[style*="padding:14px"]) { grid-template-columns: minmax(0,1fr) !important; }
+  .main { padding-inline: 16px; }
+  .post-header, .post-content { padding-inline: 18px; }
+  .feed-header { flex-wrap: wrap; gap: 6px; }
+  .post-footer { flex-wrap: wrap; }
+  .tab-btn { white-space: nowrap; }
+}
+@media (max-height: 480px) {
+  .modal-content { max-height: 98dvh; }
+  .modal-header { padding-block: 12px 6px; }
+  .mobile-menu { max-height: calc(100dvh - 64px); overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay:not(.active) { transition-delay: 0s; }
 }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 182">
+<rect width="680" height="182" fill="#102337"/>
+<g fill="#183953" stroke="#5286a1" stroke-width="1.5"><rect x="20" y="51" width="150" height="80" rx="10"/><rect x="245" y="10" width="150" height="60" rx="10"/><rect x="465" y="10" width="170" height="60" rx="10"/></g>
+<g fill="none" stroke="#51d9cf" stroke-width="3"><path d="M170 80H200V104H650M300 70V104M530 70V104"/></g>
+<path fill="none" stroke="#8acbff" stroke-width="3" d="M170 113H185V146H650M340 70V146M570 70V146"/>
+<g fill="#51d9cf"><circle cx="300" cy="104" r="5"/><circle cx="530" cy="104" r="5"/></g>
+<g fill="#8acbff"><circle cx="340" cy="146" r="5"/><circle cx="570" cy="146" r="5"/></g>
+<g font-family="sans-serif" font-size="21" fill="white" text-anchor="middle"><text x="95" y="98">STM32</text><text x="320" y="48">MPU6050</text><text x="550" y="48">HMC5883L</text><text x="240" y="95" fill="#51d9cf">SCL</text><text x="240" y="137" fill="#8acbff">SDA</text></g></svg>

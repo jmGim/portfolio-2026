@@ -6,8 +6,9 @@
   var THEME_KEY = 'portfolio-theme';
   var changeListeners = [];
 
-  function readSetting(key) { try { return localStorage.getItem(key); } catch (err) { return null; } }
-  function writeSetting(key, value) { try { localStorage.setItem(key, value); } catch (err) { /* 저장 불가 환경에서는 현재 화면에만 적용 */ } }
+  var storageBlocked = false;
+  function readSetting(key) { try { return localStorage.getItem(key); } catch (err) { storageBlocked = true; return null; } }
+  function writeSetting(key, value) { try { localStorage.setItem(key, value); } catch (err) { storageBlocked = true; } }
   function normalizeLanguage(language) { return language === 'en' ? 'en' : 'ko'; }
 
   /* ?lang=en 링크로 들어오면 저장하고 주소에서는 제거 (이후 전환과 충돌 방지) */
@@ -19,10 +20,22 @@
     try { history.replaceState(history.state, '', pageUrl); } catch (err) { /* file:// */ }
   }
 
+  // Local copies can use separate storage for each file. Carry language across links there.
+  function updateLanguageLinks() {
+    if (location.protocol !== 'file:' && !storageBlocked) return;
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var target = new URL(link.href);
+      if (target.origin !== location.origin || target.protocol !== location.protocol ||
+          target.pathname === location.pathname || !target.pathname.endsWith('.html')) return;
+      target.searchParams.set('lang', currentLanguage);
+      link.href = target.href;
+    });
+  }
+  document.addEventListener('DOMContentLoaded', updateLanguageLinks);
   var systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
   function resolveTheme() { return readSetting(THEME_KEY) || (systemDarkQuery.matches ? 'dark' : 'light'); }
 
-  var currentLanguage = normalizeLanguage(requestedLanguage || readSetting(LANGUAGE_KEY));
+  var currentLanguage = normalizeLanguage(/^(ko|en)$/.test(requestedLanguage) ? requestedLanguage : readSetting(LANGUAGE_KEY));
   var currentTheme = resolveTheme();
 
   function applyRootAttributes() {
@@ -36,10 +49,12 @@
   }
 
   function notifyChange() {
-    applyRootAttributes();
     changeListeners.forEach(function (listener) { listener(currentLanguage, currentTheme); });
+    applyRootAttributes();
+    updateLanguageLinks();
   }
   function setLanguage(language) {
+    if (currentLanguage === normalizeLanguage(language)) return;
     currentLanguage = normalizeLanguage(language);
     writeSetting(LANGUAGE_KEY, currentLanguage);
     notifyChange();
@@ -74,20 +89,65 @@
 
   /* 언어를 바꾸면 글 길이가 달라지므로, 읽던 문단을 같은 높이에 붙잡아 둡니다. */
   function keepReadingPosition(selector, updateContent) {
-    if (window.scrollY < 80) { updateContent(); return; }
-    var candidates = Array.prototype.slice.call(document.querySelectorAll(selector));
-    var anchorIndex = candidates.findIndex(function (element) { return element.getBoundingClientRect().bottom > 130; });
-    var topBefore = anchorIndex < 0 ? 0 : candidates[anchorIndex].getBoundingClientRect().top;
+    var pane = document.querySelector('.modal-overlay.active .modal-body');
+    var scope = pane || document;
+    var query = pane ? 'h2, h3, p, li, pre, tr, .img-wrap' : selector;
+    var before = pane ? pane.scrollTop : window.scrollY;
+    if (before < (pane ? 2 : 80)) { updateContent(); return; }
+    var edge = pane ? pane.getBoundingClientRect().top + 8 : 126;
+    var blocks = Array.from(scope.querySelectorAll(query));
+    var index = blocks.findIndex(function (node) {
+      var rect = node.getBoundingClientRect();
+      return rect.height > 0 && rect.bottom > edge;
+    });
+    var offset = index < 0 ? 0 : blocks[index].getBoundingClientRect().top - edge;
     updateContent();
-    var anchorElement = document.querySelectorAll(selector)[anchorIndex];
-    if (anchorElement) window.scrollBy({ top: anchorElement.getBoundingClientRect().top - topBefore, behavior: 'instant' });
+    applyRootAttributes();
+    var anchor = scope.querySelectorAll(query)[index];
+    if (!anchor) return;
+    var delta = anchor.getBoundingClientRect().top - (pane ? pane.getBoundingClientRect().top + 8 : edge) - offset;
+    if (pane) pane.scrollTop += delta;
+    else window.scrollBy({ top: delta, behavior: 'instant' });
   }
+
+  // Stop a native smooth anchor jump on the first manual scrolling input.
+  var jumping = false;
+  var endTimer;
+  function finishJump() { jumping = false; clearTimeout(endTimer); }
+  function armEndTimer() {
+    if (!jumping) return;
+    clearTimeout(endTimer);
+    endTimer = setTimeout(finishJump, 220);
+  }
+  function interruptJump() {
+    if (!jumping) return;
+    finishJump();
+    window.scrollTo({ left: window.scrollX, top: window.scrollY, behavior: 'instant' });
+  }
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!event.target.closest('a[href^="#"]')) return;
+    jumping = true;
+    armEndTimer();
+  });
+  window.addEventListener('scroll', armEndTimer, { passive: true });
+  document.addEventListener('scrollend', finishJump);
+  window.addEventListener('wheel', interruptJump, { passive: true });
+  window.addEventListener('touchstart', interruptJump, { passive: true });
+  document.addEventListener('keydown', function (event) {
+    if (['Escape','PageUp','PageDown','ArrowDown','ArrowUp','Home','End',' '].includes(event.key)) interruptJump();
+  });
 
   /* 모달: 배경 스크롤 잠금(스크롤바 폭 보정), 포커스 이동·복귀, Tab 순환 */
   var dialogOpener = null;
   function openDialog(overlayElement) {
     if (overlayElement.classList.contains('active')) return;
+    updateLanguageLinks();
     dialogOpener = document.activeElement;
+    // A language change can rebuild the list while its dialog is open.
+    var opener = dialogOpener.closest('[data-modal-post]');
+    if (opener) overlayElement.dataset.opener = opener.dataset.modalPost;
+    overlayElement.inert = false;
     rootElement.style.setProperty('--scrollbar-gap', (window.innerWidth - rootElement.clientWidth) + 'px');
     rootElement.classList.add('dialog-open');
     overlayElement.classList.add('active');
@@ -98,6 +158,11 @@
     if (!overlayElement.classList.contains('active')) return;
     overlayElement.classList.remove('active');
     rootElement.classList.remove('dialog-open');
+    overlayElement.inert = true;
+    if (dialogOpener && !dialogOpener.isConnected && overlayElement.dataset.opener) {
+      dialogOpener = document.querySelector('[data-modal-post="' + overlayElement.dataset.opener + '"]');
+    }
+    delete overlayElement.dataset.opener;
     if (dialogOpener && dialogOpener.isConnected) dialogOpener.focus({ preventScroll: true });
     dialogOpener = null;
   }
@@ -105,7 +170,7 @@
     if (event.key !== 'Tab') return;
     var activeOverlay = document.querySelector('.modal-overlay.active');
     if (!activeOverlay) return;
-    var focusable = activeOverlay.querySelectorAll('button, a[href], [tabindex="0"]');
+    var focusable = Array.from(activeOverlay.querySelectorAll('button, a[href], [tabindex="0"]')).filter(function (el) { return el.getClientRects().length > 0; });
     var first = focusable[0], last = focusable[focusable.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -140,7 +205,24 @@
     refreshControls();
   }
 
+  // Keep the control outside the translated title and the scrolling article.
+  function mountDialogLanguage(header) {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'dialog-lang';
+    function refresh() {
+      button.textContent = currentLanguage === 'en' ? 'KO' : 'EN';
+      button.setAttribute('aria-label', currentLanguage === 'en' ? 'Read in Korean' : '영어로 읽기');
+    }
+    button.addEventListener('click', function () { setLanguage(currentLanguage === 'en' ? 'ko' : 'en'); });
+    header.insertBefore(button, header.querySelector('.modal-close'));
+    changeListeners.push(refresh);
+    refresh();
+  }
+
   window.Site = {
+    updateLanguageLinks: updateLanguageLinks,
+    mountDialogLanguage: mountDialogLanguage,
     getLanguage: function () { return currentLanguage; },
     getTheme: function () { return currentTheme; },
     setLanguage: setLanguage,

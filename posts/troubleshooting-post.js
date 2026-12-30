@@ -19,8 +19,8 @@
       if (isActive) {
         link.setAttribute('aria-current', 'true');
         // 좁은 화면에서 현재 탭이 가려지지 않도록 가로로만 이동
-        const centeredLeft = link.offsetLeft - tabContainer.offsetLeft - (tabContainer.clientWidth - link.offsetWidth) / 2;
-        tabContainer.scrollTo({ left: centeredLeft, behavior: 'smooth' });
+        const centeredLeft = tabContainer.scrollLeft + link.getBoundingClientRect().left - tabContainer.getBoundingClientRect().left - (tabContainer.clientWidth - link.offsetWidth) / 2;
+        tabContainer.scrollTo({ left: centeredLeft, behavior: 'instant' });
       } else {
         link.removeAttribute('aria-current');
       }
@@ -40,7 +40,7 @@
 
   function finishJumpSoon(delay) {
     clearTimeout(jumpTimer);
-    jumpTimer = setTimeout(() => { isJumping = false; }, delay);
+    jumpTimer = setTimeout(() => { isJumping = false; updateActiveSection(); }, delay);
   }
 
   tabLinks.forEach((link) => link.addEventListener('click', (event) => {
@@ -56,6 +56,12 @@
     isFrameRequested = true;
     requestAnimationFrame(updateActiveSection);
   }, { passive: true });
-  window.addEventListener('resize', updateActiveSection);
+  function refreshNavigation() {
+    activeSectionId = null;
+    updateActiveSection();
+  }
+  window.addEventListener('resize', refreshNavigation);
+  Site.onChange(() => requestAnimationFrame(refreshNavigation));
+  document.fonts.ready.then(refreshNavigation);
   updateActiveSection();
 })();

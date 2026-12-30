@@ -5,8 +5,8 @@
   <meta charset="utf-8" />
   <script src="site-common.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KJM — Embedded IoT Developer Portfolio</title>
-  <meta name="description" content="임베디드 S/W 개발자 김종민 포트폴리오 — STM32, ESP32, IoT Edge/Cloud 프로젝트" />
+  <title>김종민 | Embedded Linux & Firmware</title>
+  <meta name="description" content="김종민의 Linux 드라이버, 영상 SoC 진단, STM32 펌웨어 및 CAN 검증 프로젝트" />
   <!-- KJM 모노그램 파비콘 (SVG 인라인) -->
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='url(%23g)'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='16' fill='%23fff'%3EKJM%3C/text%3E%3C/svg%3E">
@@ -289,13 +289,10 @@
     }
 
     /* =========================================
-       4. HERO SECTION (Sticky for card-stack)
+       4. HERO SECTION
     ========================================== */
     .hero-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      min-height: 100vh;
+      position: relative;
       overflow: hidden;
       background:
         radial-gradient(ellipse at 20% 30%, rgba(14, 165, 233, .1), transparent 50%),
@@ -313,7 +310,7 @@
       padding: calc(64px + clamp(40px, 6vw, 80px)) clamp(18px, 5vw, 72px) 42px;
       max-width: 1400px;
       margin: 0 auto;
-      will-change: transform, opacity;
+
     }
 
     .eyebrow {
@@ -386,68 +383,8 @@
     }
 
     /* Terminal — dark for contrast */
-    .terminal {
-      border-radius: 20px;
-      overflow: hidden;
-      background: #0f172a;
-      box-shadow: var(--sh-lg);
-      border: 1px solid rgba(255, 255, 255, .06)
-    }
-
-    .terminal-bar {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 14px 16px;
-      background: #1e293b;
-      border-bottom: 1px solid rgba(255, 255, 255, .06)
-    }
-
-    .terminal-bar span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      display: inline-block
-    }
-
-    .terminal-bar span:nth-child(1) {
-      background: #fb7185
-    }
-
-    .terminal-bar span:nth-child(2) {
-      background: #fbbf24
-    }
-
-    .terminal-bar span:nth-child(3) {
-      background: #34d399
-    }
-
-    .terminal-bar strong {
-      margin-left: auto;
-      color: #94a3b8;
-      font-size: 13px
-    }
-
-    .terminal pre {
-      margin: 0;
-      padding: 20px;
-      font-size: 13.5px;
-      line-height: 1.75;
-      color: #e2e8f0;
-      white-space: pre-wrap;
-      overflow-wrap: break-word
-    }
-
-    .terminal code {
-      font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace
-    }
-
-    .t-muted {
-      color: #64748b
-    }
-
     /* =========================================
-       5. MAIN CONTENT (slides over hero)
+       5. MAIN CONTENT
     ========================================== */
     .main-content {
       position: relative;
@@ -455,38 +392,6 @@
       background: var(--bg);
       border-radius: 32px 32px 0 0;
       box-shadow: 0 -4px 24px rgba(0, 0, 0, .06);
-    }
-
-    /* Stats */
-    .stats-section {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      padding: 48px clamp(18px, 5vw, 72px) 32px;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .stat-card {
-      padding: 24px;
-      border-radius: var(--r-sm);
-      background: var(--bg-white);
-      border: 1px solid var(--line);
-      box-shadow: var(--sh-sm)
-    }
-
-    .stat-card strong {
-      display: block;
-      font-size: 30px;
-      background: linear-gradient(135deg, var(--cyan), var(--green));
-      -webkit-background-clip: text;
-      color: transparent;
-      margin-bottom: 4px
-    }
-
-    .stat-card span {
-      color: var(--muted);
-      font-size: 14px
     }
 
     /* Section heading */
@@ -869,6 +774,7 @@
     }
 
     .matrix {
+      min-width: 710px;
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
@@ -1080,28 +986,6 @@
     /* =========================================
        11. SCROLL ANIMATIONS
     ========================================== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .5s ease, transform .5s ease
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0)
-    }
-
-    .reveal-stagger {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .45s ease, transform .45s ease
-    }
-
-    .reveal-stagger.visible {
-      opacity: 1;
-      transform: translateY(0)
-    }
-
     /* =========================================
        12. RESPONSIVE
     ========================================== */
@@ -1122,9 +1006,7 @@
         grid-template-columns: minmax(0, 1fr)
       }
 
-      .stats-section {
-        grid-template-columns: repeat(2, 1fr)
-      }
+
 
       .project-grid--main {
         grid-template-columns: 1fr
@@ -1143,7 +1025,7 @@
       }
     }
 
-    @media(max-width:680px) {
+    @media(max-width:800px) {
       .nav {
         display: none
       }
@@ -1152,9 +1034,7 @@
         display: flex
       }
 
-      .stats-section {
-        grid-template-columns: repeat(2, 1fr)
-      }
+
 
       .project-grid--sub {
         grid-template-columns: 1fr
@@ -1172,7 +1052,7 @@
       .hero-wrap {
         position: relative;
         min-height: auto;
-        padding-bottom: 40px
+        padding-bottom: 0
       }
 
       .main-content {
@@ -1204,9 +1084,7 @@
       box-shadow: 0 -4px 24px rgba(0, 0, 0, .3);
     }
 
-    [data-theme="dark"] .terminal {
-      border-color: rgba(255, 255, 255, .1);
-    }
+
 
     [data-theme="dark"] .modal-overlay {
       background: rgba(0, 0, 0, .5);
@@ -1274,6 +1152,45 @@
       font-size: 13px;
       flex: 1;
     }
+    .modal-image img { display: block; }
+    .hero { padding-block: clamp(114px,10vw,152px) clamp(42px,5vw,76px); }
+    .hero h1 { font-size: clamp(29px,4vw,53px); line-height: 1.24; }
+    .hero-copy h1 span { display: inline-block; margin-top: .1em; }
+    .hero .lead { max-width: 54ch; }
+    .case-list { background: #102439; color: #fff; padding: 26px 30px 12px; border-radius: 20px; box-shadow: 0 16px 38px #0f304526; }
+    .case-list p { color: #7ae2cf; margin-bottom: 16px; }
+    .case-list a { display: grid; grid-template-columns: 1fr auto; gap: 5px 16px; padding: 16px 0; border-top: 1px solid #ffffff26; }
+    .case-list a span { color: #a4c4e3; letter-spacing: .09em; font: 600 12px/1.5 "JetBrains Mono", Consolas, system-ui; }
+    .case-list a strong { grid-column: 1; font-size: clamp(15px,1.3vw,18px); line-height: 1.5; }
+    .case-list a b { grid-area: 1/2/3; align-self: center; color: #7ae2cf; }
+    .case-list a:hover strong, .contact-card a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .section-heading { padding-top: 44px; }
+    .project-card--main .project-card-title { font-size: 21px; line-height: 1.45; }
+    .project-card--main .project-card-brief { font-size: 15px; }
+    .project-card:hover { transform: translateY(-3px); }
+    @media (hover:none) { .project-card:hover { transform: none; } }
+    .project-card-img { display: block; }
+    .project-card-img[src$=".svg"] { object-fit: contain; background: #102439; }
+    .project-grid--main .project-card-img { height: clamp(155px,18vw,224px); }
+    .project-card, .hero > *, .more-work { min-width: 0; }
+    .more-work summary { cursor: pointer; max-width: 1400px; margin: 16px auto 0; padding: 18px clamp(18px,5vw,72px); color: var(--cyan); font-weight: 700; }
+    .sk-name { max-width: 41%; }
+    .sidebar-toc { right: 16px; }
+    @media(max-width:1080px) { .sidebar-toc { display: none; } }
+    @media(max-width:600px) {
+      .hero { gap: 28px; padding-block: 100px 32px; }
+      .hero-actions { gap: 8px; margin-top: 20px; }
+      .hero-actions .btn { padding: 0 12px; font-size: 13px; }
+      .case-list { padding: 20px 20px 6px; }
+      .case-list a { padding: 13px 0; }
+      .hero h1 { font-size: clamp(26px,8vw,38px); }
+      .hero .eyebrow { font-size: 11px; letter-spacing: .08em; }
+      .sk-lines li { flex-wrap: wrap; gap: 3px 8px; }
+      .sk-name { max-width: none; }
+      .sk-name::after { content: ""; }
+      .sk-txt { width: 100%; padding-left: 20px; }
+      .contact-card { padding: 16px; }
+    }
   </style>
   <link rel="stylesheet" href="site-common.css">
 </head>
@@ -1332,103 +1249,56 @@
     </div>
   </div>
 
-  <!-- ===== Hero Section (sticky — Apple-style card stack) ===== -->
   <section class="hero-wrap" id="about">
-    <div class="hero" id="hero-inner">
+    <div class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">C/C++ · STM32 · FreeRTOS · OTA · Sensor Fusion · Verilog</p>
-        <h1 data-ko="HW/SW 검증하고&lt;br&gt;RTOS 위에서 제어하는&lt;br&gt;&lt;span&gt;임베디드 SW 엔지니어&lt;/span&gt;" data-en="Verifying HW/SW,&lt;br&gt;Controlling on RTOS —&lt;br&gt;&lt;span&gt;Embedded SW Engineer&lt;/span&gt;">HW/SW 검증하고<br>RTOS 위에서 제어하는<br><span>임베디드 SW 엔지니어</span></h1>
-        <p class="lead" data-ko="I2C 타이밍 충돌을 Mutex로 잡고, Flash 파티셔닝으로 OTA 신뢰성을 확보합니다. 센서 데이터를 수식으로 검증하고, RTOS Task 우선순위를 끝까지 튜닝하여 실시간 제약 조건을 만족시키는 안정적인 펌웨어를 만듭니다." data-en="Resolving I2C timing conflicts with Mutex, securing OTA reliability through Flash partitioning. Validating sensor data mathematically and tuning RTOS task priorities to deliver stable firmware that meets real-time constraints.">
-          I2C 타이밍 충돌을 Mutex로 잡고, Flash 파티셔닝으로 OTA 신뢰성을 확보합니다.
-          센서 데이터를 수식으로 검증하고, RTOS Task 우선순위를 끝까지 튜닝하여
-          실시간 제약 조건을 만족시키는 안정적인 펌웨어를 만듭니다.
-        </p>
+        <p class="eyebrow">C / C++ · Embedded Linux · FreeRTOS</p>
+        <h1 data-ko="임베디드 SW 엔지니어&lt;br&gt;&lt;span&gt;김종민&lt;/span&gt;" data-en="Embedded Software Engineer&lt;br&gt;&lt;span&gt;Jongmin Kim&lt;/span&gt;">임베디드 SW 엔지니어<br><span>김종민</span></h1>
+        <p class="lead" data-ko="영상 SoC에서 PC까지 프레임이 전달되는 경로를 추적합니다. Linux 드라이버와 API에서 복사 길이를 확인하고, 테스트 앱에서 수신 오류를 재현합니다." data-en="I trace video frames from the SoC to a PC, check byte counts at the Linux driver and API boundary, and reproduce transfer errors in the test client.">영상 SoC에서 PC까지 프레임이 전달되는 경로를 추적합니다. Linux 드라이버와 API에서 복사 길이를 확인하고, 테스트 앱에서 수신 오류를 재현합니다.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#projects" data-ko="프로젝트 열기" data-en="View Projects">프로젝트 열기</a>
-          <a class="btn ghost" href="https://github.com/jmGim" target="_blank" rel="noreferrer" data-ko="GitHub 보기" data-en="View GitHub">GitHub 보기</a>
+          <a class="btn primary" href="#projects" data-ko="대표 프로젝트 ↓" data-en="Projects ↓">대표 프로젝트 ↓</a>
+          <a class="btn ghost" href="https://github.com/jmGim" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="btn ghost" href="#contact" data-ko="연락처" data-en="Contact">연락처</a>
         </div>
       </div>
-      <aside class="terminal" aria-label="개발자 소개 터미널" data-aria-ko="개발자 소개 터미널" data-aria-en="Developer profile terminal">
-        <div class="terminal-bar"><span></span><span></span><span></span><strong>profile.sh</strong></div>
-        <pre><code><span class="t-muted">$</span> whoami
-Data-driven Embedded SW Engineer
-<span data-ko="→ 직감이 아닌 데이터시트와 오실로스코프로 검증하는 개발자" data-en="→ Verifies with datasheets and an oscilloscope, not intuition">→ 직감이 아닌 데이터시트와 오실로스코프로 검증하는 개발자</span>
-
-<span class="t-muted">$</span> focus --areas
-- MCU Firmware (STM32, AVR) / FreeRTOS 
-- I2C / UART / CAN / Timing Analysis
-- QA/QC / GitLab CI / JIRA
-
-<span class="t-muted">$</span> experience --areas
-- Edge Cloud (Raspberry pi 4 / Jetson Nano / ESP32 / Node-RED / MQTT / AWS)
-- Verilog H/W Logic 
-- OTA Bootloader on STM32 
-
-
-<span class="t-muted">$</span> principle --reliability
-<span data-ko="- Static / Host / HIL / Integration 검증 Pipeline" data-en="- Static / Host / HIL / Integration verification pipeline">- Static / Host / HIL / Integration 검증 Pipeline</span>
-<span data-ko="- RTOS 환경에서 Mutex/Semaphore 기반 경합 방지" data-en="- Mutex/Semaphore-based contention control on an RTOS">- RTOS 환경에서 Mutex/Semaphore 기반 경합 방지</span>
-<span data-ko="- Flash 파티셔닝 + 이중 검증으로 OTA 신뢰성 확보" data-en="- Reliable OTA through Flash partitioning + dual verification">- Flash 파티셔닝 + 이중 검증으로 OTA 신뢰성 확보</span>
-<span data-ko="- 코드 리뷰 · 정적 분석으로 <span style='color:#34d399'>소프트웨어 신뢰성</span> 보장" data-en="- <span style='color:#34d399'>Software reliability</span> through code review and static analysis">- 코드 리뷰 · 정적 분석으로 <span style="color:#34d399">소프트웨어 신뢰성</span> 보장</span></code></pre>
+      <aside class="case-list">
+        <p class="eyebrow" data-ko="문제 해결 기록" data-en="Engineering notes">문제 해결 기록</p>
+        <a href="posts/frame-integrity.html"><span>LINUX / VIDEO</span><strong data-ko="파일이 저장되면 프레임도 정상일까?" data-en="Does a saved file prove the frame is intact?">파일이 저장되면 프레임도 정상일까?</strong><b aria-hidden="true">↗</b></a>
+        <a href="posts/bms-fresh-ack-relay-troubleshooting.html"><span>CAN / HIL</span><strong data-ko="이전 응답을 새 ACK로 오인한 이유" data-en="When a stale CAN message looks like a new ACK">이전 응답을 새 ACK로 오인한 이유</strong><b aria-hidden="true">↗</b></a>
+        <a href="posts/i2c-mutex-troubleshooting.html"><span>STM32 / RTOS</span><strong data-ko="두 센서가 I²C 버스를 공유할 때" data-en="Sharing one I²C bus between two sensors">두 센서가 I²C 버스를 공유할 때</strong><b aria-hidden="true">↗</b></a>
       </aside>
     </div>
   </section>
-
-  <!-- ===== Main Content (slides over hero like a card) ===== -->
-  <div class="main-content">
-
-    <!-- Stats -->
-    <section class="stats-section reveal" aria-label="포트폴리오 요약" data-aria-ko="포트폴리오 요약" data-aria-en="Portfolio summary">
-      <div class="stat-card"><strong id="project-count">12</strong><span data-ko="프로젝트 경험" data-en="Project Experience">프로젝트 경험</span></div>
-      <div class="stat-card"><strong>MCU</strong><span>STM32, ESP32, Arduino</span></div>
-      <div class="stat-card"><strong>Edge</strong><span>RPi, Jetson Nano, AWS</span></div>
-      <div class="stat-card"><strong>RTOS</strong><span>FreeRTOS, OSEK</span></div>
-    </section>
-
-    <!-- Projects -->
+  <main class="main-content">
     <section class="projects-section" id="projects">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Projects</p>
-        <h2 data-ko="프로젝트 포트폴리오" data-en="Project Portfolio">프로젝트 포트폴리오</h2>
-        <p data-ko="카드를 클릭하면 상세 정보를 확인할 수 있습니다." data-en="Click a card to view project details.">카드를 클릭하면 상세 정보를 확인할 수 있습니다.</p>
-      </div>
-
-      <!-- Main Projects -->
-      <div class="project-sub-heading reveal" style="max-width:1400px;margin:0 auto;padding:0 clamp(18px,5vw,72px)">
-        <h3
-          style="font-size:16px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px;margin-bottom:16px">
-          ⭐ Main Projects</h3>
+      <div class="section-heading">
+        <p class="eyebrow">Selected work</p>
+        <h2 data-ko="대표 프로젝트" data-en="Featured projects">대표 프로젝트</h2>
+        <p data-ko="카드를 열면 담당 범위와 구현 과정, 검증 근거를 볼 수 있습니다." data-en="Open a project to see my role, implementation decisions and test evidence.">카드를 열면 담당 범위와 구현 과정, 검증 근거를 볼 수 있습니다.</p>
       </div>
       <div class="project-grid project-grid--main" id="project-grid-main">
         <!-- JS가 생성 -->
       </div>
 
-      <!-- Sub Projects -->
-      <div class="project-sub-heading reveal"
-        style="max-width:1400px;margin:32px auto 0;padding:0 clamp(18px,5vw,72px)">
-        <h3
-          style="font-size:14px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:12px">
-          📂 Sub Projects</h3>
-      </div>
-      <div class="project-grid project-grid--sub" id="project-grid-sub">
-        <!-- JS가 생성 -->
-      </div>
-
-      <div class="matrix-btn-wrap reveal">
+      <details class="more-work">
+        <summary><span data-ko="다른 프로젝트" data-en="More projects">다른 프로젝트</span> <span id="project-count"></span></summary>
+        <div class="project-grid project-grid--sub" id="project-grid-sub"></div>
+      </details>
+      <div class="matrix-btn-wrap">
         <button class="btn ghost" id="matrix-btn" data-ko="📊 전체 프로젝트 비교 매트릭스 보기" data-en="📊 View Project Comparison Matrix">📊 전체 프로젝트 비교 매트릭스 보기</button>
       </div>
     </section>
 
     <!-- Skills -->
     <section class="skills-section" id="skills">
-      <div class="section-heading reveal">
+      <div class="section-heading">
         <p class="eyebrow">Core Stack</p>
         <h2 data-ko="실시간 시스템을 위한 기술 스택" data-en="Tech Stack for Real-Time Systems">실시간 시스템을 위한 기술 스택</h2>
       </div>
       <div class="skill-grid">
 
         <!-- Language -->
-        <article class="reveal-stagger">
+        <article >
           <h3>🔤 Language</h3>
           <div class="skill-tags">
             <span class="sk sk-cyan">C</span>
@@ -1450,7 +1320,7 @@ Data-driven Embedded SW Engineer
         </article>
 
         <!-- Dev Tools -->
-        <article class="reveal-stagger">
+        <article >
           <h3>🛠 Dev Tools</h3>
           <div class="skill-tags">
             <span class="sk">STM32CubeIDE</span>
@@ -1472,7 +1342,7 @@ Data-driven Embedded SW Engineer
         </article>
 
         <!-- Protocol -->
-        <article class="reveal-stagger">
+        <article >
           <h3>📡 Protocol</h3>
           <div class="skill-tags">
             <span class="sk sk-cyan">I2C</span>
@@ -1496,7 +1366,7 @@ Data-driven Embedded SW Engineer
         </article>
 
         <!-- Framework -->
-        <article class="reveal-stagger">
+        <article >
           <h3>🧩 Framework &amp; OS</h3>
           <div class="skill-tags">
             <span class="sk sk-violet">FreeRTOS (CMSIS-RTOS2)</span>
@@ -1509,8 +1379,8 @@ Data-driven Embedded SW Engineer
             <ol class="sk-lines">
               <li><span class="sk-ln">01</span><span class="sk-name">FreeRTOS (CMSIS-RTOS2)</span><span class="sk-txt" data-ko="6-Task 아키텍처 설계, Semaphore 기반 ISR-Task 동기화, Mutex 기반 I2C 공유 자원 보호, 우선순위 역전 분석" data-en="6-Task architecture design, Semaphore-based ISR-Task synchronization, Mutex protection of the shared I2C resource, priority inversion analysis">6-Task 아키텍처 설계, Semaphore 기반 ISR-Task 동기화, Mutex 기반 I2C 공유 자원 보호, 우선순위 역전 분석</span></li>
               <li><span class="sk-ln">02</span><span class="sk-name">HAL / LL Driver</span><span class="sk-txt" data-ko="STM32 HAL 기반 주변장치 제어 구현" data-en="Peripheral control implementation with the STM32 HAL">STM32 HAL 기반 주변장치 제어 구현</span></li>
-              <li><span class="sk-ln">03</span><span class="sk-name">Device Driver</span><span class="sk-txt" data-ko="Linux 디바이스 드라이버(chardev) 구현 학습 및 /dev/ledkey 인터페이스 활용" data-en="Studied Linux device driver (chardev) implementation and used the /dev/ledkey interface">Linux 디바이스 드라이버(chardev) 구현 학습 및 /dev/ledkey 인터페이스 활용</span></li>
-              <li><span class="sk-ln">04</span><span class="sk-name">Linux Kernel</span><span class="sk-txt" data-ko="디바이스 파일 계약 이해 및 사용자 공간 연동" data-en="Understanding the device-file contract and user-space integration">디바이스 파일 계약 이해 및 사용자 공간 연동</span></li>
+              <li><span class="sk-ln">03</span><span class="sk-name">Device Driver</span><span class="sk-txt" data-ko="영상 버퍼 읽기 경로, 범위 검사와 동시 접근 제어" data-en="Frame buffer reads, range checks and serialization">영상 버퍼 읽기 경로, 범위 검사와 동시 접근 제어</span></li>
+              <li><span class="sk-ln">04</span><span class="sk-name">Linux Kernel</span><span class="sk-txt" data-ko="문자 장치의 read·ioctl과 사용자 공간 API 연동" data-en="Character device read and ioctl integration with a user-space API">문자 장치의 read·ioctl과 사용자 공간 API 연동</span></li>
               <li><span class="sk-ln">05</span><span class="sk-name">Qt6</span><span class="sk-txt" data-ko="Qt Widgets 기반 LED/KEY 제어 GUI 구현, signal/slot 이벤트 연결" data-en="Qt Widgets-based LED/KEY control GUI, signal/slot event wiring">Qt Widgets 기반 LED/KEY 제어 GUI 구현, signal/slot 이벤트 연결</span></li>
             </ol>
             <button type="button" class="sk-toggle" aria-expanded="false" data-total="5">전체 보기 (5)</button>
@@ -1518,7 +1388,7 @@ Data-driven Embedded SW Engineer
         </article>
 
         <!-- Board & MCU -->
-        <article class="reveal-stagger">
+        <article >
           <h3>🔌 Board &amp; MCU</h3>
           <div class="skill-tags">
             <span class="sk sk-cyan">STM32F411 (ST-Link)</span>
@@ -1542,7 +1412,7 @@ Data-driven Embedded SW Engineer
         </article>
 
         <!-- Edge / Cloud / AI -->
-        <article class="reveal-stagger">
+        <article >
           <h3>☁️ Edge / Cloud / AI</h3>
           <div class="skill-tags">
             <span class="sk sk-green">AWS IoT Core</span>
@@ -1566,7 +1436,7 @@ Data-driven Embedded SW Engineer
         </article>
 
         <!-- Awards -->
-        <article class="reveal-stagger">
+        <article >
           <h3>🏆 Awards &amp; GPA</h3>
           <div class="award-row"><span class="award-icon">🎓</span><span data-ko="학점 <strong>4.17/4.5</strong> — 성적장학금 7회 (50% 5회)" data-en="GPA <strong>4.17/4.5</strong> — 7 academic scholarships (5 at 50%)">학점 <strong>4.17/4.5</strong> — 성적장학금 7회 (50% 5회)</span></div>
           <div class="award-row"><span class="award-icon">🥈</span><span data-ko="2023 총장배 로봇프로그래밍 (AI-EYE) <strong>2등상</strong>" data-en="2023 President’s Cup Robot Programming (AI-EYE) — <strong>2nd Place</strong>">2023 총장배 로봇프로그래밍 (AI-EYE) <strong>2등상</strong></span></div>
@@ -1574,7 +1444,7 @@ Data-driven Embedded SW Engineer
         </article>
 
         <!-- Licenses & English -->
-        <article class="reveal-stagger">
+        <article >
           <h3>📜 Licenses</h3>
           <div class="skill-tags" style="margin-bottom:12px">
             <span class="sk sk-violet" data-ko="정보처리기사" data-en="Engineer Information Processing">정보처리기사</span>
@@ -1598,15 +1468,15 @@ Data-driven Embedded SW Engineer
 
     <!-- Contact -->
     <section class="contact-section" id="contact">
-      <div class="contact-wrap reveal">
+      <div class="contact-wrap">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2 data-ko="제약 조건을 코드로 해결합니다." data-en="Solving Constraints Through Code.">제약 조건을 코드로 해결합니다.</h2>
-          <p data-ko="&quot;데이터시트를 보고 레지스터를 설정하고, 오실로스코프로 파형을 확인합니다. 라이브러리에 의존하기 전에 HAL 아래의 동작을 먼저 이해하는 개발자입니다.&quot;" data-en="&quot;I read datasheets to configure registers and verify waveforms with an oscilloscope. Before relying on libraries, I first understand the behavior beneath the HAL.&quot;">"데이터시트를 보고 레지스터를 설정하고, 오실로스코프로 파형을 확인합니다. 라이브러리에 의존하기 전에 HAL 아래의 동작을 먼저 이해하는 개발자입니다."</p>
+          <h2 data-ko="김종민에게 연락하기" data-en="Contact Jongmin Kim">김종민에게 연락하기</h2>
+          <p data-ko="임베디드 Linux 드라이버, BSP, MCU 펌웨어와 하드웨어 연동 검증에 관심이 있습니다." data-en="I’m interested in embedded Linux drivers, BSPs, MCU firmware and hardware integration testing.">임베디드 Linux 드라이버, BSP, MCU 펌웨어와 하드웨어 연동 검증에 관심이 있습니다.</p>
         </div>
         <div class="contact-card">
-          <span>GitHub</span><strong>github.com/jmGim</strong>
-          <span>Email</span><strong>whdals5049@naver.com</strong>
+          <span>GitHub</span><strong><a href="https://github.com/jmGim">github.com/jmGim ↗</a></strong>
+          <span>Email</span><strong><a href="mailto:whdals5049@naver.com">whdals5049@naver.com</a></strong>
         </div>
       </div>
     </section>
@@ -1614,17 +1484,17 @@ Data-driven Embedded SW Engineer
     <footer>
       <p>© 2026 KJM Embedded Firmware Portfolio. Built as a static site.</p>
     </footer>
-  </div>
+  </main>
 
   <!-- ===== Project Detail Modal ===== -->
-  <div class="modal-overlay" id="modal-overlay">
+  <div class="modal-overlay" id="modal-overlay" inert>
     <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-handle"></div>
       <div class="modal-header">
         <span class="modal-title" id="modal-title"></span>
         <button class="modal-close" id="modal-close" aria-label="닫기" data-aria-ko="닫기" data-aria-en="Close">✕</button>
       </div>
-      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-body" id="modal-body" tabindex="0"></div>
     </div>
   </div>
 
@@ -1636,6 +1506,48 @@ Data-driven Embedded SW Engineer
        PROJECT DATA — 이미지 번호/제목별 매칭
     =============================================== */
     const projects = {
+      video: {
+        "title": "영상 SoC 프레임 무결성 진단",
+        "subtitle": "Embedded Linux · 영상 버퍼에서 PC까지",
+        "image": "images/frame-path.svg",
+        "tags": [
+          "Embedded Linux",
+          "C",
+          "DMA",
+          "HTTP",
+          "Python"
+        ],
+        "brief": "드라이버의 읽기 범위부터 PC의 파일 저장까지 추적하고, 모의 응답 5종으로 수신 오류 처리 방식을 확인했습니다.",
+        "period": "2026",
+        "hw": "영상 처리 SoC · Linux 보드 · PC",
+        "summary": "카메라 영상을 파일로 추출할 때 손상이 어디에서 생겼는지 파악하기 위해 드라이버, HTTP API, PC 테스트 앱의 데이터 경로를 분석했습니다.",
+        "role": [
+          "Linux 디바이스 드라이버의 읽기 범위 검사와 공유 자원 보호 방식 분석",
+          "프레임 요청을 장치 읽기와 HTTP 응답으로 연결하는 C API 검토",
+          "Python 테스트 앱의 파일 저장 조건과 실패 경로 검증"
+        ],
+        "roleNote": "연동 및 검증 범위만 요약했습니다. 소스와 보드 설정은 비공개입니다.",
+        "architecture": [
+          "디바이스 드라이버 — 읽기 범위를 검사하고 뮤텍스로 공유 자원 접근을 직렬화합니다.",
+          "사용자 공간 API — 버퍼 정보와 요청 조건을 대조하고 실제 읽은 바이트 수를 확인합니다.",
+          "PC 테스트 앱 — 수신 길이와 제공된 CRC32를 확인하고 프레임과 메타데이터를 저장합니다."
+        ],
+        "verification": [
+          "정상 응답은 데이터와 메타데이터를 저장했습니다.",
+          "수신 중단, CRC 불일치, HTTP 오류에서는 저장하지 않았습니다.",
+          "CRC가 빠진 응답도 저장했습니다. 이 경우 전송 무결성은 미확인입니다."
+        ],
+        "troubleshooting": [
+          "[분석] 파일 저장 여부와 CRC 확인 여부를 분리해 판정했습니다.",
+          "[분석] 모의 응답은 PC 앱의 동작만 확인합니다. DMA 성능과 프레임 일관성은 별도의 보드 시험이 필요합니다."
+        ],
+        "links": [
+          [
+            "모의 시험 5건과 판정 근거",
+            "posts/frame-integrity.html"
+          ]
+        ]
+      },
       qtledkey: {
         title: "Qt + Device Driver Mini Project — LED/KEY 제어 IoT 모니터링",
         subtitle: "/dev/ledkey 사용자 공간 연동 + Qt GUI · TCP · 차트 · SQLite · OpenCV",
@@ -1654,7 +1566,7 @@ Data-driven Embedded SW Engineer
           "QLineSeries·QDateTimeAxis 실시간 조도 차트, SQLite 저장·기간 조회·삭제",
           "OpenCV VideoCapture 기반 중앙 ROI HSV 색상 분류 및 프레임 변화 감지, 결과 TCP 전송"
         ],
-        roleNote: "커밋 계정은 확인되나 팀 규모·개인 담당 범위, 재사용 코드(keyboard.cpp는 TI 라이선스 명시)는 구분해 기재해야 합니다.",
+        roleNote: "Qt 사용자 공간 연동을 다뤘습니다. 키보드 구성 요소에는 TI 라이선스가 명시된 코드가 포함됩니다.",
         architecture: [
           "물리 KEY → /dev/ledkey → LedKeyDev → Tab1 체크박스·LCD (장치 입력 경로)",
           "마우스 체크박스 → TCP LED 명령 → 서버 응답 → 다이얼 → LED write (서버 경유 경로)",
@@ -1742,10 +1654,9 @@ else strColor = "NONE";`
         title: "BMS OTA 통합 플랫폼",
         subtitle: "ASPICE 기반 SWRS 정의 및 오프라인 HIL 파이프라인 구축",
         image: "images/10. BMS_OTA_Integration_Management.webp",
-        brief: "BMS-OTA EVSE Platform / HIL 검증",
+        brief: "요구사항 36개를 테스트 기준으로 옮기고, 이전 CAN 응답을 새 릴레이 승인으로 오인하는 조건을 분석했습니다.",
         num: 9,
         tags: ["BMS", "EVSE", "CAN", "WiFi", "Gateway Server", "OTA", "Bootloader", "Embedded C", "No Cloud"],
-        period: "202X.XX ~ 202X.XX",
         target: "임베디드 SW 엔지니어 (차량 전장 및 방산 도메인)",
         hw: "Raspberry Pi (HIL-PI), STM32F446 (BMS), STM32F429 (EVSE), ST-Link",
         summary: "STM32 기반 BMS 및 EVSE 컨트롤러와 CAN/WiFi 통신을 연동하는 Local Gateway 환경에서, ASPICE 기반 소프트웨어 요구사항(SWRS)을 정의하고 Raspberry Pi + Docker + GitLab Runner를 활용한 HIL(Hardware-in-the-Loop) 오프라인 자동화 검증 파이프라인을 구축했습니다.",
@@ -1755,7 +1666,7 @@ else strColor = "NONE";`
           "Boundary value, Equivalence partition, Decision table 기반 Test Specification 작성 및 Oracle 독립 검증 기법 적용",
           "CAN/UART 프로토콜 분석을 통한 EVSE 안전 상태(PE11 LOW) 및 BMS Fault/Permit 통신 신뢰성 검증 로직 구현"
         ],
-        roleNote: "오프라인 보안 환경을 가정하여 No Cloud Local Server Gateway를 기반으로 구성함.",
+        roleNote: "검증 범위는 시험 설계와 HIL 환경 구축까지입니다. EVSE Runner 설치와 OTA 실물 ECU 구동·상태 검증은 미완료입니다.",
         architecture: ["Local Gateway Server", "Raspberry Pi HIL Runner", "STM32F446 BMS Controller", "STM32F429 EVSE Controller", "CAN Transceiver", "OTA Bootloader"],
         detailSections: [
           {
@@ -1814,19 +1725,19 @@ else strColor = "NONE";`
             ],
             solution: [
               "예상 결과(Expected)를 제품 로그가 아닌 독립적인 SWRS/ICD 기반 오라클로 계산하도록 테스트 코드 리팩토링",
-              "Relay Command 검증 시 소프트웨어 변수뿐만 아니라, PE11 물리 출력(GPIO ODR) 및 Contactor OFF 상태를 교차 검증",
+              "릴레이 제어 명령, GPIO 출력 레지스터, 실제 접점 피드백을 분리한 검증 기준 설계",
               "Target 플래시 완료 후 ELF/BIN 해시 검증 및 Flash Readback 단계를 필수 증거(Evidence Schema)로 추가"
             ]
           }
         ],
-        capabilitySummary: "단순 기능 구현을 넘어 ASPICE 레벨의 엄격한 <strong>요구사항 명세화(SWRS) 및 테스트 명세(TS)</strong> 작성 역량을 보유하고 있습니다. 특히 Raspberry Pi와 Docker를 활용한 <strong>HIL 오프라인 파이프라인 구축 및 False-PASS 방어 체계</strong>를 직접 설계하여, 전장 및 방산 분야에서 요구하는 '결함 무관용(Zero-Defect)' 소프트웨어 품질 보증 프로세스를 실현할 수 있습니다.",
-        links: []
+        capabilitySummary: "CAN 응답만으로 릴레이 동작을 확정할 수 없어 응답 시점, 출력 명령, 실제 접점 상태를 별도의 판정 항목으로 나눴습니다.",
+        links: [["CAN 응답 판정", "posts/bms-fresh-ack-relay-troubleshooting.html"], ["OTA 전원 차단 시험", "posts/ota-power-loss-gap-troubleshooting.html"]]
       },
       gimbal: {
         title: "STM32 기반 3축 짐벌 제어 시스템",
         subtitle: "RTOS 아키텍처 기반 실시간 자세 제어 및 Fail-Safe 설계",
         image: "images/1.STM32_3Axis_Gimbal_System_img.webp",
-        brief: "FreeRTOS 6-Task / Event-Driven IMU / Sensor Fusion / Fail-Safe",
+        brief: "6개 태스크로 제어를 분리하고, UART 출력 때문에 긴급 명령 입력이 밀리는 문제를 개선했습니다.",
         num: 1,
         tags: ["STM32F411", "FreeRTOS", "I2C", "EXTI", "Sensor Fusion", "PWM", "Fail-Safe"],
         period: "2026.04 ~ 2026.08",
@@ -1998,7 +1909,7 @@ void gimbalExecuteCombinedControl(void) {
             ]
           }
         ],
-        capabilitySummary: "단순한 기능 구현에 그치지 않고, 오실로스코프와 디버거를 활용하여 타이밍 이슈와 OS 스케줄링 문제를 하드웨어 레벨에서 분석했습니다. 방산 및 차량용 제어기에서 가장 중요시하는 <strong>'어떤 상황에서도 시스템이 멈추지 않는 방어적 설계(Fail-Safe)'</strong> 원칙을 코드에 녹여낼 수 있습니다.",
+        capabilitySummary: "텍스트 출력 주기를 최소 100ms로 제한하고, 고속 데이터 수집은 바이너리 모드로 분리했습니다.",
         links: [
           ["Tech Blog 상세", "posts/stm32-gimbal-failsafe-architecture.html"],
           ["리소스 분석", "posts/stm32-gimbal-resource-analysis.html"],
@@ -2030,7 +1941,7 @@ void gimbalExecuteCombinedControl(void) {
         title: "Basys3 기반 스마트 공조 제어 시스템",
         subtitle: "DHT11 Fail-Safe FSM 및 117-byte UART 파이프라인 소스 검증",
         image: "images/3.Verilog_Air_Conditioner_img.webp",
-        brief: "7-State DHT11 FSM / 5 Timeout Paths / UART 8N1·117B",
+        brief: "센서 상태 7개와 타임아웃 경로 5개를 검토하고, UART 메시지 117바이트가 전달되는 과정을 추적했습니다.",
         num: 3,
         tags: ["Verilog HDL", "FPGA (Basys3)", "DHT11", "UART", "CDC", "FSM", "Fail-Safe"],
         period: "2026.03 ~ 2026.03",
@@ -2211,7 +2122,7 @@ void gimbalExecuteCombinedControl(void) {
           "[해결] 엣지-클라우드 간 네트워크 단절 시 센서 데이터 유실을 막기 위한 버퍼링/재전송 고민",
           "[최적화] 서보모터와 부저 동시 구동 시 발생하는 전원 및 타이머 충돌 회피 설계"
         ],
-        links: [["GitHub", "https://github.com/settings/organizations"]]
+        links: []
       },
       parking: {
         title: "데이터 기반 자율주차 시스템",
@@ -2273,7 +2184,7 @@ void gimbalExecuteCombinedControl(void) {
           "[최적화] PyTorch FPS 4.116 → TensorRT FP16 FPS 5.140 (+24.9%), p95 260.244→211.846ms (−18.6%), backend 33.4% 감소",
           "[신뢰성] n.pt 기준선 미보유로 n FP16 7.132 FPS를 개선율 아닌 '차기 후보 성능'으로 분리 — 과장 없는 QA 태도"
         ],
-        links: [["GitHub", "https://github.com/jmGim"]]
+        links: []
       },
       gps: {
         title: "AVR 하이브리드 UART GPS 수신기",
@@ -2435,7 +2346,7 @@ exports.handler = async (event) => {
     };
 
     /* ===== Main / Sub 프로젝트 분리 ===== */
-    const mainProjects = ['bmsota', 'gimbal', 'verilog'];
+    const mainProjects = ['video', 'bmsota', 'gimbal', 'verilog'];
     const subProjects = ['qtledkey', 'yolo', 'parking', 'vending', 'airdrum', 'store', 'rhythm', 'gps', 'awsslack'];
     // 'cctv' — 비공개 처리
     const projectOrder = [...mainProjects, ...subProjects];
@@ -2443,7 +2354,7 @@ exports.handler = async (event) => {
     /* ==============================================
        프로젝트 경험 숫자 자동 카운트
     =============================================== */
-    document.getElementById('project-count').textContent = projectOrder.length;
+    document.getElementById('project-count').textContent = '(' + subProjects.length + ')';
 
     /* ==============================================
        PROJECT CARD GRID 생성 (Main / Sub 분리)
@@ -2452,7 +2363,7 @@ exports.handler = async (event) => {
       const p = localizeProject(key);
       const displayNum = idx + 1;
       const card = document.createElement('div');
-      card.className = 'project-card reveal-stagger' + (isMain ? ' project-card--main' : '');
+      card.className = 'project-card' + (isMain ? ' project-card--main' : '');
       card.dataset.project = key;
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
@@ -2508,17 +2419,90 @@ exports.handler = async (event) => {
        MODAL — Open / Close / Render
     =============================================== */
     const overlay = document.getElementById('modal-overlay');
+    Site.mountDialogLanguage(overlay.querySelector('.modal-header'));
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
     const closeBtn = document.getElementById('modal-close');
 
     // 주소가 아닌 안내 문구(비공개 저장소 등)는 링크로 만들지 않음 — 누르면 404가 나기 때문
     function renderProjectLink([label, address]) {
-      if (/^(https?:|posts\/)/.test(address)) return `<a href="${address}" target="_blank" rel="noreferrer">${label} ↗</a>`;
+      if (address.startsWith('posts/')) return '<a href="' + address + '">' + label + ' →</a>';
+      if (/^https?:/.test(address)) return `<a href="${address}" target="_blank" rel="noreferrer">${label} ↗</a>`;
       return `<span style="font-size:13px;color:var(--muted)">🔒 ${Site.getLanguage() === 'en' ? 'Private repository' : '비공개 저장소'}</span>`;
     }
 
+    const imageSizes = {
+      "images/1.STM32_3Axis_Gimbal_System_img.webp": [
+            1600,
+            1138
+      ],
+      "images/10. BMS_OTA_Integration_Management.webp": [
+            1384,
+            578
+      ],
+      "images/11.Qt_LedKey_Device_Driver_img.webp": [
+            1376,
+            768
+      ],
+      "images/2.SDL2_Rhythm_game_img.webp": [
+            1600,
+            873
+      ],
+      "images/3.Verilog_Air_Conditioner_img.webp": [
+            1600,
+            873
+      ],
+      "images/4.IoT_Air_Drum_img.webp": [
+            1384,
+            579
+      ],
+      "images/5.Smart_IoT_Vending_Machine_img.webp": [
+            1600,
+            670
+      ],
+      "images/6.IoT_Store_Management_img.webp": [
+            1600,
+            1138
+      ],
+      "images/7.Automatic_Parking_img.webp": [
+            1191,
+            671
+      ],
+      "images/8.Smart_CCTV_2axis_img.webp": [
+            1600,
+            879
+      ],
+      "images/8.YOLOv8_Unmanned_Payment_img.webp": [
+            1203,
+            639
+      ],
+      "images/9.GPS_coord_formula.png": [
+            598,
+            198
+      ],
+      "images/9.GPS_img.png": [
+            175,
+            141
+      ],
+      "images/9.GPS_map_result.png": [
+            618,
+            628
+      ],
+      "images/9.GPS_memory_compare.png": [
+            665,
+            460
+      ],
+      "images/frame-path.svg": [
+            660,
+            250
+      ],
+      "images/i2c-bus.svg": [
+            680,
+            182
+      ]
+};
     function renderProject(p) {
+      const [imageWidth, imageHeight] = imageSizes[p.image] || [];
       let html = `
         <div class="modal-hero">
           <div>
@@ -2527,7 +2511,7 @@ exports.handler = async (event) => {
             <div class="tag-list">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
             <p>${p.summary}</p>
           </div>
-          <div class="modal-image"><img src="${p.image}" alt="${p.title}"></div>
+          <div class="modal-image"><img width="${imageWidth || ''}" height="${imageHeight || ''}" src="${p.image}" alt="${p.title}"></div>
         </div>`;
 
       /* 메타 정보 카드 (기간, H/W 등) */
@@ -2647,25 +2631,6 @@ exports.handler = async (event) => {
     document.getElementById('matrix-btn').addEventListener('click', () => openModal('all'));
 
     /* ==============================================
-       SCROLL REVEAL — Intersection Observer
-    =============================================== */
-    // 화면에 들어오기 직전에 시작하고, 끝나면 클래스를 떼어 카드 hover 효과와 충돌하지 않게 함
-    const revealObs = new IntersectionObserver(entries => {
-      entries.filter(entry => entry.isIntersecting).forEach((entry, orderInBatch) => {
-        const element = entry.target;
-        revealObs.unobserve(element);
-        element.style.transitionDelay = `${Math.min(orderInBatch, 3) * 60}ms`;
-        element.classList.add('visible');
-        setTimeout(() => {
-          element.classList.remove('reveal', 'reveal-stagger', 'visible');
-          element.style.transitionDelay = '';
-        }, 800);
-      });
-    }, { rootMargin: '0px 0px 15% 0px' });
-
-    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObs.observe(el));
-
-    /* ==============================================
        SIDEBAR TOC — Active Section Highlight
     =============================================== */
     const tocItems = document.querySelectorAll('.toc-item');
@@ -2682,67 +2647,16 @@ exports.handler = async (event) => {
       tocItems.forEach(item => item.classList.toggle('active', item.dataset.section === activeSection.id));
     }
 
-    /* ==============================================
-       🍎 APPLE-STYLE STICKY CARD STACK SCROLL
-       ──────────────────────────────────────────
-       
-       ★ "말려 올라가는" 효과의 핵심 원리와 코드:
-       
-       【구현 기술 3가지】
-       
-       1. CSS position: sticky
-          → .hero-wrap { position: sticky; top: 0; z-index: 1; }
-          → 히어로 섹션이 스크롤해도 화면 상단에 "고정"됨
-       
-       2. CSS z-index 레이어링
-          → .main-content { position: relative; z-index: 2; }
-          → 메인 콘텐츠 영역이 히어로보다 높은 z-index
-          → 스크롤하면 메인 콘텐츠가 히어로 "위로" 올라옴
-       
-       3. JS scroll 이벤트 + CSS transform
-          → 스크롤 진행도(0~1)를 계산
-          → 히어로에 scale(0.94~1.0) + opacity(0.5~1.0) 적용
-          → 뒤로 "밀려나며 작아지는" 시각 효과
-       
-       4. CSS border-radius
-          → .main-content { border-radius: 32px 32px 0 0; }
-          → 카드가 위로 슬라이딩하는 물리적 느낌 완성
-       
-       【결과】
-       스크롤 → 히어로가 뒤로 축소 → 콘텐츠 카드가 위로 밀려 올라옴
-       = 애플 제품 페이지와 동일한 "Sticky Card Stack" 패턴
-    =============================================== */
-    const heroWrap = document.querySelector('.hero-wrap');
-    const heroInner = document.getElementById('hero-inner');
-    let isFrameRequested = false;
-
-    // 히어로가 화면보다 길면 아래쪽까지 다 보인 뒤에 고정 (작은 노트북에서 내용이 가려지지 않게)
-    function updateHeroPin() {
-      const isPinned = getComputedStyle(heroWrap).position === 'sticky';   // 모바일은 일반 흐름
-      heroWrap.style.top = isPinned ? `${Math.min(0, window.innerHeight - heroWrap.offsetHeight)}px` : '';
+    let queued = false;
+    function scheduleToc() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; updateActiveToc(); });
     }
-
-    function updateOnScroll() {
-      isFrameRequested = false;
-      updateActiveToc();
-      if (window.innerWidth <= 680 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        heroInner.style.transform = '';
-        heroInner.style.opacity = '';
-        return;
-      }
-      const hiddenHeight = Math.max(0, heroWrap.offsetHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, (window.scrollY - hiddenHeight) / window.innerHeight));
-      heroInner.style.transform = `scale(${1 - 0.06 * progress})`;
-      heroInner.style.opacity = 1 - 0.5 * progress;
-    }
-
-    window.addEventListener('scroll', () => {
-      if (isFrameRequested) return;
-      isFrameRequested = true;
-      requestAnimationFrame(updateOnScroll);
-    }, { passive: true });
-    new ResizeObserver(() => { updateHeroPin(); updateOnScroll(); }).observe(heroWrap);
-    window.addEventListener('resize', () => { updateHeroPin(); updateOnScroll(); });
+    window.addEventListener('scroll', scheduleToc, { passive: true });
+    window.addEventListener('resize', scheduleToc);
+    new ResizeObserver(scheduleToc).observe(document.querySelector('main'));
+    scheduleToc();
 
     /* ==============================================
        HAMBURGER MENU TOGGLE
@@ -2765,30 +2679,7 @@ exports.handler = async (event) => {
     });
     document.addEventListener('keydown', event => { if (event.key === 'Escape') setMobileMenu(false); });
 
-    /* ==============================================
-       SIDEBAR / TOPBAR 앵커 스무스 스크롤
-       — #about : hero-wrap이 position:sticky라 항상 top=0
-       — 그 외   : getBoundingClientRect 기반 계산
-    =============================================== */
-    document.querySelectorAll('.toc-item, .sidebar-toc a, .nav a, .mobile-menu a').forEach(a => {
-      const href = a.getAttribute('href');
-      if (!href || !href.startsWith('#')) return;
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (href === '#about') {
-          // 히어로가 sticky이므로 무조건 페이지 최상단
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          const target = document.querySelector(href);
-          if (!target) return;
-          const topbarH = document.querySelector('.topbar')?.offsetHeight ||
-            document.querySelector('.nav')?.offsetHeight || 64;
-          const y = target.getBoundingClientRect().top + window.scrollY - topbarH - 8;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-        }
-        setMobileMenu(false);
-      });
-    });
+    matchMedia('(max-width: 800px)').addEventListener('change', () => setMobileMenu(false));
 
     /* ==============================================
        DARK / LIGHT THEME TOGGLE
@@ -2808,6 +2699,10 @@ exports.handler = async (event) => {
     =============================================== */
     function applyLanguage() {
       const lang = Site.getLanguage();
+      document.title = (lang === 'ko' ? '김종민' : 'Jongmin Kim') + ' | Embedded Linux & Firmware';
+      document.querySelector('meta[name="description"]').content = lang === 'ko'
+        ? '김종민의 Linux 드라이버, 영상 SoC 진단, STM32 펌웨어 및 CAN 검증 프로젝트'
+        : 'Jongmin Kim’s Linux driver, video SoC, STM32 firmware and CAN validation projects.';
 
       // KO / EN 중 현재 언어를 강조
       ['lang-toggle', 'lang-toggle-m'].forEach(id => {
@@ -2846,7 +2741,7 @@ exports.handler = async (event) => {
       refreshThemeButtons();
       if (language === renderedLanguage) return;
       renderedLanguage = language;
-      Site.keepReadingPosition('.stats-section, .section-heading, .project-card, .skill-grid > article, .contact-wrap', applyLanguage);
+      Site.keepReadingPosition('.hero-copy, .case-list, .section-heading, .project-card, .skill-grid > article, .contact-wrap', applyLanguage);
     });
   </script>
 <script>

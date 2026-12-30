@@ -5,6 +5,36 @@
    - links: label list only (URLs stay)
 =============================================== */
 window.projectsEn = {
+  video: {
+    "title": "Video SoC Frame Integrity Diagnostics",
+    "subtitle": "Embedded Linux · From frame buffer to PC",
+    "brief": "Traced frame reads from the kernel to the PC and checked how the client handles five simulated responses.",
+    "hw": "Video SoC · Linux board · PC",
+    "summary": "I traced the path through the driver, HTTP API and test client to narrow down where a captured camera frame could be corrupted.",
+    "role": [
+      "Analyzed driver range checks and serialization of shared resources.",
+      "Reviewed how the C API turns a frame request into a device read and an HTTP response.",
+      "Tested the Python client’s save conditions and error paths."
+    ],
+    "roleNote": "This summary covers integration and testing. Source and board configuration are private.",
+    "architecture": [
+      "Linux device driver — checks read bounds and serializes shared access with a mutex.",
+      "User-space API — checks buffer metadata against the request and verifies the number of bytes read.",
+      "PC test client — checks the declared length and any supplied CRC32, then saves the frame and metadata."
+    ],
+    "verification": [
+      "A valid response produced a frame file and metadata.",
+      "Truncated data, a CRC mismatch and an HTTP error each prevented a save.",
+      "A response without a CRC was saved. Its transfer integrity remains unverified."
+    ],
+    "troubleshooting": [
+      "[분석] I separated evidence that a file was saved from evidence that a CRC was checked.",
+      "[분석] Mock responses exercise the client only. DMA performance and frame consistency require board tests."
+    ],
+    "links": [
+      "Five test cases and results"
+    ]
+  },
   qtledkey: {
     title: "Qt + Device Driver Mini Project — LED/KEY Control & IoT Monitoring",
     subtitle: "User-space /dev/ledkey integration + Qt GUI · TCP · Charts · SQLite · OpenCV",
@@ -20,7 +50,7 @@ window.projectsEn = {
       "Real-time illuminance chart with QLineSeries·QDateTimeAxis, SQLite save / period query / delete",
       "OpenCV VideoCapture-based HSV color classification of the center ROI and frame-change detection, with results sent over TCP"
     ],
-    roleNote: "Commit authorship is confirmed, but team size, individual scope, and reused code (keyboard.cpp carries a TI license notice) must be stated separately.",
+    roleNote: "My work here concerns the Qt client. The keyboard component includes TI-licensed code.",
     architecture: [
       "Physical KEY → /dev/ledkey → LedKeyDev → Tab1 checkboxes·LCD (device input path)",
       "Mouse checkbox → TCP LED command → server response → dial → LED write (server-routed path)",
@@ -85,7 +115,7 @@ window.projectsEn = {
   bmsota: {
     title: "BMS OTA Integration Platform",
     subtitle: "ASPICE-based SWRS definition and offline HIL pipeline",
-    brief: "BMS-OTA EVSE Platform / HIL Verification",
+    brief: "Translated 36 requirements into test criteria and separated stale CAN data from a new relay acknowledgement.",
     target: "Embedded SW Engineer (Automotive Electronics & Defense)",
     hw: "Raspberry Pi (HIL-PI), STM32F446 (BMS), STM32F429 (EVSE), ST-Link",
     summary: "In a Local Gateway environment that connects STM32-based BMS and EVSE controllers over CAN/WiFi, I defined ASPICE-based software requirements (SWRS) and built an offline automated HIL (Hardware-in-the-Loop) verification pipeline using Raspberry Pi + Docker + GitLab Runner.",
@@ -95,7 +125,7 @@ window.projectsEn = {
       "Wrote Test Specifications based on boundary value, equivalence partition and decision table, and applied independent Oracle verification",
       "Implemented verification logic for the EVSE safe state (PE11 LOW) and BMS Fault/Permit communication reliability through CAN/UART protocol analysis"
     ],
-    roleNote: "Built on a No-Cloud Local Server Gateway, assuming an offline, security-restricted environment.",
+    roleNote: "Scope: test design and HIL infrastructure. EVSE runner setup and end-to-end OTA ECU operation and state checks remain unverified.",
     architecture: ["Local Gateway Server", "Raspberry Pi HIL Runner", "STM32F446 BMS Controller", "STM32F429 EVSE Controller", "CAN Transceiver", "OTA Bootloader"],
     detailSections: [
       {
@@ -154,19 +184,19 @@ window.projectsEn = {
         ],
         solution: [
           "Refactored test code so the Expected result is computed by an independent SWRS/ICD-based oracle rather than from product logs",
-          "When verifying a Relay Command, cross-checked not only the software variable but also the physical PE11 output (GPIO ODR) and the Contactor OFF state",
+          "Defined distinct checks for the relay command, the GPIO output register and physical contact feedback",
           "Added ELF/BIN hash verification and a Flash Readback step after target flashing as mandatory evidence (Evidence Schema)"
         ]
       }
     ],
-    capabilitySummary: "Beyond simple feature implementation, I can write rigorous ASPICE-level <strong>requirements specifications (SWRS) and test specifications (TS)</strong>. In particular, by designing a <strong>HIL offline pipeline and a False-PASS defense scheme</strong> with Raspberry Pi and Docker myself, I can deliver the 'zero-defect' software quality assurance process required in the automotive and defense fields.",
-    links: []
+    capabilitySummary: "A CAN response alone does not prove a relay switched. I defined separate checks for message freshness, output commands and physical feedback.",
+    links: ["CAN acknowledgements", "OTA power-loss criteria"]
   },
 
   gimbal: {
     title: "STM32-based 3-Axis Gimbal Control System",
     subtitle: "Real-time attitude control and Fail-Safe design on an RTOS architecture",
-    brief: "FreeRTOS 6-Task / Event-Driven IMU / Sensor Fusion / Fail-Safe",
+    brief: "Separated command handling from high-rate telemetry to keep the six-task controller responsive.",
     target: "Embedded SW Engineer (Automotive Electronics & Defense)",
     hw: "STM32F411, MPU6050 (6-axis IMU), HMC5883L (3-axis magnetometer), SG90 Servo ×3",
     summary: "A 3-axis gimbal that fuses 9-axis data from the MPU6050 and HMC5883L to estimate Roll/Pitch/Yaw and compensates by driving SG90 servos opposite to the external tilt. Responsibilities are separated across a Driver–Service–AP layering and six FreeRTOS tasks, and Event-Driven sensor acquisition plus Fail-Safe recovery keep control even on sensor or communication faults.",
@@ -259,7 +289,7 @@ window.projectsEn = {
         ]
       }
     ],
-    capabilitySummary: "Beyond simple feature implementation, I analyzed timing issues and OS scheduling problems at the hardware level using an oscilloscope and a debugger. I can build into code the principle that matters most in defense and automotive controllers: <strong>'defensive design (Fail-Safe) so the system never halts under any circumstances.'</strong>",
+    capabilitySummary: "Limited text output to one update per 100 ms and kept binary mode for high-rate telemetry.",
     links: [
       "Tech Blog Details",
       "Resource Analysis",
@@ -293,7 +323,7 @@ window.projectsEn = {
   verilog: {
     title: "Basys3-based Smart Climate Control System",
     subtitle: "DHT11 Fail-Safe FSM and source-level verification of a 117-byte UART pipeline",
-    brief: "7-State DHT11 FSM / 5 Timeout Paths / UART 8N1·117B",
+    brief: "Reviewed five timeout paths in a seven-state sensor controller and traced a 117-byte UART message.",
     target: "Embedded SW Engineer (Automotive Electronics & Defense)",
     hw: "Xilinx Basys3 (Artix-7), DHT11, UART, 7-Seg FND (Motor/Rotary/RTC are in staged integration within the repository)",
     summary: "Implemented the DHT11 single-wire protocol as a 7-State FSM on a 100MHz Basys3, and defended against asynchronous sensor input with a 2-Stage Synchronizer, Open-Drain High-Z and five timeout recovery paths. Through Git commit comparison, I fixed the UART TX 16-bit framing and 16× baud error to 8N1 · 9600bps, and built a pipeline that snapshots six fields and serializes them as a 117-byte ASCII frame.",

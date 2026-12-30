@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" fill="none">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#315273"/></pattern></defs>
+<rect width="660" height="250" fill="#102439"/><rect width="660" height="250" fill="url(#grid)"/>
+<g stroke="#7bead1" stroke-width="3"><path d="M195 116H242l-9-9m9 9-9 9M417 116H464l-9-9m9 9-9 9"/>
+<rect x="59" y="65" width="106" height="101" rx="9" fill="#14374b"/>
+<rect x="81" y="85" width="62" height="61" rx="4" fill="#20596a"/>
+<path d="M77 53v12m18-12v12m18-12v12m18-12v12m18-12v12M77 166v12m18-12v12m18-12v12m18-12v12m18-12v12M47 81h12m-12 18h12m-12 18h12m-12 18h12m-12 18h12M165 81h12m-12 18h12m-12 18h12m-12 18h12m-12 18h12"/>
+<g fill="#16364f" stroke="#84c7ff"><rect x="287" y="59" width="109" height="80" rx="7"/><rect x="274" y="72" width="109" height="80" rx="7"/><rect x="261" y="85" width="109" height="80" rx="7"/></g>
+<path stroke="#84c7ff" d="M277 105h74m-74 17h74m-74 17h46"/>
+<rect x="490" y="65" width="132" height="88" rx="7" fill="#14374b"/><path d="M556 153v15m-32 0h64M529 110l18 18 36-40"/></g>
+<g fill="#e1f1ff" font-family="monospace" text-anchor="middle" font-size="19"><text x="112" y="215">Linux driver</text><text x="329" y="215">HTTP API</text><text x="556" y="215">PC client</text></g></svg>
