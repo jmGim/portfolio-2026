@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script src="site-common.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jongmin Kim — Resume | Embedded Linux BSP, Device Driver &amp; Firmware</title>
+  <meta name="description" content="1-Page ATS resume of Jongmin Kim — Embedded Linux BSP, Device Driver, RTOS Firmware and HIL Verification." />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='url(%23g)'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='16' fill='%23fff'%3EKJM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="site-common.css" />
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --ink-s: #334155;
+      --ink-m: #64748b;
+      --accent: #036e9b;
+      --border: #dbe3ee;
+    }
+    [data-theme="dark"] { --bg: #0f172a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.46;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Screen-only toolbar */
+    .toolbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, .92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="dark"] .toolbar {
+      background: rgba(15, 23, 42, .92);
+      border-bottom-color: rgba(255, 255, 255, .1);
+      color: #e2e8f0;
+    }
+    .toolbar-back {
+      font-weight: 700; font-size: 13px; color: var(--accent);
+      text-decoration: none; white-space: nowrap;
+    }
+    [data-theme="dark"] .toolbar-back { color: #62cff8; }
+    .toolbar-right { margin-left: auto; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .tb-group { display: flex; gap: 4px; }
+    .tb-btn {
+      height: 32px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; color: #334155;
+      font: 700 12px/1 inherit; cursor: pointer;
+    }
+    [data-theme="dark"] .tb-btn {
+      background: #1e293b; border-color: rgba(255, 255, 255, .14); color: #e2e8f0;
+    }
+    .tb-btn.active, .tb-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tb-btn.copied { border-color: #087963; color: #087963; }
+
+    /* Single A4 Sheet (ATS-friendly single-column layout) */
+    .sheet {
+      width: min(210mm, 96vw);
+      min-height: 297mm;
+      margin: 22px auto 40px;
+      padding: 12mm 14mm 11mm;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .08);
+    }
+    .sheet a { color: var(--accent); text-decoration: none; }
+    .sheet a:hover { text-decoration: underline; }
+
+    .cv-header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 7px; margin-bottom: 9px;
+    }
+    .cv-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+    .cv-name { font-size: 21px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .cv-role { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .cv-contact {
+      display: flex; flex-wrap: wrap; gap: 3px 12px;
+      margin-top: 4px; font-size: 11.2px; color: var(--ink-s);
+    }
+    .cv-mobility {
+      margin-top: 3px; font-size: 10.8px; font-weight: 600; color: var(--ink-m);
+    }
+
+    .cv-sec { margin-top: 9px; }
+    .cv-sec h2 {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .09em; color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px; margin-bottom: 5px;
+    }
+    .cv-summary { font-size: 11.2px; color: var(--ink-s); line-height: 1.5; }
+
+    .skills-table { width: 100%; border-collapse: collapse; font-size: 10.8px; }
+    .skills-table th {
+      width: 138px; text-align: left; vertical-align: top;
+      padding: 2px 8px 2px 0; font-weight: 700; color: var(--ink);
+      white-space: nowrap;
+    }
+    .skills-table td { padding: 2px 0; color: var(--ink-s); }
+
+    .cat-block { margin-bottom: 7px; }
+    .cat-block:last-child { margin-bottom: 0; }
+    .cat-label {
+      display: inline-block;
+      font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--ink); background: #f1f5f9; border: 1px solid var(--border);
+      border-radius: 4px; padding: 1px 7px; margin-bottom: 4px;
+    }
+    .proj-item { margin-bottom: 6px; break-inside: avoid; }
+    .proj-item:last-child { margin-bottom: 0; }
+    .proj-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .proj-title { font-size: 11.8px; font-weight: 800; color: var(--ink); }
+    .proj-meta { font-size: 10.5px; color: var(--ink-m); font-weight: 600; }
+    .proj-stack { font-size: 10.2px; color: var(--accent); font-weight: 700; margin: 1px 0 2px; }
+    .proj-bullets { padding-left: 15px; font-size: 10.8px; color: var(--ink-s); }
+    .proj-bullets li { margin-bottom: 1.5px; }
+
+    .edu-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 8px; flex-wrap: wrap; font-size: 11.2px; margin-bottom: 2px;
+    }
+    .edu-row strong { color: var(--ink); }
+    .edu-sub { font-size: 10.6px; color: var(--ink-s); margin-bottom: 3px; }
+    .cert-line { font-size: 10.8px; color: var(--ink-s); }
+
+    @page { size: A4; margin: 9.5mm 11mm; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .sheet {
+        width: 100%; min-height: 0; margin: 0; padding: 0;
+        border: 0; border-radius: 0; box-shadow: none;
+      }
+      .sheet a { color: var(--ink); }
+      .cat-label { background: #f8fafc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    @media (max-width: 640px) {
+      .sheet { padding: 18px 16px; }
+      .skills-table th { width: 105px; white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <a class="toolbar-back" href="index.html" id="back-link">← Portfolio</a>
+    <div class="toolbar-right">
+      <button type="button" class="tb-btn" id="copy-ats-btn">Copy ATS Text</button>
+      <button type="button" class="tb-btn primary" id="print-btn">Print / Save PDF</button>
+      <div class="tb-group" id="lang-group" role="group" aria-label="Language">
+        <button type="button" class="tb-btn" data-lang="en">EN</button>
+        <button type="button" class="tb-btn" data-lang="ko">KO</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sheet" id="resume-sheet" aria-live="polite"></main>
+
+  <script>
+    const LINKS = {
+      email: 'whdals5049@naver.com',
+      github: 'https://github.com/jmGim',
+      linkedin: 'https://www.linkedin.com/in/%EC%A2%85%EB%AF%BC-%EA%B9%80-b59839378/',
+      portfolio: 'https://jmgim.github.io/portfolio-2026/'
+    };
+
+    const RESUME_DATA = {
+      en: {
+        name: 'Jongmin Kim',
+        role: 'Embedded Software Engineer — Linux BSP · Device Driver · MCU Firmware',
+        mobility: 'Open to Onsite / Hybrid & International Relocation (2+ years) · Evidence-Driven Hardware–Software Integration',
+        summary: 'Embedded Systems Engineering graduate (B.S., GPA 4.17/4.5) working across the Linux BSP, device driver, RTOS firmware and hardware verification boundary. Focused on reproducible root-cause isolation, explicit separation of measured vs. unverified scope, deterministic timing budgets and automated hardware-in-the-loop (HIL) validation.',
+        skills: [
+          ['Linux BSP & Drivers', 'Character Device Contracts (open/read/write/ioctl/poll), Kernel Module Build (ledkey_dev.ko · insmod/dmesg), Cross-Compilation, Qt6 (QSocketNotifier)'],
+          ['Firmware & RTOS', 'FreeRTOS (CMSIS-RTOS2, 6-Task, Mutex/Semaphore), STM32 HAL/LL & Bare-Metal C, 512KB Flash OTA Partitioning, Verilog HDL (1-Wire/UART FSM)'],
+          ['Languages & Build', 'C, C++, Python, Verilog HDL, Linux Shell, Makefile, CMake, GCC, GDB, Static/Shared Libraries (.so)'],
+          ['Hardware, Bus & HIL', 'Video SoC (Linux), STM32F4, Raspberry Pi, FPGA (Basys3), Jetson Nano · I2C, UART (DMA), CAN, SPI · Oscilloscope, ST-Link, GitLab CI, Docker (armhf), JIRA']
+        ],
+        categories: [
+          {
+            label: 'Embedded Linux BSP & Device Driver',
+            items: [
+              {
+                title: 'Video SoC Frame Integrity Diagnostics',
+                period: '2026',
+                stack: 'Embedded Linux · C · DMA · HTTP API · Python · CRC32',
+                linkLabel: 'Case Study',
+                linkUrl: 'posts/frame-integrity.html',
+                bullets: [
+                  'Traced camera frame transfers across Linux driver read-bounds/mutex serialization, C HTTP API byte-count checks and a Python test client.',
+                  'Injected 5 simulated responses (valid, 21/24B truncated, wrong CRC, HTTP 400, missing CRC), isolating a silent-save gap on omitted CRC and defining board-level DMA coherence test criteria.'
+                ]
+              },
+              {
+                title: 'Linux Character Device (/dev/ledkey) & Qt6 Event-Loop Integration',
+                period: '2026.07',
+                stack: 'Embedded Linux · ledkey_dev.ko · C/C++ · Qt6 · QSocketNotifier · TCP · SQLite · OpenCV',
+                linkLabel: 'GitHub',
+                linkUrl: 'https://github.com/jmGim/qt_src/tree/main/qt_src/',
+                bullets: [
+                  'Cross-compiled and loaded a Linux character driver module (file_operations: open/read/write/unlocked_ioctl/poll/release, Major 230/0) on Raspberry Pi, cross-verifying syscall paths via insmod/rmmod and dmesg.',
+                  'Wired /dev/ledkey readiness into the Qt6 event loop via QSocketNotifier with TCP routing, SQLite logging and OpenCV ROI checks; documented 3 code-review remediation proposals (framing, prepared queries, thread safety).'
+                ]
+              }
+            ]
+          },
+          {
+            label: 'MCU Firmware, RTOS & Hardware Timing',
+            items: [
+              {
+                title: 'STM32F411 3-Axis Gimbal — FreeRTOS Control & Fail-Safe Architecture',
+                period: '2026.04 – 2026.08',
+                stack: 'STM32F411 · FreeRTOS (6 Tasks) · I2C Mutex · EXTI · UART DMA · 512KB Flash OTA',
+                linkLabel: 'GitHub',
+                linkUrl: 'https://github.com/KCCI-Ottogi/Gimbal_IMU_STM32F411',
+                bullets: [
+                  'Designed Driver–Service–AP layers across 6 FreeRTOS tasks with EXTI Semaphore acquisition (MPU6050, 50Hz) and Mutex-serialized I2C1 bus sharing (HMC5883L); quantified a 2.52ms/20ms (12.6%) bus budget.',
+                  'Captured task stack exhaustion (myTaskMag min free = 0B) via vApplicationStackOverflowHook, designed 9-clock SCL bus recovery, and resolved CLI starvation via priority ordering (32/29/27), ≥100ms text rate-limit and binary telemetry split.'
+                ]
+              },
+              {
+                title: 'FPGA (Basys3) DHT11/UART RTL & ATmega328P Bare-Metal GPS',
+                period: '2026.03 – 2026.04',
+                stack: 'Verilog HDL (100MHz) · 1-Wire FSM · Oscilloscope · AVR-GCC · Bare-Metal C · Register UART',
+                linkLabel: 'GitHub (RTL)',
+                linkUrl: 'https://github.com/jmGim/Verilog_2026/tree/main/18.smart_air_conditioner',
+                bullets: [
+                  'Built a 7-state DHT11 FSM with 2-stage CDC, open-drain High-Z (1\'bz) fix and 5 timeout paths verified on an oscilloscope; corrected UART TX 16-bit/16x baud bug to 8N1 9600bps (44.4% fewer bits/char) with 117B atomic snapshot.',
+                  'Replaced TinyGPS++ on ATmega328P with a custom NMEA parser and PB4/PD1 hybrid UART (direct UDR0/UCSR0A TX), reducing RAM by 53.8% (304B) and Flash by 59.9% (5.3KB).'
+                ]
+              }
+            ]
+          },
+          {
+            label: 'System Verification, HIL & Edge Integration',
+            items: [
+              {
+                title: 'BMS / EVSE OTA Platform & Offline HIL CI Pipeline',
+                period: '2026.07 – 2026.08',
+                stack: 'STM32F429/F446 · CAN (500kbps) · OTA Bootloader · Raspberry Pi (armhf) · Docker · GitLab CI · JIRA',
+                linkLabel: 'CAN / OTA Notes',
+                linkUrl: 'posts/bms-fresh-ack-relay-troubleshooting.html',
+                bullets: [
+                  'Drafted 36 ASPICE-style SWRS/TS requirements and built a split GitLab CI pipeline (Ubuntu static/host runner + Raspberry Pi armhf Docker HIL runner with ST-Link udev rules and linux/arm/v7 ABI matching).',
+                  'Blocked False-PASS verdicts with independent SWRS/ICD test oracles, CAN Fresh ACK sequence checks, GPIO/relay feedback separation and Flash partition CI gates while transparently flagging unverified ECU states.'
+                ]
+              },
+              {
+                title: 'Jetson Nano TensorRT Optimization & Edge Retail Gateway',
+                period: '2026.07 – 2026.08',
+                stack: 'Jetson Nano · YOLOv8 · TensorRT FP16 · Mosquitto MQTT · Python / Micronaut · MySQL · Grafana · systemd',
+                linkLabel: 'GitHub',
+                linkUrl: 'https://github.com/jmGim/edge-retail-platform',
+                bullets: [
+                  'Converted YOLOv8s to TensorRT FP16 under identical 300-frame warm-up-isolated benchmarks (+24.9% E2E FPS, −18.6% p95 latency) and integrated a Raspberry Pi MQTT-to-MySQL/Grafana gateway with duplicate eventId protection.'
+                ]
+              }
+            ]
+          }
+        ],
+        eduTitle: 'Tech University of Korea — B.S. in Embedded Systems Engineering',
+        eduMeta: 'GPA 4.17 / 4.5 (Major 4.07 / 4.5)',
+        eduSub: 'Publication & Awards: 2022 KICS Fall Conference Silver Award (DBpia: Data-Driven Autonomous Parking) · 2023 President’s Cup Robot Programming 2nd Place · 7 Merit Scholarships',
+        certLine: '<strong>Certifications &amp; Languages:</strong> Engineer Embedded Systems · Engineer Information Processing · Korean (Native) · English (Professional Working Proficiency, OPIC IH)'
+      },
+      ko: {
+        name: '김종민 (Jongmin Kim)',
+        role: '임베디드 SW 엔지니어 — Linux BSP · 디바이스 드라이버 · MCU 펌웨어',
+        mobility: '1순위 Embedded Linux BSP · 2순위 Device Driver / MCU Firmware · 해외 현지 근무·이주 가능 (2년+)',
+        summary: '임베디드시스템전공(학점 4.17/4.5). Embedded Linux BSP·디바이스 드라이버·RTOS 펌웨어·하드웨어 검증 경계 중심. 문제 재현 기반 원인 격리, 실측·미검증 경계 명확화, 타이밍 예산 정량화 및 자동화 HIL 검증 수행',
+        skills: [
+          ['Linux BSP · 드라이버', '문자 장치(open/read/write/ioctl/poll) 분석·연동, 커널 모듈 빌드(ledkey_dev.ko · insmod/dmesg), 크로스 컴파일, Qt6(QSocketNotifier)'],
+          ['펌웨어 · RTOS', 'FreeRTOS(CMSIS-RTOS2, 6-Task, Mutex/Semaphore), STM32 HAL/LL·Bare-metal C, 512KB Flash OTA 파티셔닝, Verilog HDL(1-Wire/UART FSM)'],
+          ['언어 · 빌드', 'C, C++, Python, Verilog HDL, Linux Shell, Makefile, CMake, GCC, GDB, 정적/동적 라이브러리(.so)'],
+          ['하드웨어 · 버스 · HIL', 'Video SoC(Linux), STM32F4, Raspberry Pi, FPGA(Basys3), Jetson Nano · I²C, UART(DMA), CAN, SPI · Oscilloscope, ST-Link, GitLab CI, Docker(armhf), JIRA']
+        ],
+        categories: [
+          {
+            label: 'Embedded Linux BSP · Device Driver',
+            items: [
+              {
+                title: '영상 SoC 프레임 무결성 진단',
+                period: '2026',
+                stack: 'Embedded Linux · C · DMA · HTTP API · Python · CRC32',
+                linkLabel: '상세 분석',
+                linkUrl: 'posts/frame-integrity.html',
+                bullets: [
+                  'Linux 디바이스 드라이버(읽기 범위 검사·Mutex 직렬화) → C HTTP API(복사 길이 비교) → Python 테스트 앱 프레임 전달 경로 추적',
+                  '모의 응답 5종(정상·21/24B 부분 수신·CRC 불일치·HTTP 400·CRC 누락) 주입으로 CRC 누락 미확인 저장 갭 식별 및 보드 DMA 일관성 판정 기준 도출'
+                ]
+              },
+              {
+                title: 'Linux 문자 장치(/dev/ledkey) 크로스 컴파일 및 Qt6 이벤트 루프 연동',
+                period: '2026.07',
+                stack: 'Embedded Linux · ledkey_dev.ko · C/C++ · Qt6 · QSocketNotifier · TCP · SQLite · OpenCV',
+                linkLabel: 'GitHub',
+                linkUrl: 'https://github.com/jmGim/qt_src/tree/main/qt_src/',
+                bullets: [
+                  'Raspberry Pi 문자 장치 모듈(file_operations: open/read/write/unlocked_ioctl/poll/release, Major 230/0) 크로스 컴파일 및 insmod/dmesg 호출 경로 교차 검증',
+                  'QSocketNotifier 기반 /dev/ledkey Qt6 이벤트 루프 연동, TCP·SQLite·OpenCV 통합 및 코드 리뷰 개선안 3건(프레이밍·prepared query·스레드 안전성) 문서화'
+                ]
+              }
+            ]
+          },
+          {
+            label: 'MCU Firmware · RTOS · Hardware Timing',
+            items: [
+              {
+                title: 'STM32F411 3축 짐벌 — FreeRTOS 실시간 제어 및 Fail-Safe 아키텍처',
+                period: '2026.04 ~ 2026.08',
+                stack: 'STM32F411 · FreeRTOS (6-Task) · I²C Mutex · EXTI · UART DMA · 512KB Flash OTA',
+                linkLabel: 'GitHub',
+                linkUrl: 'https://github.com/KCCI-Ottogi/Gimbal_IMU_STM32F411',
+                bullets: [
+                  'Driver–Service–AP 계층·6-Task 분리, MPU6050(50Hz EXTI Semaphore)·HMC5883L 공유 I²C1 Mutex 직렬화 및 2.52ms/20ms(12.6%) 버스 예산 산출',
+                  'vApplicationStackOverflowHook(myTaskMag 여유 0B) 포착, SCL 9-Clock 수동 복구 설계, 우선순위(32/29/27)·Text ≥100ms 제한·Binary 분리로 CLI 기아 해결'
+                ]
+              },
+              {
+                title: 'FPGA (Basys3) DHT11/UART RTL 및 ATmega328P Bare-metal GPS',
+                period: '2026.03 ~ 2026.04',
+                stack: 'Verilog HDL (100MHz) · 1-Wire FSM · Oscilloscope · AVR-GCC · Bare-Metal C · Register UART',
+                linkLabel: 'GitHub (RTL)',
+                linkUrl: 'https://github.com/jmGim/Verilog_2026/tree/main/18.smart_air_conditioner',
+                bullets: [
+                  '2-Stage CDC·Open-Drain(1\'bz) 수정·5 Timeout 경로 포함 7-State DHT11 FSM 오실로스코프 파형 검증 및 UART TX 8N1 9600bps 교정(문자당 비트 44.4% 감소)·117B 직렬화',
+                  'TinyGPS++ 제거 커스텀 NMEA 파서 및 PB4/PD1 하이브리드 UART(UDR0/UCSR0A 직접 제어)로 RAM 53.8%(304B)·Flash 59.9%(5.3KB) 절감 실측'
+                ]
+              }
+            ]
+          },
+          {
+            label: 'System Verification · HIL · Edge Integration',
+            items: [
+              {
+                title: 'BMS · EVSE OTA 플랫폼 및 오프라인 HIL CI 파이프라인',
+                period: '2026.07 ~ 2026.08',
+                stack: 'STM32F429/F446 · CAN (500kbps) · OTA Bootloader · Raspberry Pi (armhf) · Docker · GitLab CI · JIRA',
+                linkLabel: 'CAN·OTA 분석',
+                linkUrl: 'posts/bms-fresh-ack-relay-troubleshooting.html',
+                bullets: [
+                  'ASPICE 형식 참고 SWRS/TS 36건 작성 및 Ubuntu(정적/Host) + Raspberry Pi armhf Docker HIL Runner(ST-Link udev·linux/arm/v7 ABI 정합) CI 파이프라인 구축',
+                  '독립 SWRS/ICD 오라클·CAN Fresh ACK 시퀀스·GPIO 출력/접점 피드백 분리·Flash 경계 CI Gate 적용 및 미검증 ECU 상태 경계 명시'
+                ]
+              },
+              {
+                title: 'Jetson Nano TensorRT FP16 최적화 및 Edge Retail Gateway',
+                period: '2026.07 ~ 2026.08',
+                stack: 'Jetson Nano · YOLOv8 · TensorRT FP16 · Mosquitto MQTT · Python / Micronaut · MySQL · Grafana · systemd',
+                linkLabel: 'GitHub',
+                linkUrl: 'https://github.com/jmGim/edge-retail-platform',
+                bullets: [
+                  '동일 영상 300-Frame(Warm-up 분리) 벤치마크 기반 YOLOv8s TensorRT FP16 최적화(E2E FPS +24.9%, p95 −18.6%) 및 RPi MQTT→MySQL/Grafana 게이트웨이(중복 eventId 차단) 연동'
+                ]
+              }
+            ]
+          }
+        ],
+        eduTitle: '한국공학대학교 — 전자공학부 임베디드시스템전공 (학사)',
+        eduMeta: '학점 4.17 / 4.5 (전공 4.07 / 4.5 · 성적장학금 7회)',
+        eduSub: '논문 · 수상: 2022 한국통신학회 추계학술대회 은상 (DBpia 자율주차 논문 게재) · 2023 총장배 로봇프로그래밍(AI-EYE) 2등상',
+        certLine: '<strong>자격 · 어학:</strong> 임베디드기사 · 정보처리기사 · 컴퓨터시스템기사 · ADsP · SQLD · 영어 OPIC IH / TOEIC 860'
+      }
+    };
+
+    function renderResume() {
+      const lang = Site.getLanguage();
+      const en = lang === 'en';
+      const d = RESUME_DATA[lang];
+      document.title = en
+        ? 'Jongmin Kim — Resume | Embedded Linux BSP, Device Driver & Firmware'
+        : '김종민 — 이력서 | Embedded Linux BSP · Device Driver · Firmware';
+
+      document.querySelectorAll('#lang-group .tb-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.getElementById('back-link').textContent = en ? '← Portfolio' : '← 포트폴리오';
+      document.getElementById('print-btn').textContent = en ? 'Print / Save PDF' : '인쇄 / PDF 저장';
+      document.getElementById('copy-ats-btn').textContent = en ? 'Copy ATS Text' : 'ATS 텍스트 복사';
+
+      const categoriesHtml = d.categories.map(cat => `
+        <div class="cat-block">
+          <div class="cat-label">${cat.label}</div>
+          ${cat.items.map(p => {
+            const isExt = /^https?:/.test(p.linkUrl);
+            const attr = isExt ? 'target="_blank" rel="noreferrer"' : '';
+            return `
+              <article class="proj-item">
+                <div class="proj-head">
+                  <span class="proj-title">${p.title}</span>
+                  <span class="proj-meta">${p.period} · <a href="${p.linkUrl}" ${attr}>${p.linkLabel}</a></span>
+                </div>
+                <div class="proj-stack">${p.stack}</div>
+                <ul class="proj-bullets">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+              </article>`;
+          }).join('')}
+        </div>`).join('');
+
+      document.getElementById('resume-sheet').innerHTML = `
+        <header class="cv-header">
+          <div class="cv-top">
+            <h1 class="cv-name">${d.name}</h1>
+            <span class="cv-role">${d.role}</span>
+          </div>
+          <div class="cv-contact">
+            <span><a href="mailto:${LINKS.email}">${LINKS.email}</a></span>
+            <span><a href="${LINKS.github}" target="_blank" rel="noreferrer">github.com/jmGim</a></span>
+            <span><a href="${LINKS.linkedin}" target="_blank" rel="noreferrer">linkedin.com/in/jongmin-kim</a></span>
+            <span><a href="index.html">jmgim.github.io/portfolio-2026</a></span>
+          </div>
+          <div class="cv-mobility">${d.mobility}</div>
+        </header>
+
+        <section class="cv-sec">
+          <h2>${en ? 'Summary' : '요약'}</h2>
+          <p class="cv-summary">${d.summary}</p>
+        </section>
+
+        <section class="cv-sec">
+          <h2>${en ? 'Technical Skills' : '핵심 기술'}</h2>
+          <table class="skills-table"><tbody>
+            ${d.skills.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+          </tbody></table>
+        </section>
+
+        <section class="cv-sec">
+          <h2>${en ? 'Selected Engineering Projects (By Role Category)' : '대표 프로젝트 (직무 카테고리별)'}</h2>
+          ${categoriesHtml}
+        </section>
+
+        <section class="cv-sec">
+          <h2>${en ? 'Education, Publication & Certifications' : '학력 · 논문 · 자격'}</h2>
+          <div class="edu-row">
+            <strong>${d.eduTitle}</strong>
+            <span>${d.eduMeta}</span>
+          </div>
+          <p class="edu-sub">${d.eduSub}</p>
+          <p class="cert-line">${d.certLine}</p>
+        </section>
+      `;
+      Site.updateLanguageLinks();
+    }
+
+    function buildPlainAtsText() {
+      const lang = Site.getLanguage();
+      const d = RESUME_DATA[lang];
+      const lines = [
+        d.name,
+        d.role,
+        `Email: ${LINKS.email} | GitHub: ${LINKS.github} | LinkedIn: ${LINKS.linkedin} | Portfolio: ${LINKS.portfolio}`,
+        d.mobility,
+        '',
+        'SUMMARY',
+        d.summary,
+        '',
+        'TECHNICAL SKILLS',
+        ...d.skills.map(([k, v]) => `- ${k}: ${v}`),
+        '',
+        'SELECTED PROJECTS'
+      ];
+      d.categories.forEach(cat => {
+        lines.push(`[${cat.label}]`);
+        cat.items.forEach(p => {
+          lines.push(`${p.title} (${p.period}) — ${p.stack}`);
+          p.bullets.forEach(b => lines.push(`  - ${b}`));
+        });
+        lines.push('');
+      });
+      lines.push('EDUCATION & CERTIFICATIONS');
+      lines.push(`${d.eduTitle} | ${d.eduMeta}`);
+      lines.push(d.eduSub);
+      lines.push(d.certLine.replace(/<[^>]+>/g, ''));
+      return lines.join('\n');
+    }
+
+    document.getElementById('lang-group').addEventListener('click', e => {
+      const b = e.target.closest('.tb-btn');
+      if (b) Site.setLanguage(b.dataset.lang);
+    });
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+    document.getElementById('copy-ats-btn').addEventListener('click', () => {
+      const btn = document.getElementById('copy-ats-btn');
+      const txt = buildPlainAtsText();
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+      }).finally(() => {
+        btn.classList.add('copied');
+        btn.textContent = Site.getLanguage() === 'en' ? 'Copied ✓' : '복사됨 ✓';
+        setTimeout(() => { btn.classList.remove('copied'); renderResume(); }, 1800);
+      });
+    });
+
+    Site.onChange(renderResume);
+    renderResume();
+  </script>
+</body>
+</html>

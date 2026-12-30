@@ -11,6 +11,8 @@ const UI = {
     snapLayer: '타겟 계층', snapScope: '담당 범위', snapVerif: '검증 방식', snapEvidence: '핵심 근거',
     copyLink: '링크 복사', copiedLink: '복사됨 ✓',
     copyEmail: '복사', copiedEmail: '복사됨 ✓',
+    notesCount: n => `📝 기술 기록 ${n}건`,
+    layerNotesLabel: '연관 기술 기록:',
     role: '💼 담당 역할', arch: '🏗️ 시스템 구성',
     detail: '📌 핵심 구현 및 동작 원리', verif: '📊 동작 조건 및 검증 근거',
     ts: '🔧 트러블 슈팅 (Troubleshooting)', tsSimple: '🔧 트러블슈팅 / 오차 검증 경험',
@@ -25,6 +27,8 @@ const UI = {
     snapLayer: 'Target Layer', snapScope: 'Ownership', snapVerif: 'Verification', snapEvidence: 'Key Evidence',
     copyLink: 'Copy link', copiedLink: 'Copied ✓',
     copyEmail: 'Copy', copiedEmail: 'Copied ✓',
+    notesCount: n => `📝 ${n} ${n === 1 ? 'Note' : 'Notes'}`,
+    layerNotesLabel: 'Related notes:',
     role: '💼 Role & Responsibilities', arch: '🏗️ System Architecture',
     detail: '📌 Key Implementation & How It Works', verif: '📊 Operating Conditions & Verification',
     ts: '🔧 Troubleshooting', tsSimple: '🔧 Troubleshooting / Error Verification',
@@ -68,6 +72,11 @@ function refreshCards() {
     card.querySelector('.project-card-img').alt = p.title;
     const max = card.classList.contains('project-card--main') ? 6 : 4;
     card.querySelector('.project-card-tags').innerHTML = p.tags.slice(0, max).map(t => `<span class="tag-mini">${t}</span>`).join('');
+    const noteEl = card.querySelector('.project-card-notes');
+    if (noteEl) {
+      const n = (p.links || []).filter(([, u]) => /^posts\//.test(u)).length;
+      noteEl.textContent = n ? ui().notesCount(n) : '';
+    }
     card.setAttribute('aria-label', p.title + ' ' + ui().detailAria);
   });
 }

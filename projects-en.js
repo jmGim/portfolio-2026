@@ -52,7 +52,6 @@ window.projectsEn = {
     },
     brief: "Connects the Raspberry Pi LED/KEY device file to the Qt event loop, extended with TCP, sensor charts, SQLite and OpenCV",
     period: "2026.07.03 ~ 2026.07.10 (Git commit range)",
-    target: "Qt Application / Embedded Linux System Integration",
     hw: "Raspberry Pi LED/KEY setup, /dev/ledkey, USB webcam, Qt Widgets·Charts·SQL·WebEngine, OpenCV",
     summary: "Built a Qt device-access layer (LedKeyDev) on top of the Linux device file /dev/ledkey and wired KEY input and LED output to a dial, checkboxes and an LCD. The app was then extended with a TCP client, real-time sensor charts, SQLite history management, and OpenCV color classification and change detection. The kernel driver itself is out of scope for this project; the focus is user-space system integration that uses the driver interface.",
     role: [
@@ -126,19 +125,18 @@ window.projectsEn = {
 
   bmsota: {
     title: "BMS OTA Integration Platform",
-    subtitle: "ASPICE-based SWRS definition and offline HIL pipeline",
+    subtitle: "Requirements/test specification (SWRS/TS) and offline HIL pipeline",
     snapshot: {
       layer: "OTA Bootloader · CAN · RPi HIL · CI/CD",
-      scope: "ASPICE SWRS/TS · QA/HIL automation",
+      scope: "SWRS/TS drafting · QA/HIL automation",
       verif: "Ubuntu Static/Host + RPi HIL pipeline",
       evidence: "36 reqs · Fresh ACK & power-loss analysis"
     },
     brief: "Translated 36 requirements into test criteria and separated stale CAN data from a new relay acknowledgement.",
-    target: "Embedded SW Engineer (Automotive Electronics & Defense)",
     hw: "Raspberry Pi (HIL-PI), STM32F446 (BMS), STM32F429 (EVSE), ST-Link",
-    summary: "In a Local Gateway environment that connects STM32-based BMS and EVSE controllers over CAN/WiFi, I defined ASPICE-based software requirements (SWRS) and built an offline automated HIL (Hardware-in-the-Loop) verification pipeline using Raspberry Pi + Docker + GitLab Runner.",
+    summary: "In a Local Gateway environment connecting STM32-based BMS and EVSE controllers over CAN/WiFi, drafted ASPICE-style software requirements (SWRS) and test specifications, and built an offline automated HIL (Hardware-in-the-Loop) verification pipeline using Raspberry Pi, Docker and GitLab Runner.",
     role: [
-      "Authored ASPICE-based SWRS (Software Requirements Specification): 12 BMS, 8 EVSE, 7 CAN and 9 OTA requirements",
+      "Drafted ASPICE-style SWRS (12 BMS, 8 EVSE, 7 CAN and 9 OTA requirements)",
       "Set up Docker Engine and the GitLab Runner HIL-PI infrastructure on Raspberry Pi 32-bit (armhf)",
       "Wrote Test Specifications based on boundary value, equivalence partition and decision table, and applied independent Oracle verification",
       "Implemented verification logic for the EVSE safe state (PE11 LOW) and BMS Fault/Permit communication reliability through CAN/UART protocol analysis"
@@ -147,7 +145,7 @@ window.projectsEn = {
     architecture: ["Local Gateway Server", "Raspberry Pi HIL Runner", "STM32F446 BMS Controller", "STM32F429 EVSE Controller", "CAN Transceiver", "OTA Bootloader"],
     detailSections: [
       {
-        heading: "📋 ASPICE-based Software Requirements (SWRS) and Test Specification",
+        heading: "📋 Software Requirements (SWRS) and Test Specification",
         desc: "Rather than plain functional descriptions, I defined 36 SHALL requirements with measurable thresholds and boundary values, and designed an infrastructure that cross-checks the product's C function results back-to-back against an independent Oracle.",
         bullets: [
           "<strong>BMS Fault logic:</strong> strict conditions such as cell voltage (OV above 4200mV, clear below 4150mV), temperature (OT above 55°C) and Shunt/Hall difference above 500mA",
@@ -221,7 +219,6 @@ window.projectsEn = {
       evidence: "2.52ms/20ms (12.6%) · Stack Hook · 9-clock recovery"
     },
     brief: "Separated command handling from high-rate telemetry to keep the six-task controller responsive.",
-    target: "Embedded SW Engineer (Automotive Electronics & Defense)",
     hw: "STM32F411, MPU6050 (6-axis IMU), HMC5883L (3-axis magnetometer), SG90 Servo ×3",
     summary: "A 3-axis gimbal that fuses 9-axis data from the MPU6050 and HMC5883L to estimate Roll/Pitch/Yaw and compensates by driving SG90 servos opposite to the external tilt. Responsibilities are separated across a Driver–Service–AP layering and six FreeRTOS tasks, and Event-Driven sensor acquisition plus Fail-Safe recovery keep control even on sensor or communication faults.",
     role: [
@@ -335,7 +332,7 @@ window.projectsEn = {
     summary: "A rhythm game built with C and the SDL2 library that applies an algorithm to Fourier-transform (FFT) the microphone input signal and judge the user's pitch in real time.",
     role: [
       "User audio input handling and real-time frequency analysis based on Fourier theory (Pitch Detection)",
-      "Used AI tools such as Gemini for over 95% of the work to bridge and optimize the gap between the mathematical algorithm and C code",
+      "Integrated the FFT pitch-detection routine into the C/SDL2 audio loop and tuned buffer latency",
       "SDL2-based rendering and game-loop (frame-rate) synchronization"
     ],
     architecture: [
@@ -360,7 +357,6 @@ window.projectsEn = {
       evidence: "inout 1'bz fix · 5 timeouts · 8N1 9600bps"
     },
     brief: "Reviewed five timeout paths in a seven-state sensor controller and traced a 117-byte UART message.",
-    target: "Embedded SW Engineer (Automotive Electronics & Defense)",
     hw: "Xilinx Basys3 (Artix-7), DHT11, UART, 7-Seg FND (Motor/Rotary/RTC are in staged integration within the repository)",
     summary: "Implemented the DHT11 single-wire protocol as a 7-State FSM on a 100MHz Basys3, and defended against asynchronous sensor input with a 2-Stage Synchronizer, Open-Drain High-Z and five timeout recovery paths. Through Git commit comparison, I fixed the UART TX 16-bit framing and 16× baud error to 8N1 · 9600bps, and built a pipeline that snapshots six fields and serializes them as a 117-byte ASCII frame.",
     role: [
@@ -516,22 +512,22 @@ window.projectsEn = {
     brief: "IoT vending machine real-time inventory dashboard",
     summary: "An integrated system that collects sales and sensor data from multiple vending machine terminals on a central server, and when stock runs low, physically restocks using stepper motors in an STM32-based smart warehouse.",
     role: [
-      "Operated two vending machine terminals (Arduino) at the same time and implemented sensor/motor control logic",
-      "Built a C socket server on Raspberry Pi and designed the MariaDB-backed database",
-      "PHP Dashboard visualization using queries (temperature/humidity, sales monitoring)",
-      "Implemented automatic restocking (RESTOCK) logic through STM32 stepper motor control"
+      "Operated two vending machine terminals (Arduino + ESP-01 WiFi) simultaneously with sensor and servo control",
+      "Built a C socket server on Raspberry Pi and designed the MariaDB database schema",
+      "PHP dashboard visualization using queries (temperature/humidity, sales monitoring)",
+      "Implemented automatic restocking (RESTOCK) on STM32F411RE (CMake build, Bluetooth) with stepper motor control"
     ],
     architecture: [
-      "Arduino Vending Machine 1 & 2",
-      "RPi Socket Server + DB",
+      "Arduino + ESP-01 Vending 1 & 2 (WiFi)",
+      "RPi C Socket Server + MariaDB",
       "PHP Web Dashboard",
-      "STM32 Stock Manager"
+      "STM32F411RE Stock Manager (BT)"
     ],
     troubleshooting: [
       "[개선] Defined a protocol to prevent communication collisions when AI and sensor events occur simultaneously",
       "[최적화] Transaction management to reduce database query load in multi-device communication"
     ],
-    links: ["GitHub Org"]
+    links: ["GitHub Org", "Server Repo", "Stock Manager (STM32)"]
   },
 
   store: {
@@ -586,33 +582,10 @@ window.projectsEn = {
       "Data Analysis Model"
     ],
     troubleshooting: [
-      "[강점] Overcame the lack of QA testing experience through the ability to derive formulas from data and self-verify",
+      "[성과] Derived a polynomial regression model from physical test runs to calibrate motor error",
       "[해결] Compensated for motor speed loss caused by battery voltage drop with a formula weight"
     ],
     links: ["DBpia Paper"]
-  },
-
-  cctv: {
-    title: "Smart CCTV Monitoring",
-    subtitle: "Raspberry Pi cross-compilation and video streaming",
-    brief: "Cross-compile-based video streaming system",
-    summary: "A Linux-based project that performed cross-compilation for the target board on Raspberry Pi (scp, nfs) and tried to integrate dual motors for camera angle control with MPEG-2 video streaming.",
-    role: [
-      "Built and deployed a cross-compile toolchain for Raspberry Pi on an Ubuntu host",
-      "Applied MPEG-2 streaming to compose a real-time video delivery pipeline",
-      "Designed motor control logic to drive a 2-axis (Pan/Tilt) camera"
-    ],
-    architecture: [
-      "Host (Ubuntu)",
-      "Target (Raspberry Pi)",
-      "MPEG-2 Streamer",
-      "Pan/Tilt Motor"
-    ],
-    troubleshooting: [
-      "[배움] Learned the importance of the hardware timer structure through a timer resource conflict (a failure) during simultaneous motor control",
-      "[성과] Video streaming (MPEG) ran correctly, improving my understanding of network-based media delivery"
-    ],
-    links: ["Local project (private repository)"]
   },
 
   yolo: {
@@ -629,21 +602,21 @@ window.projectsEn = {
     role: [
       "Collected and labeled 300 real-environment images plus 2,000 images of camera angles, low quality and cart-occlusion scenes (4 classes)",
       "Confirm ADD on 15% boundary overlap held for 2 consecutive frames; REMOVE priority handling and re-entry lock suppress ±1 event oscillation",
-      "Confirm payment once when the cart's bottom-left coordinate enters the payment zone; OpenCV shows a 1-second completion indicator",
-      "YOLOv8s FP16 TensorRT conversion — same video, 30-frame warm-up, 300-frame measurement, CSV/JSON/tegrastats benchmark"
+      "YOLOv8s FP16 TensorRT conversion — same video, 30-frame warm-up, 300-frame measurement, CSV/JSON/tegrastats benchmark",
+      "Integrated Raspberry Pi Edge Gateway (Mosquitto · Python/Java Micronaut · MySQL · Grafana · systemd/Docker) with duplicate eventId guard"
     ],
     architecture: [
-      "Jetson Nano (YOLOv8 + TensorRT)",
+      "Jetson Nano (YOLOv8 + TensorRT FP16)",
       "ByteTrack cart state machine",
-      "OpenCV payment-zone decision",
-      "MQTT Broker (retail/jetson-01/#)"
+      "Eclipse Mosquitto + RPi Edge Gateway (Python / Micronaut)",
+      "MySQL transactional storage + Grafana dashboard"
     ],
     troubleshooting: [
       "[분석] Detection loss after cart occlusion → ADD confirmed by preserving track ID and motion direction; duplicates prevented by a re-entry lock after REMOVE",
       "[최적화] PyTorch FPS 4.116 → TensorRT FP16 FPS 5.140 (+24.9%), p95 260.244→211.846ms (−18.6%), backend reduced 33.4%",
       "[신뢰성] With no n.pt baseline, the n FP16 7.132 FPS is separated as 'next candidate performance' rather than an improvement rate — an honest QA attitude without exaggeration"
     ],
-    links: ["GitHub"]
+    links: ["GitHub · Edge Gateway"]
   },
 
   gps: {
@@ -656,7 +629,6 @@ window.projectsEn = {
       evidence: "RAM -53.8% (304B) · Flash -59.9% (5.3KB)"
     },
     brief: "ATmega328P Baremetal GPS / NMEA parser / memory optimization",
-    target: "Embedded SW Engineer (low-power / resource-constrained domain)",
     hw: "Arduino UNO (ATmega328P), GY-NEO6MV2 (u-blox 6 GPS module), MS621FE backup battery",
     summary: "A project that drops dependence on an external library (TinyGPS++) and builds custom firmware that parses raw NMEA data directly, maximizing the resources of the 2KB RAM / 32KB Flash ATmega328P. To overcome the physical limit of a single hardware UART, I designed a hybrid communication architecture that physically separates GPS reception (bit-banging, PB4) from PC transmission (HW UART, PD1).",
     role: [
@@ -698,7 +670,7 @@ window.projectsEn = {
       "[해결] After moving to a 9th-floor rooftop (line-of-sight), Hot Start (MS621FE backup battery) worked and coordinates were received within 5m error",
       "[최적화] 17.3 percentage points less RAM and 24.6 less Flash than TinyGPS++ — measured proof of the resource efficiency of direct baremetal C control"
     ],
-    capabilitySummary: "Designed <strong>baremetal firmware that controls registers directly</strong> without external libraries in an extreme 2KB RAM · 32KB Flash environment. I have internalized the <strong>embedded engineer's debugging methodology</strong> of eliminating layered hypotheses — software timing, voltage conflicts, multipath — step by step.",
+    capabilitySummary: "Implemented <strong>direct-register bare-metal firmware</strong> without external libraries within 2KB RAM / 32KB Flash, isolating software timing, voltage conflicts and multipath step by step.",
     links: ["GitHub"]
   },
 
@@ -712,21 +684,20 @@ window.projectsEn = {
       evidence: "Shared SNS cut cost ~12% · 4-stage CI/CD"
     },
     brief: "AWS CloudTrail events → real-time Slack alerts / Terraform IaC / GitLab CI/CD",
-    target: "DevOps / Cloud Engineer (AWS infrastructure monitoring domain)",
     hw: "AWS (EventBridge, SNS, Lambda Node.js 22.x), Terraform 1.5+, GitLab CI",
     summary: "A lightweight monitoring system that detects major security and operational events from the AWS console and resources (IAM, EC2, Console Login, etc.) in real time and sends alerts to a Slack channel. I modularized the infrastructure with Terraform and automated deployment with GitLab CI/CD to secure reusability and operational efficiency. Sharing SNS and Lambda as a common structure cut costs by about 12%.",
     role: [
       "Designed EventBridge Rules — event pattern filtering for IAM, EC2 and Sign-in events (minimizing unnecessary alerts)",
       "Implemented the Lambda (Node.js 22.x) alert logic — event parsing, color rule branching, Slack Block Kit message composition",
-      "Designed a 3-module (eventbridge/sns/lambda) Terraform IaC with dev/prod environment separation",
-      "Built a 4-stage GitLab CI/CD pipeline (validate→plan→deploy→cleanup) with secret management",
+      "Designed modular Terraform IaC (eventbridge/sns/lambda/cloudtrail/s3/dynamodb) with dev/prod environment separation",
+      "Built modular GitLab CI/CD (.gitlab-ci-dev/prod/extends.yml) 4-stage pipeline with secret management",
       "Removed duplicate resources by sharing SNS → about 12% cost reduction"
     ],
     architecture: [
       "CloudTrail API call → EventBridge (event pattern filtering)",
       "EventBridge → SNS Topic (fan-out) → Lambda trigger",
       "Lambda (Node.js) — event parsing + color branching + Slack Webhook POST",
-      "Terraform modules: eventbridge / sns / lambda (independent state per environment)"
+      "Terraform modules: eventbridge / sns / lambda / cloudtrail / s3 / dynamodb (independent state per environment)"
     ],
     detailSections: [
       {
@@ -756,7 +727,7 @@ window.projectsEn = {
       "[운영] resource_group prevents concurrent apply conflicts, and independent state per environment isolates dev/prod",
       "[자동화] A rules: changes condition runs only the jobs of changed environments → avoids unnecessary plan/apply"
     ],
-    capabilitySummary: "From AWS security event monitoring to IaC modularization and CI/CD pipeline automation, I <strong>designed and implemented the entire DevOps cycle on my own</strong>. Using the serverless EventBridge → SNS → Lambda architecture, I can build a <strong>cost-efficient and operationally stable real-time alert system</strong>.",
+    capabilitySummary: "Built modular Terraform IaC (dev/prod isolated) and a 4-stage GitLab CI deployment pipeline solo, cutting serverless alert cost by ~12% via a shared SNS topic.",
     links: ["GitLab"]
   }
 };

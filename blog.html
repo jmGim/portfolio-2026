@@ -217,7 +217,7 @@
   <!-- Hero -->
   <header class="hero">
     <h1 data-ko="임베디드 &lt;span class=&quot;gradient&quot;&gt;기술 기록&lt;/span&gt;" data-en="Embedded &lt;span class=&quot;gradient&quot;&gt;engineering notes&lt;/span&gt;">임베디드 <span class="gradient">기술 기록</span></h1>
-    <p data-ko="드라이버에서 테스트 앱까지, 증상을 재현하고 원인을 좁혀 간 과정입니다." data-en="How I reproduce failures and isolate causes, from device drivers to test clients.">드라이버에서 테스트 앱까지, 증상을 재현하고 원인을 좁혀 간 과정입니다.</p>
+    <p data-ko="드라이버~테스트 앱 전 계층의 증상 재현·원인 격리·검증 기록" data-en="How I reproduce failures and isolate causes, from device drivers to test clients.">드라이버~테스트 앱 전 계층의 증상 재현·원인 격리·검증 기록</p>
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
       <input type="search" id="search-input" autocomplete="off">
@@ -257,6 +257,7 @@
       <p>© 2026 Dev.Embedded — Built with pure HTML/CSS/JS</p>
       <div style="display:flex;gap:16px">
         <a href="index.html">Portfolio</a>
+        <a href="resume.html">Resume</a>
         <a href="https://github.com/jmGim" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/%EC%A2%85%EB%AF%BC-%EA%B9%80-b59839378/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -287,7 +288,7 @@
         id: 20, category: "linux", date: "2026. 12. 26", level: "Intermediate", readTime: "3 min",
         title: "영상 파일이 저장되면 프레임도 정상일까?",
         title_en: "Does a saved file prove the frame is intact?",
-        excerpt: "Linux 드라이버, HTTP API, PC 테스트 앱을 따라가며 수신 길이와 CRC 확인이 각각 무엇을 보장하는지 모의 응답 5종으로 살펴봤습니다.",
+        excerpt: "Linux 드라이버·HTTP API·PC 테스트 앱 경로 추적 및 모의 응답 5종 기반 수신 길이·CRC 보장 범위 검증",
         excerpt_en: "From Linux device reads to a PC test client, five simulated responses show what length and CRC checks can tell us.",
         tags: ["Linux", "Device Driver", "DMA", "HTTP", "Python", "CRC32"],
         url: "posts/frame-integrity.html"
@@ -296,7 +297,7 @@
         id: 17,
         title: "/dev/ledkey를 Qt 이벤트 루프에 연결하기: QSocketNotifier와 디바이스 파일 계약",
         title_en: "Connecting /dev/ledkey to the Qt Event Loop: QSocketNotifier and the Device File Contract",
-        excerpt: "Linux 디바이스 파일의 read/write 계약과 fd 읽기 준비 이벤트를 Qt signal/slot으로 연결하는 방법, 그리고 드라이버 readiness·Unbuffered·Qt 6 시그니처 등 코드 리뷰 보완점을 정리했습니다.",
+        excerpt: "Linux 디바이스 파일 read/write 계약·QSocketNotifier 이벤트 루프 연동 및 드라이버 readiness·Unbuffered·Qt 6 코드 리뷰 보완점 정리",
         excerpt_en: "The read/write contract of a Linux device file, wiring fd readiness to Qt signals/slots, and review findings on driver readiness, Unbuffered and Qt 6 signal signatures.",
         category: "linux",
         level: "Intermediate",
@@ -312,7 +313,7 @@
         id: 18,
         title: "read 한 번 = 명령 한 개? Qt TCP 스트림 프레이밍과 SQLite 저장 트러블슈팅",
         title_en: "One read = One Command? Qt TCP Stream Framing and SQLite Storage Troubleshooting",
-        excerpt: "TCP는 메시지 경계가 없습니다. 줄바꿈 프레임 분리, 필드 검증, prepared query, 시작 시 DROP TABLE 문제를 코드 리뷰로 분석한 개선 제안입니다.",
+        excerpt: "메시지 경계가 없는 TCP 특성 분석 및 줄바꿈 프레임 분리·필드 검증·prepared query·DROP TABLE 방지 코드 리뷰 개선안",
         excerpt_en: "TCP has no message boundaries. Newline framing, field validation, prepared queries and the startup DROP TABLE issue, analysed through code review as improvement proposals.",
         category: "troubleshooting",
         level: "Advanced",
@@ -328,7 +329,7 @@
         id: 19,
         title: "작업 스레드에서 GUI를 직접 바꾸는 코드: WebCamThread 리뷰와 스레드 안전 설계",
         title_en: "Touching the GUI from a Worker Thread: WebCamThread Review and Thread-Safe Design",
-        excerpt: "QThread에서 QLabel 직접 접근, 공유 플래그 경쟁, QImage 버퍼 수명, 프레임 차이 포화 연산과 HSV 분류의 한계를 분석하고 signal 기반 구조를 제안합니다.",
+        excerpt: "QThread 내 QLabel 직접 접근·공유 플래그 경쟁·QImage 수명·프레임 차이 포화 연산·HSV 분류 한계 분석 및 signal 기반 구조 제안",
         excerpt_en: "Direct QLabel access from QThread, shared-flag races, QImage buffer lifetime, saturated frame diff and HSV limits, with a signal-based redesign.",
         category: "troubleshooting",
         level: "Advanced",
@@ -344,7 +345,7 @@
         id: 13,
         title: "STM32F411 짐벌 리소스 분석: I2C 12.6% 병목과 512KB OTA 파티셔닝",
         title_en: "STM32F411 Gimbal Resource Analysis: the 12.6% I2C Bottleneck and 512KB OTA Partitioning",
-        excerpt: "20ms 제어 주기에서 센서 버스가 차지하는 시간을 정량화하고, 512KB Flash를 Bootloader·Application·Download Slot으로 분리한 설계 근거를 정리했습니다.",
+        excerpt: "20ms 제어 주기 내 센서 버스 점유 시간 정량화 및 512KB Flash Bootloader·Application·Download Slot 파티셔닝 설계 근거 정리",
         excerpt_en: "Quantifies how much of a 20ms control period the sensor bus consumes, and documents the rationale for splitting 512KB of Flash into Bootloader, Application and Download Slot.",
         category: "architecture",
         level: "Expert",
@@ -375,7 +376,7 @@
         id: 12,
         title: "STM32 3축 짐벌: FreeRTOS 실시간 제어와 Fail-Safe 아키텍처",
         title_en: "STM32 3-Axis Gimbal: FreeRTOS Real-Time Control and Fail-Safe Architecture",
-        excerpt: "MPU6050·HMC5883L 9축 센서 융합부터 Event-Driven Task, float PWM 보간, Interrupt Storm과 UART Starvation 복구까지 전체 제어 경로를 정리했습니다.",
+        excerpt: "MPU6050·HMC5883L 9축 센서 융합, Event-Driven Task, float PWM 보간, Interrupt Storm·UART Starvation 복구 전체 제어 경로 정리",
         excerpt_en: "The full control path: MPU6050·HMC5883L 9-axis sensor fusion, event-driven tasks, float PWM interpolation, and recovery from an interrupt storm and UART starvation.",
         category: "rtos",
         level: "Expert",
@@ -623,7 +624,7 @@ uint32_t esp8266_RecvChunk(uint8_t *buf, uint32_t size) {
           { type: "ul", items: [
             "CRC32 불일치 0건 (100회 연속 OTA 테스트 통과)",
             "다운로드 속도: ~45KB/s (512B 청크 기준, SSL 포함)",
-            "STM32 UART 큐 오버플로우 원천 차단"
+            "STM32 UART 큐 오버플로우 방지"
           ], items_en: [
             "0 CRC32 mismatches (passed 100 consecutive OTA tests)",
             "Download speed: ~45KB/s (512B chunks, including SSL)",
@@ -848,7 +849,7 @@ wire dht_safe = dht_sync_2;    // 이후 FSM에서 이 신호만 사용` },
         id: 7,
         title: "FPGA UART 오류 분석: 16-bit Framing 버그와 온습도 BCD 경로 개선",
         title_en: "FPGA UART Error Analysis: 16-bit Framing Bug and Sensor BCD Path Refactoring",
-        excerpt: "두 RTL 커밋을 비교해 TX가 16 data bit·153600 baud로 동작하던 오류를 8N1·9600bps로 수정하고, 온습도 /10 경로를 비교·뺄셈 BCD로 바꾼 과정을 분석했습니다.",
+        excerpt: "두 RTL 커밋 비교 기반 TX 16 data bit·153600 baud 오류의 8N1·9600bps 교정 및 온습도 /10 비교·뺄셈 BCD 변환 분석",
         excerpt_en: "A source-level audit of two RTL commits: correcting a 16-data-bit/153600-baud TX path to 8N1/9600bps and refactoring sensor decimal conversion.",
         category: "firmware",
         level: "Advanced",
@@ -890,18 +891,18 @@ end` },
       },
       {
         id: 14,
-        title: "MPU6050 & HMC5883L 데이터시트 핵심 분석 및 실무진 면접 공략 (Side-by-Side)",
-        title_en: "MPU6050 & HMC5883L Datasheet Essentials and Technical Interview Notes (Side-by-Side)",
-        excerpt: "방산·전장 시니어 엔지니어의 송곳 질문을 대비하는 MPU6050·HMC5883L 레지스터 심층 분석. SLEEP 모드 함정, SMPLRT_DIV 계산, I2C 버스 락업 복구(SCL 9-Clock Toggle), FreeRTOS NVIC 우선순위 설계까지 완전 정리.",
-        excerpt_en: "A register-level analysis of MPU6050·HMC5883L, prepared for in-depth questions from senior defense and automotive engineers: the SLEEP mode trap, SMPLRT_DIV calculation, I2C lock-up recovery (SCL 9-clock toggle) and FreeRTOS NVIC priority design.",
+        title: "MPU6050 & HMC5883L 데이터시트 레지스터 분석 및 Fail-Safe 설계 (Side-by-Side)",
+        title_en: "MPU6050 & HMC5883L Datasheet Register Analysis and Fail-Safe Design (Side-by-Side)",
+        excerpt: "MPU6050·HMC5883L 데이터시트 기반 레지스터 심층 분석. SLEEP 해제, SMPLRT_DIV 계산, I2C 락업 복구(SCL 9-Clock Toggle), FreeRTOS NVIC 우선순위 설계 정리",
+        excerpt_en: "A register-level datasheet analysis of MPU6050 and HMC5883L: clearing SLEEP mode, SMPLRT_DIV calculation, I2C lock-up recovery (SCL 9-clock toggle) and FreeRTOS NVIC priority design.",
         category: "firmware",
         level: "Expert",
         date: "2026. 09. 04",
         readTime: "18 min",
-        tags: ["MPU6050", "HMC5883L", "I2C", "FreeRTOS", "NVIC", "Bus Recovery", "Interview"],
+        tags: ["MPU6050", "HMC5883L", "I2C", "FreeRTOS", "NVIC", "Bus Recovery", "Datasheet"],
         sections: [
           { type: "h3", text: "🎯 개요: 왜 이 분석이 필요한가?", text_en: "🎯 Overview: Why This Analysis Matters" },
-          { type: "p", text: "방산 및 전장 업계의 시니어 엔지니어들은 신입 지원자가 단순히 오픈소스를 복사해 센서 값을 띄웠는지, 아니면 데이터시트의 하드웨어 특성을 완벽히 이해하고 예외 처리(Fail-Safe)를 반영했는지를 송곳 질문을 통해 검증합니다.", text_en: "Senior engineers in defense and automotive use pointed questions to find out whether an entry-level candidate merely copied open source to display sensor values, or fully understands the hardware characteristics in the datasheet and handles exceptions (fail-safe)." },
+          { type: "p", text: "센서 라이브러리를 단순 호출하는 수준을 넘어 데이터시트의 초기 레지스터 상태·타이밍 제약·버스 락업 예외 처리(Fail-Safe)를 코드 수준에서 설명할 수 있도록 핵심 레지스터를 정리한 문서.", text_en: "Going beyond calling sensor libraries, this note documents key datasheet registers, timing constraints and bus lock-up fail-safe handling at the code level." },
 
           { type: "h3", text: "⚙️ MPU6050 (1) — PWR_MGMT_1 / SLEEP 함정", text_en: "⚙️ MPU6050 (1) — PWR_MGMT_1 / the SLEEP Trap" },
           { type: "p", text: "레지스터: PWR_MGMT_1 (0x6B) | Bit 7: DEVICE_RESET | Bit 6: SLEEP | 기본값: 0x40 (부팅 즉시 SLEEP 진입)", text_en: "Register: PWR_MGMT_1 (0x6B) | Bit 7: DEVICE_RESET | Bit 6: SLEEP | Default: 0x40 (enters SLEEP right after power-up)" },
@@ -1077,7 +1078,7 @@ float yaw_mag = atan2f(-my_comp, mx_comp) * RAD2DEG;` },
         tags: ["ATmega328P", "AVR-GCC", "NMEA", "Bit-banging", "GY-NEO6MV2", "Memory Optimization"],
         sections: [
           { type: "h3", text: "🎯 프로젝트 개요", text_en: "🎯 Project Overview" },
-          { type: "p", text: "ATmega328P(Arduino UNO) 기반 GY-NEO6MV2 GPS 모듈 프로젝트. 외부 라이브러리 의존도를 탈피하고 AVR-GCC Baremetal C로 NMEA 데이터를 직접 파싱하여 2KB RAM/32KB Flash 자원을 극대화했습니다. u-blox 6 칩의 MS621FE 백업 배터리를 활용해 Hot Start(TTFF 1초 내)를 구현했습니다.", text_en: "A GY-NEO6MV2 GPS module project on the ATmega328P (Arduino UNO). It drops external libraries and parses NMEA data directly in AVR-GCC baremetal C to make the most of 2KB RAM and 32KB Flash. The u-blox 6 module's MS621FE backup battery enables Hot Start (TTFF within 1 second)." },
+          { type: "p", text: "ATmega328P(Arduino UNO) 기반 GY-NEO6MV2 GPS 모듈 프로젝트. 외부 라이브러리 없이 AVR-GCC Bare-metal C로 NMEA 데이터를 직접 파싱해 2KB RAM·32KB Flash 메모리 사용량 절감. u-blox 6 MS621FE 백업 배터리 활용 Hot Start(TTFF 1초 내) 구현", text_en: "A GY-NEO6MV2 GPS module project on the ATmega328P (Arduino UNO). Parses NMEA directly in AVR-GCC bare-metal C without external libraries to reduce RAM/Flash usage within 2KB RAM and 32KB Flash, with u-blox 6 MS621FE backup battery Hot Start (TTFF under 1s)." },
           { type: "img", width: 175, height: 141, src: "images/9.GPS_img.png", alt: "GY-NEO6MV2 u-blox 6 GPS 모듈", alt_en: "GY-NEO6MV2 u-blox 6 GPS module" },
 
           { type: "h3", text: "🔌 하이브리드 UART 아키텍처", text_en: "🔌 Hybrid UART Architecture" },
@@ -1085,7 +1086,7 @@ float yaw_mag = atan2f(-my_comp, mx_comp) * RAD2DEG;` },
           { type: "ul", items: [
             "GPS 수신 (RX): PB4 핀 — Bit-banging 소프트 시리얼 (9600bps, 104μs/bit, 중앙 샘플링)",
             "PC 송신 (TX): PD1 핀 — HW UART, UDR0/UCSR0A 레지스터 직접 제어 (논블로킹 비동기)",
-            "GPS 모듈 RX 핀 NC 처리 — 시리얼 모니터 출력이 역류하는 칩 다운 현상 원천 차단"
+            "GPS 모듈 RX 핀 NC 처리 — 시리얼 모니터 출력 역류에 따른 모듈 오동작 차단"
           ], items_en: [
             "GPS receive (RX): PB4 — bit-banged soft serial (9600bps, 104μs/bit, center sampling)",
             "PC transmit (TX): PD1 — hardware UART, direct UDR0/UCSR0A register control (non-blocking)",
@@ -1248,7 +1249,7 @@ Flash: 13,272 → 5,318 bytes (-7,954 bytes, -24.6%p)` },
             "Security: webhook URL and AWS credentials kept out of code with CI/CD variables (masked/protected)"
           ]},
           { type: "h3", text: "🏗️ 시스템 아키텍처 — 서버리스 파이프라인", text_en: "🏗️ System Architecture — Serverless Pipeline" },
-          { type: "p", text: "CloudTrail → EventBridge → SNS → Lambda → Slack의 완전 서버리스 단방향 파이프라인입니다. 이벤트 필터링을 EventBridge에서 선행하여 불필요한 Lambda 호출을 원천 차단합니다.", text_en: "A fully serverless, one-way pipeline: CloudTrail → EventBridge → SNS → Lambda → Slack. Filtering events first in EventBridge blocks unnecessary Lambda invocations at the source." },
+          { type: "p", text: "CloudTrail → EventBridge → SNS → Lambda → Slack 서버리스 단방향 파이프라인. EventBridge 선행 필터링으로 불필요한 Lambda 호출 차단", text_en: "A serverless one-way pipeline: CloudTrail → EventBridge → SNS → Lambda → Slack. Filtering events first in EventBridge prevents unnecessary Lambda invocations." },
           { type: "code", lang: "Text", title: "전체 데이터 흐름", title_en: "Overall Data Flow", code: `AWS CloudTrail / API 호출\n        ↓\nAmazon EventBridge (이벤트 패턴 필터링)\n  ├── aws.iam   → IAM 정책/사용자 변경\n  ├── aws.ec2   → 인스턴스·SG 변경\n  └── aws.signin → Console Login 감지\n        ↓\nAmazon SNS Topic (팬아웃 — Lambda 트리거)\n        ↓\nAWS Lambda Node.js 22.x\n  ├── SNS 이벤트 파싱 (userIdentity, eventName, sourceIP)\n  ├── 색상 우선순위 분기 (Root→Black, Delete→Red …)\n  └── Slack Attachment + CloudTrail 바로가기 버튼 POST\n        ↓\nSlack Incoming Webhook → #devops 채널` },
           { type: "h3", text: "⚙️ EventBridge 이벤트 필터링 설계 (Terraform HCL)", text_en: "⚙️ EventBridge Event Filtering (Terraform HCL)" },
           { type: "p", text: "CloudTrail에서 발생하는 수백 종의 이벤트 중 보안·운영상 의미 있는 이벤트만 EventBridge Rule로 선별합니다. 필터링을 Lambda가 아닌 EventBridge에서 수행함으로써 Lambda 호출 횟수와 비용을 최소화했습니다.", text_en: "Out of hundreds of CloudTrail event types, EventBridge rules select only those that matter for security and operations. Filtering in EventBridge instead of Lambda minimizes invocation count and cost." },

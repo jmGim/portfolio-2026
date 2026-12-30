@@ -163,3 +163,100 @@ html[lang="ko"] .en-only { display: none !important; }
   .modal-snapshot { grid-template-columns: minmax(0, 1fr); }
   .dialog-copy { padding: 0 8px; font-size: 11.5px; }
 }
+
+/* 인터랙티브 BSP 4계층 스택 맵 */
+.stack-map {
+  max-width: 1400px; margin: 0 auto 24px;
+  padding: 0 clamp(18px, 5vw, 72px);
+}
+.stack-map-box {
+  padding: 18px 20px; border-radius: 18px;
+  background: var(--bg-white); border: 1px solid var(--line);
+  box-shadow: var(--sh-sm);
+}
+.stack-map-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.stack-map-title {
+  font-size: 13px; font-weight: 800; color: var(--text);
+  letter-spacing: .02em; display: flex; align-items: center; gap: 8px;
+}
+.stack-map-title span {
+  font-size: 11px; font-weight: 700; color: var(--cyan);
+  text-transform: uppercase; letter-spacing: .09em;
+}
+.stack-reset {
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg);
+  color: var(--text-s); font: 700 12px/1.3 inherit; cursor: pointer;
+}
+.stack-reset:hover { border-color: var(--cyan); color: var(--cyan); }
+.stack-reset[hidden] { display: none; }
+.stack-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+.stack-layer {
+  text-align: left; padding: 13px 14px; border-radius: 13px;
+  border: 1px solid var(--line); background: var(--bg);
+  cursor: pointer; transition: border-color .2s, background .2s, transform .15s, box-shadow .2s;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.stack-layer:hover { border-color: var(--cyan); transform: translateY(-2px); }
+.stack-layer.active {
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, rgba(14, 165, 233, .10), rgba(16, 185, 129, .08));
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, .22);
+}
+.stack-layer-num {
+  font: 800 11px/1 "JetBrains Mono", Consolas, monospace;
+  color: var(--cyan); letter-spacing: .08em;
+}
+.stack-layer-name { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.3; }
+.stack-layer-items { font-size: 12px; color: var(--text-s); line-height: 1.45; }
+.stack-notes-bar {
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--text-s);
+}
+.stack-notes-bar[hidden] { display: none; }
+.stack-notes-bar a {
+  padding: 4px 10px; border-radius: 8px;
+  background: rgba(14, 165, 233, .08); color: var(--cyan);
+  font-weight: 700; font-size: 12px; transition: background .2s;
+}
+.stack-notes-bar a:hover { background: rgba(14, 165, 233, .16); }
+
+/* 계층 하이라이트 및 프로젝트 카드 기술 기록 배지 */
+.project-card.is-layer-match {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, .22), var(--sh-md);
+}
+.project-card.is-layer-dim { opacity: .42; }
+.project-card.is-layer-dim:hover { opacity: .88; }
+.project-card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-top: 10px; padding-top: 8px;
+  border-top: 1px dashed var(--line); font-size: 11.5px;
+}
+.project-card-notes { color: var(--cyan); font-weight: 700; }
+.project-card-layers { color: var(--muted); font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; }
+
+/* Skills 추가 스택 접기 */
+.more-stack {
+  max-width: 1400px; margin: 16px auto 0;
+  padding: 0 clamp(18px, 5vw, 72px);
+}
+.more-stack summary {
+  cursor: pointer; padding: 14px 4px;
+  color: var(--cyan); font-weight: 700; font-size: 14px;
+}
+.more-stack .skill-grid { padding: 12px 0 0; }
+
+@media (max-width: 960px) {
+  .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .stack-grid { grid-template-columns: minmax(0, 1fr); }
+  .stack-map-box { padding: 14px; }
+}
