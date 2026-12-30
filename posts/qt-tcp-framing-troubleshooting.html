@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <script src="../site-common.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TCP는 메시지 경계가 없다: Qt 수신 버퍼와 SQLite 저장 트러블슈팅 — Dev.Embedded</title>
   <meta name="description" content="read 한 번을 명령 한 개로 가정한 Qt TCP 클라이언트의 문제와, 줄바꿈 프레임 분리·필드 검증·prepared query·시작 시 DROP TABLE 이슈를 코드 리뷰로 분석한 기록.">
@@ -9,6 +10,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="troubleshooting-post.css">
+  <link rel="stylesheet" href="../site-common.css">
+  <link rel="stylesheet" href="../blog-theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -140,6 +143,9 @@ if (!q.exec()) qWarning() &lt;&lt; q.lastError().text();</pre></div>
   </main>
 
   <footer class="post-footer"><span>© 2026 Dev.Embedded</span><a href="../blog.html?cat=troubleshooting">Troubleshooting 글 더 보기 →</a></footer>
+  <script src="../code-comments-en.js"></script>
+  <script src="posts-en.js"></script>
+  <script src="i18n-post.js"></script>
   <script src="troubleshooting-post.js"></script>
 </body>
 </html>

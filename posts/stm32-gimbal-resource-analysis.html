@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <script src="../site-common.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>STM32F411 짐벌 리소스 분석 — Dev.Embedded</title>
   <meta name="description" content="STM32F411 3축 짐벌의 20ms 제어 루프 I2C 점유율과 512KB OTA Flash 파티셔닝, Orchestrator 기반 의존성 분리를 분석합니다.">
@@ -9,6 +10,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="troubleshooting-post.css">
+  <link rel="stylesheet" href="../site-common.css">
+  <link rel="stylesheet" href="../blog-theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -29,7 +32,7 @@
         <div class="summary-card"><dt>Flash Layout</dt><dd>16KiB Boot · 240KiB App · 256KiB Slot</dd></div>
       </dl>
       <figure class="hero-media">
-        <img src="../images/1.STM32_3Axis_Gimbal_System_img.png" alt="STM32F411 기반 3축 짐벌 제어 시스템" loading="eager">
+        <img src="../images/1.STM32_3Axis_Gimbal_System_img.webp" alt="STM32F411 기반 3축 짐벌 제어 시스템" loading="eager">
         <figcaption>동작 구현 이후 시간과 메모리 예산을 정량화해 다음 최적화 지점을 결정했습니다.</figcaption>
       </figure>
     </header>
@@ -153,6 +156,9 @@ I2C total                  = 2.52 ms
   </main>
 
   <footer class="post-footer"><span>© 2026 Dev.Embedded</span><a href="../blog.html?cat=architecture">Architecture 글 더 보기 →</a></footer>
+  <script src="../code-comments-en.js"></script>
+  <script src="posts-en.js"></script>
+  <script src="i18n-post.js"></script>
   <script src="troubleshooting-post.js"></script>
 </body>
 </html>

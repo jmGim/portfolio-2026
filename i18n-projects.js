@@ -1,10 +1,9 @@
 /* ==============================================
    i18n helpers for project cards / modal (KO <-> EN)
    - Loaded after projects-en.js, before the main inline script.
-   - getLang() reads localStorage directly so it is safe to call
-     before `currentLang` is declared in index.html.
+   - 언어 상태는 site-common.js 의 Site 가 관리합니다.
 =============================================== */
-const getLang = () => localStorage.getItem('portfolio-lang') || 'ko';
+const getLang = () => Site.getLanguage();
 
 const UI = {
   ko: {

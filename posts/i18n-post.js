@@ -1,58 +1,66 @@
 /* ==============================================
-   KO / EN toggle for posts/*.html
-   - Translations live in posts-en.js (window.POSTS_EN[page][normalizedKoText] = EN innerHTML)
-   - Language is shared with index.html through localStorage 'portfolio-lang'
-   - The selector list must stay identical to the extractor used to build posts-en.js
+   posts/*.html 의 KO / EN 전환
+   - 본문 번역: posts-en.js  (POSTS_EN[파일명][정규화한 한국어] = 영문 innerHTML)
+   - 요소에 data-ko / data-en 이 있으면 그 값을 우선 사용
+   - 코드 주석: ../code-comments-en.js, 언어 상태: ../site-common.js
+   - 아래 선택자 목록은 posts-en.js 를 만들 때 쓴 추출기와 같아야 합니다.
 =============================================== */
 (function () {
-  var SEL = 'h1,h2,h3,h4,p,li,dt,dd,th,td,figcaption,.code-header>span,.meta-row>span,.tag,.badge,.kicker,.timing-row>span';
-  var KO = /[가-힣]/;
-  var norm = function (t) { return t.replace(/\s+/g, ' ').trim(); };
-  var page = location.pathname.split('/').pop();
-  var dict = (window.POSTS_EN || {})[page] || {};
-  var units = [];
+  var TEXT_SELECTOR = 'h1,h2,h3,h4,p,li,dt,dd,th,td,figcaption,.code-header>span,.meta-row>span,.tag,.badge,.kicker,.timing-row>span';
+  var ATTRIBUTE_NAMES = ['alt', 'aria-label'];
+  var KOREAN = /[가-힣]/;
+  var normalize = function (text) { return text.replace(/\s+/g, ' ').trim(); };
+  var pageName = location.pathname.split('/').pop();
+  if (!/\.html$/.test(pageName)) pageName += '.html';
+  var dictionary = (window.POSTS_EN || {})[pageName] || {};
+  var attributeDictionary = (window.POSTS_EN || {})._attributes || {};
+  var textUnits = [];
+  var attributeUnits = [];
+  var codeUnits = [];
 
-  document.querySelectorAll(SEL + ',a').forEach(function (el) {
-    if (el.closest('pre,script,style')) return;
-    if (el.matches('a') && el.parentElement.closest(SEL)) return;   // links inside a block belong to the block
-    if (el.querySelector(SEL)) return;                              // innermost block only
-    var key = norm(el.textContent);
-    if (!KO.test(key)) return;
-    units.push({ el: el, ko: el.innerHTML, key: key });
+  document.querySelectorAll('[data-ko][data-en]').forEach(function (element) {
+    textUnits.push({ element: element, ko: element.getAttribute('data-ko'), en: element.getAttribute('data-en') });
   });
 
-  var koTitle = document.title;
-  var descMeta = document.querySelector('meta[name="description"]');
-  var koDesc = descMeta ? descMeta.getAttribute('content') : '';
-  var nav = document.querySelector('.tab-nav');
-  var koNavLabel = nav ? nav.getAttribute('aria-label') : '';
+  document.querySelectorAll(TEXT_SELECTOR + ',a').forEach(function (element) {
+    if (element.closest('pre,script,style,[data-ko]')) return;
+    if (element.matches('a') && element.parentElement.closest(TEXT_SELECTOR)) return;   // 문단 안의 링크는 문단과 함께 처리
+    if (element.querySelector(TEXT_SELECTOR + ',[data-ko]')) return;                    // 가장 안쪽 블록만
+    var key = normalize(element.textContent);
+    if (KOREAN.test(key)) textUnits.push({ element: element, ko: element.innerHTML, en: dictionary[key] || dictionary['*' + key] });
+  });
 
-  var btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'lang-toggle';
-  btn.className = 'post-lang-toggle';
-  btn.title = 'KO / EN';
-  var topbar = document.querySelector('.topbar');
-  if (topbar) topbar.appendChild(btn);
+  document.querySelectorAll('[alt],[aria-label]').forEach(function (element) {
+    ATTRIBUTE_NAMES.forEach(function (name) {
+      var korean = element.getAttribute(name);
+      if (korean && KOREAN.test(korean)) attributeUnits.push({ element: element, name: name, ko: korean, en: attributeDictionary[korean] });
+    });
+  });
 
-  function getLang() { return localStorage.getItem('portfolio-lang') === 'en' ? 'en' : 'ko'; }
+  document.querySelectorAll('pre').forEach(function (element) {
+    if (!element.children.length && KOREAN.test(element.textContent)) codeUnits.push({ element: element, ko: element.textContent });
+  });
 
-  function apply(lang) {
-    var en = lang === 'en';
-    units.forEach(function (u) { u.el.innerHTML = (en && dict[u.key]) ? dict[u.key] : u.ko; });
-    document.title = (en && dict._title) ? dict._title : koTitle;
-    if (descMeta) descMeta.setAttribute('content', (en && dict._desc) ? dict._desc : koDesc);
-    if (nav) nav.setAttribute('aria-label', en ? 'Table of contents' : koNavLabel);
-    document.documentElement.lang = en ? 'en' : 'ko';
-    btn.textContent = en ? 'EN' : 'KO';                       // shows the current language
-    btn.setAttribute('aria-label', en ? 'Switch language (current: English)' : '언어 전환 (현재: 한국어)');
+  var koreanTitle = document.title;
+  var descriptionMeta = document.querySelector('meta[name="description"]');
+  var koreanDescription = descriptionMeta ? descriptionMeta.getAttribute('content') : '';
+
+  function applyLanguage() {
+    var isEnglish = Site.getLanguage() === 'en';
+    textUnits.forEach(function (unit) { unit.element.innerHTML = (isEnglish && unit.en) || unit.ko; });
+    attributeUnits.forEach(function (unit) { unit.element.setAttribute(unit.name, (isEnglish && unit.en) || unit.ko); });
+    codeUnits.forEach(function (unit) { unit.element.textContent = Site.translateCode(unit.ko); });
+    document.title = (isEnglish && dictionary._title) || koreanTitle;
+    if (descriptionMeta) descriptionMeta.setAttribute('content', (isEnglish && dictionary._desc) || koreanDescription);
   }
 
-  btn.addEventListener('click', function () {
-    var next = getLang() === 'ko' ? 'en' : 'ko';
-    localStorage.setItem('portfolio-lang', next);
-    apply(next);
-  });
+  Site.mountControls(document.querySelector('.topbar'));
+  applyLanguage();
 
-  apply(getLang());
+  var renderedLanguage = Site.getLanguage();
+  Site.onChange(function (language) {
+    if (language === renderedLanguage) return;
+    renderedLanguage = language;
+    Site.keepReadingPosition('.post-header, .section h2, .section h3, .section p, .section li, .section pre, .section tr, .section figure', applyLanguage);
+  });
 })();

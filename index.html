@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
+  <script src="site-common.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>KJM — Embedded IoT Developer Portfolio</title>
   <meta name="description" content="임베디드 S/W 개발자 김종민 포트폴리오 — STM32, ESP32, IoT Edge/Cloud 프로젝트" />
@@ -27,7 +28,6 @@
       --panel: rgba(255, 255, 255, 0.88);
       --text: #1e293b;
       --text-s: #475569;
-      --muted: #94a3b8;
       --line: rgba(0, 0, 0, 0.07);
       --cyan: #0ea5e9;
       --blue: #3b82f6;
@@ -52,7 +52,6 @@
       --panel: rgba(30, 41, 59, 0.88);
       --text: #e2e8f0;
       --text-s: #94a3b8;
-      --muted: #64748b;
       --line: rgba(255, 255, 255, 0.08);
       --bg-code: #0f172a;
       --sh-sm: 0 1px 3px rgba(0,0,0,.2), 0 4px 12px rgba(0,0,0,.15);
@@ -68,14 +67,15 @@
     }
 
     html {
-      scroll-behavior: smooth
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px
     }
 
     body {
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased
     }
@@ -268,7 +268,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--line);
+      background: var(--muted);
       flex-shrink: 0;
       transition: all .3s;
     }
@@ -277,6 +277,15 @@
       background: var(--cyan);
       transform: scale(1.5);
       box-shadow: 0 0 0 4px rgba(14, 165, 233, .15);
+    }
+
+    /* 넓은 화면에서만 글자까지 표시: 좁으면 터미널·본문과 겹침 */
+    @media(max-width:1640px) {
+      .toc-label { position: absolute; right: 20px; padding: 4px 10px; border-radius: 8px; background: var(--bg-white); box-shadow: var(--sh-sm); opacity: 0; pointer-events: none; transition: opacity .2s }
+      .toc-item:hover .toc-label, .toc-item:focus-visible .toc-label { opacity: 1 }
+    }
+    @media(max-width:980px) {
+      .sidebar-toc { display: none }
     }
 
     /* =========================================
@@ -297,9 +306,10 @@
 
     .hero {
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
       gap: 42px;
       align-items: center;
+      min-width: 0;
       padding: calc(64px + clamp(40px, 6vw, 80px)) clamp(18px, 5vw, 72px) 42px;
       max-width: 1400px;
       margin: 0 auto;
@@ -424,7 +434,8 @@
       font-size: 13.5px;
       line-height: 1.75;
       color: #e2e8f0;
-      overflow: auto
+      white-space: pre-wrap;
+      overflow-wrap: break-word
     }
 
     .terminal code {
@@ -1071,8 +1082,8 @@
     ========================================== */
     .reveal {
       opacity: 0;
-      transform: translateY(50px);
-      transition: opacity .7s ease, transform .7s ease
+      transform: translateY(24px);
+      transition: opacity .5s ease, transform .5s ease
     }
 
     .reveal.visible {
@@ -1082,8 +1093,8 @@
 
     .reveal-stagger {
       opacity: 0;
-      transform: translateY(40px);
-      transition: opacity .5s ease, transform .5s ease
+      transform: translateY(24px);
+      transition: opacity .45s ease, transform .45s ease
     }
 
     .reveal-stagger.visible {
@@ -1108,7 +1119,7 @@
 
     @media(max-width:980px) {
       .hero {
-        grid-template-columns: 1fr
+        grid-template-columns: minmax(0, 1fr)
       }
 
       .stats-section {
@@ -1240,6 +1251,9 @@
       padding: 0 10px;
     }
 
+    .lang-toggle b { color: var(--muted); font-weight: 600; opacity: .75 }
+    .lang-toggle b.active { color: var(--cyan); font-weight: 800; opacity: 1 }
+
     .mobile-toggle-group {
       display: flex;
       gap: 8px;
@@ -1261,12 +1275,13 @@
       flex: 1;
     }
   </style>
+  <link rel="stylesheet" href="site-common.css">
 </head>
 
 <body>
 
   <!-- ===== Sidebar TOC ===== -->
-  <nav class="sidebar-toc" id="sidebar-toc" aria-label="목차">
+  <nav class="sidebar-toc" id="sidebar-toc" aria-label="목차" data-aria-ko="목차" data-aria-en="Sections">
     <a href="#about" class="toc-item active" data-section="about">
       <span class="toc-dot"></span><span class="toc-label">About</span>
     </a>
@@ -1287,7 +1302,7 @@
       <span class="brand-mark">&lt;/&gt;</span>
       <span>KJM.Portfolio</span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
+    <nav class="nav" aria-label="주요 메뉴" data-aria-ko="주요 메뉴" data-aria-en="Main menu">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Stack</a>
@@ -1295,11 +1310,11 @@
       <a href="blog.html">Tech Blog</a>
       <a href="#contact">Contact</a>
       <div class="toggle-group">
-        <button class="toggle-btn" id="theme-toggle" aria-label="테마 전환" title="Dark / Light">🌙</button>
-        <button class="toggle-btn lang-toggle" id="lang-toggle" aria-label="언어 전환" title="KO / EN">EN</button>
+        <button class="toggle-btn" id="theme-toggle" aria-label="테마 전환" data-aria-ko="테마 전환" data-aria-en="Toggle theme" title="Dark / Light">🌙</button>
+        <button class="toggle-btn lang-toggle" id="lang-toggle" title="KO / EN">KO / EN</button>
       </div>
     </nav>
-    <button class="hamburger" id="hamburger-btn" aria-label="메뉴 열기">
+    <button class="hamburger" id="hamburger-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기" data-aria-ko="메뉴 열기" data-aria-en="Menu">
       <span></span><span></span><span></span>
     </button>
   </header>
@@ -1312,8 +1327,8 @@
     <a href="blog.html">Tech Blog</a>
     <a href="#contact">Contact</a>
     <div class="mobile-toggle-group">
-      <button class="toggle-btn" id="theme-toggle-m" aria-label="테마 전환">🌙 Dark</button>
-      <button class="toggle-btn lang-toggle" id="lang-toggle-m" aria-label="언어 전환">🌐 EN</button>
+      <button class="toggle-btn" id="theme-toggle-m" aria-label="테마 전환" data-aria-ko="테마 전환" data-aria-en="Toggle theme">🌙 Dark</button>
+      <button class="toggle-btn lang-toggle" id="lang-toggle-m">KO / EN</button>
     </div>
   </div>
 
@@ -1333,16 +1348,16 @@
           <a class="btn ghost" href="https://github.com/jmGim" target="_blank" rel="noreferrer" data-ko="GitHub 보기" data-en="View GitHub">GitHub 보기</a>
         </div>
       </div>
-      <aside class="terminal" aria-label="개발자 소개 터미널">
+      <aside class="terminal" aria-label="개발자 소개 터미널" data-aria-ko="개발자 소개 터미널" data-aria-en="Developer profile terminal">
         <div class="terminal-bar"><span></span><span></span><span></span><strong>profile.sh</strong></div>
         <pre><code><span class="t-muted">$</span> whoami
 Data-driven Embedded SW Engineer
-→ 직감이 아닌 데이터시트와 오실로스코프로 검증하는 개발자
+<span data-ko="→ 직감이 아닌 데이터시트와 오실로스코프로 검증하는 개발자" data-en="→ Verifies with datasheets and an oscilloscope, not intuition">→ 직감이 아닌 데이터시트와 오실로스코프로 검증하는 개발자</span>
 
 <span class="t-muted">$</span> focus --areas
 - MCU Firmware (STM32, AVR) / FreeRTOS 
 - I2C / UART / CAN / Timing Analysis
-- QA/QC / GitLab CI / JIRA / 
+- QA/QC / GitLab CI / JIRA
 
 <span class="t-muted">$</span> experience --areas
 - Edge Cloud (Raspberry pi 4 / Jetson Nano / ESP32 / Node-RED / MQTT / AWS)
@@ -1351,10 +1366,10 @@ Data-driven Embedded SW Engineer
 
 
 <span class="t-muted">$</span> principle --reliability
-- Static / Host / HIL / Integration 검증 Pipeline
-- RTOS 환경에서 Mutex/Semaphore 기반 경합 방지
-- Flash 파티셔닝 + 이중 검증으로 OTA 신뢰성 확보
-- 코드 리뷰 · 정적 분석으로 <span style="color:#34d399">소프트웨어 신뢰성</span> 보장</code></pre>
+<span data-ko="- Static / Host / HIL / Integration 검증 Pipeline" data-en="- Static / Host / HIL / Integration verification pipeline">- Static / Host / HIL / Integration 검증 Pipeline</span>
+<span data-ko="- RTOS 환경에서 Mutex/Semaphore 기반 경합 방지" data-en="- Mutex/Semaphore-based contention control on an RTOS">- RTOS 환경에서 Mutex/Semaphore 기반 경합 방지</span>
+<span data-ko="- Flash 파티셔닝 + 이중 검증으로 OTA 신뢰성 확보" data-en="- Reliable OTA through Flash partitioning + dual verification">- Flash 파티셔닝 + 이중 검증으로 OTA 신뢰성 확보</span>
+<span data-ko="- 코드 리뷰 · 정적 분석으로 <span style='color:#34d399'>소프트웨어 신뢰성</span> 보장" data-en="- <span style='color:#34d399'>Software reliability</span> through code review and static analysis">- 코드 리뷰 · 정적 분석으로 <span style="color:#34d399">소프트웨어 신뢰성</span> 보장</span></code></pre>
       </aside>
     </div>
   </section>
@@ -1363,8 +1378,8 @@ Data-driven Embedded SW Engineer
   <div class="main-content">
 
     <!-- Stats -->
-    <section class="stats-section reveal" aria-label="포트폴리오 요약">
-      <div class="stat-card"><strong id="project-count">0</strong><span data-ko="프로젝트 경험" data-en="Project Experience">프로젝트 경험</span></div>
+    <section class="stats-section reveal" aria-label="포트폴리오 요약" data-aria-ko="포트폴리오 요약" data-aria-en="Portfolio summary">
+      <div class="stat-card"><strong id="project-count">12</strong><span data-ko="프로젝트 경험" data-en="Project Experience">프로젝트 경험</span></div>
       <div class="stat-card"><strong>MCU</strong><span>STM32, ESP32, Arduino</span></div>
       <div class="stat-card"><strong>Edge</strong><span>RPi, Jetson Nano, AWS</span></div>
       <div class="stat-card"><strong>RTOS</strong><span>FreeRTOS, OSEK</span></div>
@@ -1603,16 +1618,17 @@ Data-driven Embedded SW Engineer
 
   <!-- ===== Project Detail Modal ===== -->
   <div class="modal-overlay" id="modal-overlay">
-    <div class="modal-content">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-handle"></div>
       <div class="modal-header">
         <span class="modal-title" id="modal-title"></span>
-        <button class="modal-close" id="modal-close" aria-label="닫기">✕</button>
+        <button class="modal-close" id="modal-close" aria-label="닫기" data-aria-ko="닫기" data-aria-en="Close">✕</button>
       </div>
       <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
+  <script src="code-comments-en.js"></script>
   <script src="projects-en.js"></script>
   <script src="i18n-projects.js"></script>
   <script>
@@ -1623,7 +1639,7 @@ Data-driven Embedded SW Engineer
       qtledkey: {
         title: "Qt + Device Driver Mini Project — LED/KEY 제어 IoT 모니터링",
         subtitle: "/dev/ledkey 사용자 공간 연동 + Qt GUI · TCP · 차트 · SQLite · OpenCV",
-        image: "images/11.Qt_LedKey_Device_Driver_img.jpg",
+        image: "images/11.Qt_LedKey_Device_Driver_img.webp",
         brief: "Raspberry Pi LED/KEY 디바이스 파일을 Qt 이벤트 루프에 연결하고 TCP·센서 차트·SQLite·OpenCV로 확장",
         num: 11,
         tags: ["Qt", "C++", "Embedded Linux", "Device File", "QSocketNotifier", "TCP", "SQLite", "OpenCV"],
@@ -1725,7 +1741,7 @@ else strColor = "NONE";`
       bmsota: {
         title: "BMS OTA 통합 플랫폼",
         subtitle: "ASPICE 기반 SWRS 정의 및 오프라인 HIL 파이프라인 구축",
-        image: "images/10. BMS_OTA_Integration_Management.png",
+        image: "images/10. BMS_OTA_Integration_Management.webp",
         brief: "BMS-OTA EVSE Platform / HIL 검증",
         num: 9,
         tags: ["BMS", "EVSE", "CAN", "WiFi", "Gateway Server", "OTA", "Bootloader", "Embedded C", "No Cloud"],
@@ -1809,7 +1825,7 @@ else strColor = "NONE";`
       gimbal: {
         title: "STM32 기반 3축 짐벌 제어 시스템",
         subtitle: "RTOS 아키텍처 기반 실시간 자세 제어 및 Fail-Safe 설계",
-        image: "images/1.STM32_3Axis_Gimbal_System_img.png",
+        image: "images/1.STM32_3Axis_Gimbal_System_img.webp",
         brief: "FreeRTOS 6-Task / Event-Driven IMU / Sensor Fusion / Fail-Safe",
         num: 1,
         tags: ["STM32F411", "FreeRTOS", "I2C", "EXTI", "Sensor Fusion", "PWM", "Fail-Safe"],
@@ -1992,7 +2008,7 @@ void gimbalExecuteCombinedControl(void) {
       rhythm: {
         title: "SDL2 Rhythm Game",
         subtitle: "푸리에 이론(주파수 분석)을 활용한 음정 판정 게임",
-        image: "images/2.SDL2_Rhythm_game_img.png",
+        image: "images/2.SDL2_Rhythm_game_img.webp",
         brief: "FFT 음정 판정 리듬 게임 (C언어 + SDL2)",
         num: 2,
         period: "2026.03 ~ 2026.08",
@@ -2013,7 +2029,7 @@ void gimbalExecuteCombinedControl(void) {
       verilog: {
         title: "Basys3 기반 스마트 공조 제어 시스템",
         subtitle: "DHT11 Fail-Safe FSM 및 117-byte UART 파이프라인 소스 검증",
-        image: "images/3.Verilog_Air_Conditioner_img.png",
+        image: "images/3.Verilog_Air_Conditioner_img.webp",
         brief: "7-State DHT11 FSM / 5 Timeout Paths / UART 8N1·117B",
         num: 3,
         tags: ["Verilog HDL", "FPGA (Basys3)", "DHT11", "UART", "CDC", "FSM", "Fail-Safe"],
@@ -2138,7 +2154,7 @@ void gimbalExecuteCombinedControl(void) {
       airdrum: {
         title: "IoT Air Drum",
         subtitle: "MPU6050 제스처 매핑 및 AWS 클라우드 연동",
-        image: "images/4.IoT_Air_Drum_img.png",
+        image: "images/4.IoT_Air_Drum_img.webp",
         brief: "MPU6050 제스처 인식 AWS 에어드럼",
         num: 4,
         period: "2021.11 ~ 2021.12",
@@ -2159,7 +2175,7 @@ void gimbalExecuteCombinedControl(void) {
       vending: {
         title: "Smart IoT 자판기",
         subtitle: "단말기-서버-창고 간 실시간 재고 관리 대시보드",
-        image: "images/5.Smart_IoT_Vending_Machine_img.png",
+        image: "images/5.Smart_IoT_Vending_Machine_img.webp",
         brief: "IoT 자판기 실시간 재고 관리 대시보드",
         num: 5,
         tags: ["STM32", "Raspberry Pi", "MariaDB", "PHP", "Step Motor", "TCP/IP"],
@@ -2180,7 +2196,7 @@ void gimbalExecuteCombinedControl(void) {
       store: {
         title: "매장관리 시스템 (Edge Cloud)",
         subtitle: "Node-RED 기반 Edge-Cloud IoT 게이트웨이 연동",
-        image: "images/6.IoT_Store_Management_img.png",
+        image: "images/6.IoT_Store_Management_img.webp",
         brief: "Edge-Cloud IoT 게이트웨이 매장관리",
         num: 6,
         tags: ["Node-RED", "IBM Gateway", "Arduino", "Dashboard", "IoT Edge"],
@@ -2200,7 +2216,7 @@ void gimbalExecuteCombinedControl(void) {
       parking: {
         title: "데이터 기반 자율주차 시스템",
         subtitle: "다항식 피팅(Curve Fitting)을 이용한 모터 제어 오차 검증",
-        image: "images/7.Automatic_Parking_img.png",
+        image: "images/7.Automatic_Parking_img.webp",
         brief: "데이터 기반 모터 제어 오차 보정 자율주차",
         num: 7,
         tags: ["RC Car", "Data Verification", "Polynomial Fitting", "Motor Control"],
@@ -2220,7 +2236,7 @@ void gimbalExecuteCombinedControl(void) {
       cctv: {
         title: "스마트 CCTV 모니터링",
         subtitle: "라즈베리파이 크로스 컴파일 및 영상 스트리밍",
-        image: "images/8.Smart_CCTV_2axis_img.png",
+        image: "images/8.Smart_CCTV_2axis_img.webp",
         brief: "크로스 컴파일 기반 영상 스트리밍 시스템",
         num: 8,
         tags: ["Raspberry Pi", "Cross Compile", "MPEG-2", "Linux"],
@@ -2240,7 +2256,7 @@ void gimbalExecuteCombinedControl(void) {
       yolo: {
         title: "YOLOv8 기반 무인결제 시스템",
         subtitle: "TensorRT FP16 최적화로 Jetson Nano E2E FPS 24.9% 개선",
-        image: "images/8.YOLOv8_Unmanned_Payment_img.png",
+        image: "images/8.YOLOv8_Unmanned_Payment_img.webp",
         brief: "Jetson Nano 상품 추적·장바구니 MQTT 이벤트",
         num: 8,
         tags: ["YOLOv8", "TensorRT FP16", "Jetson Nano", "MQTT", "OpenCV", "ByteTrack"],
@@ -2319,7 +2335,7 @@ void gimbalExecuteCombinedControl(void) {
       awsslack: {
         title: "AWS Slack Notification 시스템",
         subtitle: "EventBridge → SNS → Lambda 실시간 보안 이벤트 알림 + IaC 자동화",
-        image: "images/10. BMS_OTA_Integration_Management.png",
+        image: "images/10. BMS_OTA_Integration_Management.webp",
         brief: "AWS CloudTrail 이벤트 → Slack 실시간 알림 / Terraform IaC / GitLab CI/CD",
         num: 10,
         tags: ["AWS", "Lambda", "EventBridge", "SNS", "Terraform", "GitLab CI/CD", "Node.js"],
@@ -2437,7 +2453,6 @@ exports.handler = async (event) => {
       const displayNum = idx + 1;
       const card = document.createElement('div');
       card.className = 'project-card reveal-stagger' + (isMain ? ' project-card--main' : '');
-      card.style.transitionDelay = `${idx * 0.08}s`;
       card.dataset.project = key;
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
@@ -2452,7 +2467,7 @@ exports.handler = async (event) => {
         </div>
       `;
       card.addEventListener('click', () => openModal(key));
-      card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(key); });
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(key); } });
       return card;
     }
 
@@ -2472,7 +2487,13 @@ exports.handler = async (event) => {
         '[최적화]': { bg: '#fef3c7', color: '#92400e' },
         '[배움]': { bg: '#ede9fe', color: '#5b21b6' },
         '[성과]': { bg: '#d1fae5', color: '#065f46' },
-        '[강점]': { bg: '#cffafe', color: '#0e7490' }
+        '[강점]': { bg: '#cffafe', color: '#0e7490' },
+        '[분석]': { bg: '#e0e7ff', color: '#3730a3' },
+        '[설계]': { bg: '#dbeafe', color: '#1e40af' },
+        '[보안]': { bg: '#fee2e2', color: '#991b1b' },
+        '[운영]': { bg: '#f1f5f9', color: '#334155' },
+        '[자동화]': { bg: '#fef3c7', color: '#92400e' },
+        '[신뢰성]': { bg: '#dcfce7', color: '#166534' }
       };
       for (const [key, s] of Object.entries(map)) {
         if (text.startsWith(key)) {
@@ -2490,6 +2511,12 @@ exports.handler = async (event) => {
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
     const closeBtn = document.getElementById('modal-close');
+
+    // 주소가 아닌 안내 문구(비공개 저장소 등)는 링크로 만들지 않음 — 누르면 404가 나기 때문
+    function renderProjectLink([label, address]) {
+      if (/^(https?:|posts\/)/.test(address)) return `<a href="${address}" target="_blank" rel="noreferrer">${label} ↗</a>`;
+      return `<span style="font-size:13px;color:var(--muted)">🔒 ${Site.getLanguage() === 'en' ? 'Private repository' : '비공개 저장소'}</span>`;
+    }
 
     function renderProject(p) {
       let html = `
@@ -2531,7 +2558,7 @@ exports.handler = async (event) => {
             html += `<ul>${sec.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
           }
           if (sec.code) {
-            html += `<pre style="background:var(--bg-code);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65;overflow-x:auto;margin:12px 0"><code>${escapeHtml(sec.code)}</code></pre>`;
+            html += `<pre style="background:var(--bg-code);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65;overflow-x:auto;margin:12px 0"><code>${escapeHtml(Site.translateCode(sec.code))}</code></pre>`;
           }
         });
       }
@@ -2573,7 +2600,7 @@ exports.handler = async (event) => {
       }
 
       /* 링크 */
-      html += `<div class="link-row">${p.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noreferrer">${l} ↗</a>`).join('')}</div>`;
+      html += `<div class="link-row">${p.links.map(renderProjectLink).join('')}</div>`;
       return html;
     }
 
@@ -2595,10 +2622,10 @@ exports.handler = async (event) => {
       return `
         <p class="eyebrow">${ui().matrixEyebrow(projectOrder.length)}</p>
         <h2>Project Matrix</h2>
-        <table class="matrix">
+        <div style="overflow-x:auto"><table class="matrix">
           <thead><tr>${ui().cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
           <tbody>${rows}</tbody>
-        </table>`;
+        </table></div>`;
     }
 
     let currentModalKey = null;
@@ -2606,13 +2633,12 @@ exports.handler = async (event) => {
       currentModalKey = key;
       modalTitle.textContent = key === 'all' ? ui().matrixTitle : localizeProject(key).title;
       modalBody.innerHTML = key === 'all' ? renderMatrix() : renderProject(localizeProject(key));
-      overlay.classList.add('active');
-      document.body.style.overflow = 'hidden';
+      modalBody.scrollTop = 0;   // 이전 프로젝트의 스크롤 위치가 남지 않게
+      Site.openDialog(overlay);
     }
     function closeModal() {
       currentModalKey = null;
-      overlay.classList.remove('active');
-      document.body.style.overflow = '';
+      Site.closeDialog(overlay);
     }
 
     closeBtn.addEventListener('click', closeModal);
@@ -2623,13 +2649,19 @@ exports.handler = async (event) => {
     /* ==============================================
        SCROLL REVEAL — Intersection Observer
     =============================================== */
+    // 화면에 들어오기 직전에 시작하고, 끝나면 클래스를 떼어 카드 hover 효과와 충돌하지 않게 함
     const revealObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-        }
+      entries.filter(entry => entry.isIntersecting).forEach((entry, orderInBatch) => {
+        const element = entry.target;
+        revealObs.unobserve(element);
+        element.style.transitionDelay = `${Math.min(orderInBatch, 3) * 60}ms`;
+        element.classList.add('visible');
+        setTimeout(() => {
+          element.classList.remove('reveal', 'reveal-stagger', 'visible');
+          element.style.transitionDelay = '';
+        }, 800);
       });
-    }, { threshold: 0.05 });
+    }, { rootMargin: '0px 0px 15% 0px' });
 
     document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObs.observe(el));
 
@@ -2637,18 +2669,18 @@ exports.handler = async (event) => {
        SIDEBAR TOC — Active Section Highlight
     =============================================== */
     const tocItems = document.querySelectorAll('.toc-item');
-    const sectionEls = document.querySelectorAll('#about, #projects, #skills, #contact');
+    const sectionElements = [...document.querySelectorAll('#about, #projects, #skills, #contact')];
 
-    const tocObs = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.id;
-          tocItems.forEach(item => item.classList.toggle('active', item.dataset.section === id));
-        }
+    // 화면보다 긴 섹션(Projects)에서도 현재 위치가 정확히 표시되도록 기준선 통과 여부로 판단
+    function updateActiveToc() {
+      const isAtBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let activeSection = sectionElements[0];
+      sectionElements.slice(1).forEach(section => {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) activeSection = section;
       });
-    }, { threshold: 0.25, rootMargin: '-64px 0px -40% 0px' });
-
-    sectionEls.forEach(s => tocObs.observe(s));
+      if (isAtBottom) activeSection = sectionElements[sectionElements.length - 1];
+      tocItems.forEach(item => item.classList.toggle('active', item.dataset.section === activeSection.id));
+    }
 
     /* ==============================================
        🍎 APPLE-STYLE STICKY CARD STACK SCROLL
@@ -2682,26 +2714,35 @@ exports.handler = async (event) => {
     =============================================== */
     const heroWrap = document.querySelector('.hero-wrap');
     const heroInner = document.getElementById('hero-inner');
-    let ticking = false;
+    let isFrameRequested = false;
+
+    // 히어로가 화면보다 길면 아래쪽까지 다 보인 뒤에 고정 (작은 노트북에서 내용이 가려지지 않게)
+    function updateHeroPin() {
+      const isPinned = getComputedStyle(heroWrap).position === 'sticky';   // 모바일은 일반 흐름
+      heroWrap.style.top = isPinned ? `${Math.min(0, window.innerHeight - heroWrap.offsetHeight)}px` : '';
+    }
+
+    function updateOnScroll() {
+      isFrameRequested = false;
+      updateActiveToc();
+      if (window.innerWidth <= 680 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        heroInner.style.transform = '';
+        heroInner.style.opacity = '';
+        return;
+      }
+      const hiddenHeight = Math.max(0, heroWrap.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, (window.scrollY - hiddenHeight) / window.innerHeight));
+      heroInner.style.transform = `scale(${1 - 0.06 * progress})`;
+      heroInner.style.opacity = 1 - 0.5 * progress;
+    }
 
     window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
-          const heroH = heroWrap.offsetHeight;
-          if (scrollY < heroH && window.innerWidth > 680) {
-            const progress = scrollY / heroH;
-            heroInner.style.transform = `scale(${1 - 0.06 * progress})`;
-            heroInner.style.opacity = 1 - 0.5 * progress;
-          } else if (window.innerWidth > 680) {
-            heroInner.style.transform = 'scale(0.94)';
-            heroInner.style.opacity = '0.5';
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
+      if (isFrameRequested) return;
+      isFrameRequested = true;
+      requestAnimationFrame(updateOnScroll);
+    }, { passive: true });
+    new ResizeObserver(() => { updateHeroPin(); updateOnScroll(); }).observe(heroWrap);
+    window.addEventListener('resize', () => { updateHeroPin(); updateOnScroll(); });
 
     /* ==============================================
        HAMBURGER MENU TOGGLE
@@ -2709,18 +2750,20 @@ exports.handler = async (event) => {
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const mobileMenu = document.getElementById('mobile-menu');
 
-    hamburgerBtn.addEventListener('click', () => {
-      hamburgerBtn.classList.toggle('active');
-      mobileMenu.classList.toggle('open');
-    });
+    function setMobileMenu(isOpen) {
+      hamburgerBtn.classList.toggle('active', isOpen);
+      mobileMenu.classList.toggle('open', isOpen);
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+    }
+    hamburgerBtn.addEventListener('click', () => setMobileMenu(!mobileMenu.classList.contains('open')));
 
-    // 모바일 메뉴 링크 클릭 시 메뉴 닫기
-    mobileMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        hamburgerBtn.classList.remove('active');
-        mobileMenu.classList.remove('open');
-      });
+    // 링크를 누르거나, 메뉴 바깥을 누르거나, Esc를 누르면 닫기
+    document.addEventListener('click', event => {
+      const clickPath = event.composedPath();   // 언어 버튼처럼 클릭 직후 내용이 바뀌는 요소도 메뉴 안쪽으로 인식
+      const isInsideMenu = clickPath.includes(mobileMenu) || clickPath.includes(hamburgerBtn);
+      if (!isInsideMenu || event.target.closest('.mobile-menu a')) setMobileMenu(false);
     });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') setMobileMenu(false); });
 
     /* ==============================================
        SIDEBAR / TOPBAR 앵커 스무스 스크롤
@@ -2743,57 +2786,38 @@ exports.handler = async (event) => {
           const y = target.getBoundingClientRect().top + window.scrollY - topbarH - 8;
           window.scrollTo({ top: y, behavior: 'smooth' });
         }
-        hamburgerBtn.classList.remove('active');
-        mobileMenu.classList.remove('open');
+        setMobileMenu(false);
       });
     });
 
     /* ==============================================
        DARK / LIGHT THEME TOGGLE
     =============================================== */
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('portfolio-theme', theme);
-      const icon = theme === 'dark' ? '☀️' : '🌙';
-      const mLabel = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
-      document.getElementById('theme-toggle').textContent = icon;
-      document.getElementById('theme-toggle-m').textContent = mLabel;
+    // 상태 저장·시스템 설정 연동은 site-common.js 가 담당하고, 여기서는 버튼 표시만 갱신
+    function refreshThemeButtons() {
+      const isDark = Site.getTheme() === 'dark';
+      document.getElementById('theme-toggle').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-toggle-m').textContent = isDark ? '☀️ Light' : '🌙 Dark';
     }
-
-    // Initialize theme from localStorage or system preference
-    const savedTheme = localStorage.getItem('portfolio-theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    setTheme(savedTheme);
-
-    // Listen for system preference changes
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-      if (!localStorage.getItem('portfolio-theme')) {
-        setTheme(e.matches ? 'dark' : 'light');
-      }
-    });
-
-    // Theme toggle click handlers
-    function toggleTheme() {
-      setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    }
-    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
-    document.getElementById('theme-toggle-m').addEventListener('click', toggleTheme);
+    refreshThemeButtons();
+    document.getElementById('theme-toggle').addEventListener('click', Site.toggleTheme);
+    document.getElementById('theme-toggle-m').addEventListener('click', Site.toggleTheme);
 
     /* ==============================================
        KO / EN LANGUAGE TOGGLE
     =============================================== */
-    let currentLang = localStorage.getItem('portfolio-lang') || 'ko';
+    function applyLanguage() {
+      const lang = Site.getLanguage();
 
-    function setLang(lang) {
-      currentLang = lang;
-      localStorage.setItem('portfolio-lang', lang);
-      document.documentElement.lang = lang === 'ko' ? 'ko' : 'en';
-
-      // Update toggle button text
-      const btnText = lang === 'ko' ? 'KO' : 'EN';
-      const mBtnText = lang === 'ko' ? '🌐 KO' : '🌐 EN';
-      document.getElementById('lang-toggle').textContent = btnText;
-      document.getElementById('lang-toggle-m').textContent = mBtnText;
+      // KO / EN 중 현재 언어를 강조
+      ['lang-toggle', 'lang-toggle-m'].forEach(id => {
+        const button = document.getElementById(id);
+        button.innerHTML = `<span><b class="${lang === 'ko' ? 'active' : ''}">KO</b> / <b class="${lang === 'en' ? 'active' : ''}">EN</b></span>`;
+        button.setAttribute('aria-label', lang === 'ko' ? '언어 전환 (현재: 한국어)' : 'Switch language (current: English)');
+      });
+      document.querySelectorAll('[data-aria-ko]').forEach(element => {
+        element.setAttribute('aria-label', element.getAttribute(`data-aria-${lang}`));
+      });
 
       // Switch all elements with data-ko / data-en attributes
       document.querySelectorAll('[data-ko][data-en]').forEach(el => {
@@ -2809,15 +2833,21 @@ exports.handler = async (event) => {
       }
     }
 
-    // Initialize language
-    setLang(currentLang);
+    applyLanguage();
 
-    // Language toggle click handlers
-    function toggleLang() {
-      setLang(currentLang === 'ko' ? 'en' : 'ko');
+    function toggleLanguage() {
+      Site.setLanguage(Site.getLanguage() === 'ko' ? 'en' : 'ko');
     }
-    document.getElementById('lang-toggle').addEventListener('click', toggleLang);
-    document.getElementById('lang-toggle-m').addEventListener('click', toggleLang);
+    document.getElementById('lang-toggle').addEventListener('click', toggleLanguage);
+    document.getElementById('lang-toggle-m').addEventListener('click', toggleLanguage);
+
+    let renderedLanguage = Site.getLanguage();
+    Site.onChange(language => {
+      refreshThemeButtons();
+      if (language === renderedLanguage) return;
+      renderedLanguage = language;
+      Site.keepReadingPosition('.stats-section, .section-heading, .project-card, .skill-grid > article, .contact-wrap', applyLanguage);
+    });
   </script>
 <script>
 document.addEventListener('click', function (e) {

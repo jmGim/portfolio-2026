@@ -572,3 +572,20 @@ window.POSTS_EN = {
   "Troubleshooting 글 더 보기 →": "See more Troubleshooting posts →"
  }
 };
+
+/* 추가 번역: I2C 글 중 data-en 이 없는 문장, 이미지 설명·접근성 문구 */
+window.POSTS_EN["i2c-mutex-troubleshooting.html"] = {
+  "_title": "I2C Bus Hang Troubleshooting — Dev.Embedded",
+  "_desc": "Tracing an intermittent I2C bus hang between MPU6050 and HMC5883L on a FreeRTOS gimbal, and fixing it with osMutex.",
+  "← Blog로 돌아가기": "← Back to Blog",
+  "← Blog 목록": "← All posts"
+};
+window.POSTS_EN._attributes = {
+  "글 목차": "Table of contents",
+  "Basys3 기반 Verilog 스마트 공조 제어 시스템": "Verilog smart air-conditioning control system on Basys3",
+  "UART 문자당 framing bit 수: 이전 18bit, 현재 10bit": "UART framing bits per character: 18 before, 10 now",
+  "STM32F411 기반 3축 짐벌 시스템": "3-axis gimbal system based on STM32F411",
+  "STM32F411 기반 3축 짐벌 제어 시스템": "3-axis gimbal control system based on STM32F411",
+  "512KiB Flash 중 Bootloader 16KiB, Active Application 240KiB, Download Slot 256KiB": "512KiB Flash: Bootloader 16KiB, Active Application 240KiB, Download Slot 256KiB",
+  "20ms 제어 주기 점유율: MPU6050 8.1%, HMC5883L 4.5%, FPU 계산 0.1% 미만, 잔여 87.3% 이상": "Share of the 20ms control period: MPU6050 8.1%, HMC5883L 4.5%, FPU computation under 0.1%, idle over 87.3%"
+};

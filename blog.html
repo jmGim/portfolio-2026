@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
+  <script src="site-common.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dev.Embedded — 임베디드 기술 블로그</title>
   <meta name="description" content="하드웨어 밑바닥부터 OS 아키텍처까지, 데이터시트와 오실로스코프로 검증하는 임베디드 SW 엔지니어링 기록" />
@@ -24,7 +25,6 @@
       --line: rgba(0, 0, 0, 0.07);
       --text: #1e293b;
       --text-s: #475569;
-      --muted: #94a3b8;
       --cyan: #0ea5e9;
       --blue: #3b82f6;
       --green: #10b981;
@@ -38,35 +38,36 @@
       font-family: "Pretendard", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0 }
-    html { scroll-behavior: smooth }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px }
     body { background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased }
     a { color: inherit; text-decoration: none }
     button { font: inherit; color: inherit; border: none; outline: none; cursor: pointer; background: none }
 
     /* ===== Navbar ===== */
     .navbar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.82); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%) }
-    .navbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between }
+    .navbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 32px }
     .navbar-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; color: var(--text) }
     .navbar-brand .icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--cyan), var(--green)); color: #fff; font-size: 12px; font-weight: 800 }
     .navbar-brand .accent { color: var(--cyan) }
-    .navbar-links { display: flex; gap: 24px; font-size: 14px; font-weight: 500; align-items: center }
+    .navbar-links { display: flex; gap: 24px; font-size: 14px; font-weight: 500; align-items: center; white-space: nowrap }
+    .navbar .site-controls { margin-left: auto }
     .navbar-links a { color: var(--text-s); transition: color .2s; line-height: 1 }
     .navbar-links a:hover { color: var(--cyan) }
     .navbar-links a.active { color: var(--cyan); font-weight: 700 }
 
     /* ===== Hero ===== */
-    .hero { max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; background: radial-gradient(ellipse at 20% 30%, rgba(14,165,233,.06), transparent 50%), radial-gradient(ellipse at 75% 20%, rgba(16,185,129,.05), transparent 45%) }
+    .hero { padding: 56px max(24px, calc((100% - 1200px) / 2 + 24px)) 40px; background: radial-gradient(ellipse at 20% 30%, rgba(14,165,233,.06), transparent 50%), radial-gradient(ellipse at 75% 20%, rgba(16,185,129,.05), transparent 45%) }
     .hero h1 { font-size: clamp(30px, 4.5vw, 44px); font-weight: 800; color: var(--text); line-height: 1.25; margin-bottom: 14px; letter-spacing: -.03em }
     .hero h1 .gradient { background: linear-gradient(135deg, var(--cyan), var(--green)); -webkit-background-clip: text; color: transparent }
     .hero p { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 640px; margin-bottom: 28px }
     .search-wrap { position: relative; max-width: 500px }
-    .search-wrap input { width: 100%; background: var(--bg-white); border: 1px solid var(--line); border-radius: 14px; padding: 13px 18px 13px 44px; font-size: 14px; color: var(--text); transition: all .2s; box-shadow: var(--sh-sm) }
+    .search-wrap input { width: 100%; background: var(--bg-white); border: 1px solid var(--line); border-radius: 14px; padding: 13px 18px 13px 44px; font: inherit; font-size: 16px; color: var(--text); transition: border-color .2s, box-shadow .2s; box-shadow: var(--sh-sm) }
     .search-wrap input:focus { border-color: var(--cyan); outline: none; box-shadow: 0 0 0 3px rgba(14,165,233,.12) }
     .search-wrap input::placeholder { color: var(--muted) }
     .search-wrap .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px }
 
     /* ===== Layout ===== */
-    .main { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; display: grid; grid-template-columns: 200px 1fr; gap: 40px }
+    .main { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px }
 
     /* ===== Sidebar ===== */
     .sidebar { position: sticky; top: 88px; align-self: start }
@@ -88,7 +89,7 @@
     .feed-header span { font-size: 13px; color: var(--muted) }
 
     /* ===== Post Card ===== */
-    .post-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; margin-bottom: 14px; cursor: pointer; transition: all .25s; box-shadow: var(--sh-sm) }
+    .post-card { position: relative; background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; margin-bottom: 14px; transition: transform .25s, box-shadow .25s, border-color .25s; box-shadow: var(--sh-sm) }
     .post-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); border-color: rgba(14,165,233,.2) }
     .post-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px; flex-wrap: wrap }
     .level-badge { padding: 3px 9px; border-radius: 6px; font-size: 11px; font-weight: 700 }
@@ -99,6 +100,9 @@
     .meta-text { color: var(--muted); display: flex; align-items: center; gap: 3px }
     .post-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 8px; line-height: 1.35; transition: color .2s }
     .post-card:hover .post-title { color: var(--cyan) }
+    .post-link::after { content: ""; position: absolute; inset: 0; border-radius: 18px }  /* 카드 전체가 실제 링크로 동작 */
+    .post-link:focus-visible { outline: none }
+    .post-link:focus-visible::after { outline: 2px solid var(--cyan); outline-offset: 3px }
     .post-excerpt { color: var(--text-s); font-size: 14px; line-height: 1.7; margin-bottom: 16px }
     .post-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px }
     .post-tags { display: flex; flex-wrap: wrap; gap: 5px }
@@ -109,17 +113,18 @@
     /* ===== Snippet Card ===== */
     .snippet-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 14px; box-shadow: var(--sh-sm); transition: all .25s }
     .snippet-card:hover { box-shadow: var(--sh-md) }
-    .snippet-header { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); background: rgba(14,165,233,.02) }
+    .snippet-header { padding: 14px 20px; display: flex; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); background: rgba(14,165,233,.02) }
     .snippet-header h4 { font-size: 14px; font-weight: 700; color: var(--text) }
     .snippet-lang { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(14,165,233,.08); color: var(--cyan) }
     .snippet-code { padding: 18px 20px; font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 1.7; color: var(--text); overflow-x: auto; white-space: pre; background: #f1f5f9; border-bottom: 1px solid var(--line) }
+    .snippet-desc a { color: var(--cyan); font-weight: 600 }
+    .snippet-desc a:hover { text-decoration: underline }
     .snippet-desc { padding: 12px 20px; font-size: 13px; color: var(--text-s); line-height: 1.6 }
     .snippet-card .post-tags { padding: 0 20px 14px }
 
     /* ===== Series Card ===== */
-    .series-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px }
-    .series-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--sh-sm); transition: all .25s; cursor: pointer }
-    .series-card:hover { transform: translateY(-3px); border-color: rgba(14,165,233,.2); box-shadow: var(--sh-md) }
+    .series-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px }
+    .series-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--sh-sm) }
     .series-card h4 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px }
     .series-card p { font-size: 13px; color: var(--text-s); line-height: 1.6; margin-bottom: 10px }
     .series-meta { display: flex; gap: 12px; font-size: 12px; color: var(--muted) }
@@ -140,6 +145,8 @@
     .modal-body h2 { font-size: clamp(20px, 3vw, 26px); letter-spacing: -.02em; margin-bottom: 6px; color: var(--text) }
     .modal-body h3 { margin-top: 24px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--text) }
     .modal-body p, .modal-body li { color: var(--text-s); line-height: 1.8; font-size: 14px }
+    .modal-body p { margin-bottom: 10px }
+    .modal-body h3 { margin-bottom: 10px }
     .modal-body ul { padding-left: 20px }
     .modal-body li { margin-bottom: 4px }
     .modal-body .tag-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 16px }
@@ -157,11 +164,6 @@
     .blog-footer a { color: var(--text-s); transition: color .2s }
     .blog-footer a:hover { color: var(--cyan) }
 
-    /* ===== Language Toggle ===== */
-    .lang-toggle { display: flex; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--sh-sm); margin-left: auto }
-    .lang-btn { padding: 7px 14px; font-size: 12px; font-weight: 700; background: var(--bg-white); color: var(--text-s); transition: all .2s }
-    .lang-btn.active { background: var(--cyan); color: #fff }
-    .lang-btn:hover:not(.active) { background: rgba(14,165,233,.05) }
 
     /* ===== Snippet Category Chips ===== */
     .snippet-cats { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px }
@@ -169,35 +171,41 @@
     .snippet-cat-btn:hover { border-color: var(--cyan); color: var(--cyan) }
     .snippet-cat-btn.active { background: rgba(14,165,233,.08); color: var(--cyan); border-color: rgba(14,165,233,.2) }
 
+    @media(max-width:480px) {
+      .navbar-inner { padding: 0 16px; gap: 12px }
+      .navbar-brand .icon { display: none }
+      .post-card { padding: 20px }
+      .tab-btn { flex: 1; padding-inline: 8px }
+      .hero { padding-top: 36px }
+    }
     @media(max-width:800px) {
-      .main { grid-template-columns: 1fr }
+      .main { grid-template-columns: minmax(0, 1fr); gap: 20px }
       .sidebar { position: static }
       .sidebar ul { display: flex; flex-wrap: wrap; gap: 4px }
       .sidebar h3 { display: none }
       .cat-btn { padding: 7px 10px; font-size: 12px; white-space: nowrap }
-      .navbar-links { display: none }
+      .navbar-links a:not(.nav-home) { display: none }
+      .navbar-inner { gap: 16px }
     }
   </style>
+  <link rel="stylesheet" href="site-common.css">
+  <link rel="stylesheet" href="blog-theme.css">
 </head>
 
 <body>
   <!-- Navbar -->
   <nav class="navbar">
     <div class="navbar-inner">
-      <a class="navbar-brand" href="index.html" title="Portfolio로 돌아가기">
+      <a class="navbar-brand" href="index.html" data-title-ko="포트폴리오로 돌아가기" data-title-en="Back to portfolio">
         <span class="icon">&lt;/&gt;</span>
         <span>Dev<span class="accent">.Embedded</span></span>
       </a>
       <!-- Tech Blog 현재 위치 표시 -->
       <div class="navbar-links">
-        <a href="index.html" style="display:flex;align-items:center;gap:4px;font-size:13px">← Portfolio</a>
-        <a href="#" class="active">Tech Blog</a>
+        <a class="nav-home" href="index.html" style="display:flex;align-items:center;gap:4px;font-size:13px">← Portfolio</a>
+        <a href="blog.html" class="active" aria-current="page">Tech Blog</a>
         <a href="index.html#skills">Stack</a>
         <a href="index.html#contact">Contact</a>
-      </div>
-      <div class="lang-toggle" id="lang-toggle">
-        <button class="lang-btn active" data-lang="ko">KO</button>
-        <button class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
   </nav>
@@ -212,21 +220,21 @@
     </p>
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
-      <input type="text" id="search-input" placeholder="Search posts, tags, or errors (e.g. FreeRTOS, I2C, DMA...)">
+      <input type="search" id="search-input" autocomplete="off">
     </div>
   </header>
 
   <!-- Main -->
   <div class="main">
     <aside class="sidebar" id="sidebar">
-      <h3>Categories</h3>
+      <h3 data-ko="카테고리" data-en="Categories">카테고리</h3>
       <ul id="category-list"></ul>
     </aside>
     <div>
       <div class="tab-nav" id="tab-nav">
-        <button class="tab-btn active" data-tab="posts">Posts</button>
-        <button class="tab-btn" data-tab="series">Series</button>
-        <button class="tab-btn" data-tab="snippets">Snippets</button>
+        <button class="tab-btn active" data-tab="posts" data-ko="글" data-en="Posts">글</button>
+        <button class="tab-btn" data-tab="series" data-ko="시리즈" data-en="Series">시리즈</button>
+        <button class="tab-btn" data-tab="snippets" data-ko="코드 스니펫" data-en="Snippets">코드 스니펫</button>
       </div>
       <div id="feed-content"></div>
     </div>
@@ -234,7 +242,7 @@
 
   <!-- Modal -->
   <div class="modal-overlay" id="modal-overlay">
-    <div class="modal-content">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-handle"></div>
       <div class="modal-header">
         <span class="modal-title" id="modal-title"></span>
@@ -249,22 +257,23 @@
       <p>© 2026 Dev.Embedded — Built with pure HTML/CSS/JS</p>
       <div style="display:flex;gap:16px">
         <a href="index.html">Portfolio</a>
-        <a href="https://github.com/jmGim" target="_blank">GitHub</a>
+        <a href="https://github.com/jmGim" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
 
+  <script src="code-comments-en.js"></script>
   <script>
     /* ========================================
        CATEGORIES
     ======================================== */
     const CATEGORIES = [
-      { id: "all", label: "All", icon: "" },
-      { id: "troubleshooting", label: "Troubleshooting", icon: "⚠️" },
-      { id: "firmware", label: "Firmware", icon: "🔧" },
+      { id: "all", label: "전체", label_en: "All", icon: "" },
+      { id: "troubleshooting", label: "트러블슈팅", label_en: "Troubleshooting", icon: "⚠️" },
+      { id: "firmware", label: "펌웨어", label_en: "Firmware", icon: "🔧" },
       { id: "rtos", label: "RTOS / OS", icon: "⚙️" },
-      { id: "communication", label: "Communication", icon: "📡" },
-      { id: "architecture", label: "Architecture", icon: "🏗️" },
+      { id: "communication", label: "통신", label_en: "Communication", icon: "📡" },
+      { id: "architecture", label: "아키텍처", label_en: "Architecture", icon: "🏗️" },
     ];
 
     /* ========================================
@@ -323,7 +332,9 @@
       {
         id: 13,
         title: "STM32F411 짐벌 리소스 분석: I2C 12.6% 병목과 512KB OTA 파티셔닝",
+        title_en: "STM32F411 Gimbal Resource Analysis: the 12.6% I2C Bottleneck and 512KB OTA Partitioning",
         excerpt: "20ms 제어 주기에서 센서 버스가 차지하는 시간을 정량화하고, 512KB Flash를 Bootloader·Application·Download Slot으로 분리한 설계 근거를 정리했습니다.",
+        excerpt_en: "Quantifies how much of a 20ms control period the sensor bus consumes, and documents the rationale for splitting 512KB of Flash into Bootloader, Application and Download Slot.",
         category: "architecture",
         level: "Expert",
         date: "2026. 08. 27",
@@ -352,7 +363,9 @@
       {
         id: 12,
         title: "STM32 3축 짐벌: FreeRTOS 실시간 제어와 Fail-Safe 아키텍처",
+        title_en: "STM32 3-Axis Gimbal: FreeRTOS Real-Time Control and Fail-Safe Architecture",
         excerpt: "MPU6050·HMC5883L 9축 센서 융합부터 Event-Driven Task, float PWM 보간, Interrupt Storm과 UART Starvation 복구까지 전체 제어 경로를 정리했습니다.",
+        excerpt_en: "The full control path: MPU6050·HMC5883L 9-axis sensor fusion, event-driven tasks, float PWM interpolation, and recovery from an interrupt storm and UART starvation.",
         category: "architecture",
         level: "Expert",
         date: "2026. 08. 27",
@@ -389,7 +402,9 @@
       {
         id: 8,
         title: "USB-CAN은 열렸지만 프레임이 0건: 제품 결함과 HIL 인프라 장애 분리",
+        title_en: "USB-CAN Opened but Zero Frames: Separating Product Defects from HIL Infrastructure Failures",
         excerpt: "Seeed USB-CAN 연결 성공 뒤에도 CAN 프레임이 수신되지 않은 상황에서, 물리 계층·backend·채널을 순서대로 검증하고 False-Fail을 차단한 기록.",
+        excerpt_en: "The Seeed USB-CAN adapter connected but no CAN frames arrived. A record of checking physical layer, backend and channel in order, and blocking a false FAIL.",
         category: "troubleshooting",
         level: "Advanced",
         date: "2026. 08. 27",
@@ -405,7 +420,7 @@
             "Seeed USB-CAN에 SocketCAN can0가 아닌 python-can seeedstudio backend 적용",
             "이전 실행의 stale frame을 제거한 뒤 passive frame collection 수행"
           ]},
-          { type: "code", lang: "Python", title: "Seeed USB-CAN 명시적 설정", code: `bus = can.Bus(
+          { type: "code", lang: "Python", title: "Seeed USB-CAN 명시적 설정", title_en: "Explicit Seeed USB-CAN Configuration", code: `bus = can.Bus(
     interface="seeedstudio",
     channel="/dev/ttyUSB0",
     baudrate=2_000_000,
@@ -419,7 +434,9 @@
       {
         id: 9,
         title: "EVSE Application과 OTA Staging Flash 중첩: Linker Layout을 CI에서 차단",
+        title_en: "EVSE Application Overlapping OTA Staging Flash: Blocking Bad Linker Layouts in CI",
         excerpt: "2 MiB Flash의 Application 영역이 OTA Staging을 침범할 수 있었던 계산 오류를 수정하고, 주소·크기·Artifact SHA 검증을 CI Gate로 만든 과정.",
+        excerpt_en: "Fixing a size calculation that let the Application region invade OTA Staging in a 2 MiB Flash, then turning address, size and artifact SHA checks into a CI gate.",
         category: "troubleshooting",
         level: "Expert",
         date: "2026. 08. 27",
@@ -431,7 +448,7 @@
           { type: "p", text: "Application이 0x08020000부터 Flash 끝까지 잡혀 있어, 이미지가 커지면 0x08100000의 OTA Staging을 침범할 수 있었습니다." },
           { type: "h3", text: "📊 원인과 수정" },
           { type: "p", text: "전체 2 MiB에서 Bootloader만 제외하고 Application 크기를 계산한 것이 원인이었습니다. Staging과 Reserved를 분리해 Application을 896 KiB로 제한했습니다." },
-          { type: "code", lang: "LD", title: "수정된 Application 영역", code: `FLASH (rx) : ORIGIN = 0x08020000, LENGTH = 896K` },
+          { type: "code", lang: "LD", title: "수정된 Application 영역", title_en: "Corrected Application Region", code: `FLASH (rx) : ORIGIN = 0x08020000, LENGTH = 896K` },
           { type: "h3", text: "✅ 재발 방지" },
           { type: "ul", items: [
             "CI에서 flash_origin == 0x08020000 검증",
@@ -443,7 +460,9 @@
       {
         id: 10,
         title: "Cached BMS 상태를 새 ACK로 오인: 릴레이 조기 ON을 막는 Freshness Oracle",
+        title_en: "Mistaking Cached BMS State for a Fresh ACK: a Freshness Oracle That Blocks Early Relay ON",
         excerpt: "START 이전의 charge_permit=1을 새 승인으로 오인하지 않도록 CAN sequence와 시간 순서를 검증하고, PE11 GPIO까지 독립 확인한 안전 시험.",
+        excerpt_en: "A safety test that verifies CAN sequence and time order so a charge_permit=1 received before START is never taken as a new approval, with PE11 GPIO confirmed independently.",
         category: "troubleshooting",
         level: "Expert",
         date: "2026. 08. 27",
@@ -459,7 +478,7 @@
             "START → 0x201 Request → 새 0x100 ACK → PE11 ON의 시간 순서 강제",
             "CHARGE_READY 또는 CHARGING 상태와 charge_permit을 함께 확인"
           ]},
-          { type: "code", lang: "Python", title: "HIL 시간 순서 Oracle", code: `request = wait_for_frame(id=0x201, value=1)
+          { type: "code", lang: "Python", title: "HIL 시간 순서 Oracle", title_en: "HIL Time-Order Oracle", code: `request = wait_for_frame(id=0x201, value=1)
 ack = wait_for_frame(id=0x100, after=request.timestamp)
 relay = wait_for_frame(id=0x200, relay_on=True, after=ack.timestamp)
 assert request.timestamp < ack.timestamp < relay.timestamp` },
@@ -470,7 +489,9 @@ assert request.timestamp < ack.timestamp < relay.timestamp` },
       {
         id: 11,
         title: "OTA 전원 차단 시험: 승인되지 않은 PASS 기준을 만들지 않은 이유",
+        title_en: "OTA Power-Loss Testing: Why I Did Not Invent an Unapproved PASS Criterion",
         excerpt: "Vector-last commit으로 불완전 이미지 실행을 막되, A/B 롤백과 전원 복구 Oracle 부재를 숨기지 않고 GAP_REQUIREMENT로 분류한 QA 기록.",
+        excerpt_en: "Vector-last commit blocks execution of incomplete images, but the missing A/B rollback and power-recovery oracle were recorded openly as GAP_REQUIREMENT.",
         category: "troubleshooting",
         level: "Expert",
         date: "2026. 08. 27",
@@ -520,7 +541,7 @@ storage_write(0U, pending_vector_table, 8U);` },
           ]},
           { type: "h3", text: "✅ 해결: osMutex 기반 I2C 접근 보호" },
           { type: "p", text: "공유 I2C 버스에 osMutex를 적용하여 한 번에 하나의 Task만 접근할 수 있도록 직렬화했습니다." },
-          { type: "code", lang: "C", title: "I2C Mutex 적용 패턴", code: `// hw.c — 시스템 초기화 시 Mutex 생성
+          { type: "code", lang: "C", title: "I2C Mutex 적용 패턴", title_en: "I2C Mutex Pattern", code: `// hw.c — 시스템 초기화 시 Mutex 생성
 osMutexId_t i2c1_mutex;
 void hwInit(void) {
   i2c1_mutex = osMutexNew(NULL);
@@ -546,17 +567,19 @@ bool Gyro_Read(gyro_data_t *data) {
       {
         id: 2,
         title: "ESP8266 OTA: Active vs Passive Receive Mode 데이터 유실 해결",
+        title_en: "ESP8266 OTA: Fixing Data Loss with Active vs Passive Receive Mode",
         excerpt: "AWS S3에서 펌웨어 다운로드 시 중간 청크 누락으로 CRC32 불일치가 발생한 원인과 Passive Mode 전환으로 해결한 과정.",
+        excerpt_en: "Why chunks went missing while downloading firmware from AWS S3, causing CRC32 mismatches, and how switching to Passive Mode fixed it.",
         category: "communication",
         level: "Expert",
         date: "2026. 07. 15",
         readTime: "12 min",
         tags: ["ESP8266", "OTA", "UART", "AT Command", "CRC32"],
         sections: [
-          { type: "h3", text: "🔍 문제 상황" },
-          { type: "p", text: "ESP8266 기본 Active Receive Mode에서 +IPD로 데이터가 비동기 푸시되면, STM32의 UART 수신 큐(256B)가 오버플로우되어 바이너리 중간 청크가 유실됨." },
-          { type: "h3", text: "📊 Active vs Passive 비교" },
-          { type: "code", lang: "Text", title: "Active Mode 문제점", code: `[Active Mode — 기존]
+          { type: "h3", text: "🔍 문제 상황", text_en: "🔍 Problem" },
+          { type: "p", text: "ESP8266 기본 Active Receive Mode에서 +IPD로 데이터가 비동기 푸시되면, STM32의 UART 수신 큐(256B)가 오버플로우되어 바이너리 중간 청크가 유실됨.", text_en: "In the ESP8266's default Active Receive Mode, data is pushed asynchronously via +IPD. The STM32 UART receive queue (256B) overflowed and chunks in the middle of the binary were lost." },
+          { type: "h3", text: "📊 Active vs Passive 비교", text_en: "📊 Active vs Passive" },
+          { type: "code", lang: "Text", title: "Active Mode 문제점", title_en: "The Problem with Active Mode", code: `[Active Mode — 기존]
 ESP8266 → +IPD,512:<data> → STM32 UART RX (256B Queue)
                                     ↓
                               Queue Overflow!
@@ -568,8 +591,8 @@ STM32 → AT+CIPRECVDATA=512 → ESP8266 응답 대기
                         +CIPRECVDATA,512:<data>
                               ↓
                         Flash Write → 다음 청크 요청` },
-          { type: "h3", text: "✅ 해결: Passive Receive Mode 전환" },
-          { type: "code", lang: "C", title: "Passive Mode 초기화", code: `bool esp8266_Init(void) {
+          { type: "h3", text: "✅ 해결: Passive Receive Mode 전환", text_en: "✅ Fix: Switching to Passive Receive Mode" },
+          { type: "code", lang: "C", title: "Passive Mode 초기화", title_en: "Passive Mode Initialization", code: `bool esp8266_Init(void) {
   // Passive Receive Mode 활성화
   if (!sendATCommand("AT+CIPRECVMODE=1", "OK", 1000))
     return false;
@@ -585,26 +608,32 @@ uint32_t esp8266_RecvChunk(uint8_t *buf, uint32_t size) {
   sendATCommand(cmd, "+CIPRECVDATA", 5000);
   return parseRecvData(buf, size);
 }` },
-          { type: "h3", text: "📈 결과" },
+          { type: "h3", text: "📈 결과", text_en: "📈 Result" },
           { type: "ul", items: [
             "CRC32 불일치 0건 (100회 연속 OTA 테스트 통과)",
             "다운로드 속도: ~45KB/s (512B 청크 기준, SSL 포함)",
             "STM32 UART 큐 오버플로우 원천 차단"
+          ], items_en: [
+            "0 CRC32 mismatches (passed 100 consecutive OTA tests)",
+            "Download speed: ~45KB/s (512B chunks, including SSL)",
+            "STM32 UART queue overflow eliminated at the source"
           ]}
         ]
       },
       {
         id: 3,
         title: "STM32 Flash 4-Partition OTA 부트로더 설계: CRC32 이중 검증",
+        title_en: "STM32 Flash 4-Partition OTA Bootloader Design: Dual CRC32 Verification",
         excerpt: "512KB Flash를 Bootloader/Flag/App/Download로 분할하고 벡터 테이블 검증 + CRC32 이중 검증으로 OTA 업데이트 신뢰성을 확보한 설계 문서.",
+        excerpt_en: "A design document on splitting 512KB Flash into Bootloader/Flag/App/Download and securing OTA reliability with vector table validation and dual CRC32 checks.",
         category: "architecture",
         level: "Expert",
         date: "2026. 07. 10",
         readTime: "14 min",
         tags: ["Bootloader", "Flash", "CRC32", "OTA", "STM32"],
         sections: [
-          { type: "h3", text: "🏗️ Flash Memory 파티션 설계" },
-          { type: "p", text: "STM32F411의 512KB Flash를 4개 영역으로 분할하여, 기존 펌웨어를 보존하면서 새 이미지를 안전하게 적용합니다." },
+          { type: "h3", text: "🏗️ Flash Memory 파티션 설계", text_en: "🏗️ Flash Memory Partition Design" },
+          { type: "p", text: "STM32F411의 512KB Flash를 4개 영역으로 분할하여, 기존 펌웨어를 보존하면서 새 이미지를 안전하게 적용합니다.", text_en: "The STM32F411's 512KB Flash is split into four regions so that a new image can be applied safely while the existing firmware is preserved." },
           { type: "code", lang: "Text", title: "Flash Partition Map", code: `┌──────────────────────────────────────────────┐
 │ Sector 0 (16KB)  │ 0x08000000  BOOTLOADER   │
 ├──────────────────────────────────────────────┤
@@ -617,8 +646,8 @@ uint32_t esp8266_RecvChunk(uint8_t *buf, uint32_t size) {
 │ Sector 6~7       │ 0x08040000  DOWNLOAD      │
 │ (256KB)          │ ← ESP8266 Write Target    │
 └──────────────────────────────────────────────┘` },
-          { type: "h3", text: "🔐 벡터 테이블 유효성 검증" },
-          { type: "code", lang: "C", title: "이미지 유효성 검증 함수", code: `static bool valid_image(uint32_t addr, uint32_t size) {
+          { type: "h3", text: "🔐 벡터 테이블 유효성 검증", text_en: "🔐 Vector Table Validation" },
+          { type: "code", lang: "C", title: "이미지 유효성 검증 함수", title_en: "Image Validation Function", code: `static bool valid_image(uint32_t addr, uint32_t size) {
   if (size < 8U || size > APP_MAX_SIZE) return false;
   
   uint32_t sp    = *(__IO uint32_t *)addr;
@@ -638,29 +667,37 @@ uint32_t esp8266_RecvChunk(uint8_t *buf, uint32_t size) {
     
   return true;
 }` },
-          { type: "h3", text: "📈 OTA 업데이트 시퀀스" },
+          { type: "h3", text: "📈 OTA 업데이트 시퀀스", text_en: "📈 OTA Update Sequence" },
           { type: "ul", items: [
             "1. ESP8266 Wi-Fi → Download Partition에 이미지 저장 + 실시간 CRC32 계산",
             "2. OTA Flag (0xDEADBEEF) + 메타데이터를 Sector 1에 기록",
             "3. System Reset → Bootloader가 Flag 읽기",
             "4. Download → Application 복사 (Word 단위) + CRC32 재검증",
             "5. Flag 삭제 → Jump_To_App()"
+          ], items_en: [
+            "1. ESP8266 Wi-Fi → store the image in the Download partition while computing CRC32",
+            "2. Write the OTA flag (0xDEADBEEF) and metadata to Sector 1",
+            "3. System reset → Bootloader reads the flag",
+            "4. Copy Download → Application (word by word) + re-verify CRC32",
+            "5. Clear the flag → Jump_To_App()"
           ]}
         ]
       },
       {
         id: 4,
         title: "상보필터 기반 3축 자세 추정: Roll/Pitch/Yaw 구현 및 튜닝",
+        title_en: "3-Axis Attitude Estimation with a Complementary Filter: Roll/Pitch/Yaw Implementation and Tuning",
         excerpt: "MPU6050 자이로+가속도, HMC5883L 지자기 데이터를 상보필터로 융합하여 3축 자세를 추정한 구현 기록.",
+        excerpt_en: "An implementation record of fusing MPU6050 gyro + accelerometer and HMC5883L magnetometer data to estimate 3-axis attitude.",
         category: "firmware",
         level: "Advanced",
         date: "2026. 07. 05",
         readTime: "11 min",
         tags: ["Sensor Fusion", "Complementary Filter", "MPU6050", "HMC5883L"],
         sections: [
-          { type: "h3", text: "📐 상보필터 원리" },
-          { type: "p", text: "자이로스코프의 빠른 반응(단기 정확)과 가속도계의 절대 각도(장기 안정)를 가중 합산하여, 두 센서의 단점을 상호 보상합니다." },
-          { type: "code", lang: "C", title: "상보필터 구현 (Roll/Pitch)", code: `#define ALPHA  0.96f   // 자이로 가중치
+          { type: "h3", text: "📐 상보필터 원리", text_en: "📐 How the Complementary Filter Works" },
+          { type: "p", text: "자이로스코프의 빠른 반응(단기 정확)과 가속도계의 절대 각도(장기 안정)를 가중 합산하여, 두 센서의 단점을 상호 보상합니다.", text_en: "A weighted sum of the gyroscope's fast response (accurate short-term) and the accelerometer's absolute angle (stable long-term) lets each sensor cover the other's weakness." },
+          { type: "code", lang: "C", title: "상보필터 구현 (Roll/Pitch)", title_en: "Complementary Filter (Roll/Pitch)", code: `#define ALPHA  0.96f   // 자이로 가중치
 #define DT     0.02f   // 샘플링 주기 (50Hz)
 #define RAD2DEG 57.2957795f
 
@@ -675,7 +712,7 @@ float accel_pitch = atan2f(-accel_x,
 pitch = ALPHA * (pitch + gyro_y * DT)
       + (1.0f - ALPHA) * accel_pitch;` },
           { type: "h3", text: "🧭 Tilt-Compensated Yaw" },
-          { type: "code", lang: "C", title: "지자기 기울기 보상 Yaw", code: `// Roll/Pitch로 기울기 보상
+          { type: "code", lang: "C", title: "지자기 기울기 보상 Yaw", title_en: "Tilt-Compensated Magnetometer Yaw", code: `// Roll/Pitch로 기울기 보상
 float cos_r = cosf(roll * DEG2RAD);
 float sin_r = sinf(roll * DEG2RAD);
 float cos_p = cosf(pitch * DEG2RAD);
@@ -691,28 +728,34 @@ float yaw_mag = atan2f(-mag_y_comp, mag_x_comp) * RAD2DEG;
 
 // Yaw 상보필터 (α=0.94)
 yaw = 0.94f * (yaw + gyro_z * DT) + 0.06f * yaw_mag;` },
-          { type: "h3", text: "📈 튜닝 결과" },
+          { type: "h3", text: "📈 튜닝 결과", text_en: "📈 Tuning Results" },
           { type: "ul", items: [
             "α=0.96: 자이로 96% + 가속도 4% → 드리프트 장기 보정, 단기 노이즈 억제",
             "Hard-Iron 캘리브레이션: X offset=-14, Y offset=-36 적용하여 정적 자기장 왜곡 제거",
             "부호 반전: imu->yaw = -filtered_rel_yaw 로 Positive Feedback 루프 해소"
+          ], items_en: [
+            "α=0.96: 96% gyro + 4% accelerometer → corrects long-term drift, suppresses short-term noise",
+            "Hard-iron calibration: X offset=-14, Y offset=-36 removes static magnetic distortion",
+            "Sign inversion: imu->yaw = -filtered_rel_yaw removes the positive feedback loop"
           ]}
         ]
       },
       {
         id: 5,
         title: "카메라 추적 PID 제어기: Anti-Windup과 LPF로 서보 안정화",
+        title_en: "Camera-Tracking PID Controller: Stabilizing Servos with Anti-Windup and LPF",
         excerpt: "ESP32 카메라 좌표를 PID 제어기로 처리하여 짐벌 서보를 추적 제어할 때 발생한 누적 오차와 진동 문제 해결.",
+        excerpt_en: "Solving accumulated error and vibration that appeared when ESP32 camera coordinates drove the gimbal servos through a PID controller.",
         category: "troubleshooting",
         level: "Advanced",
         date: "2026. 06. 28",
         readTime: "9 min",
         tags: ["PID", "Servo", "LPF", "Anti-Windup", "Camera"],
         sections: [
-          { type: "h3", text: "🔍 문제: PID 누적 오차 + 서보 진동" },
-          { type: "p", text: "Push 방식에서 gimbalSettingCamOffset()이 100Hz 제어 루프마다 호출되면서 PID 출력이 이중/삼중 누적. 동시에 P항만으로 제어 시 고주파 진동 발생." },
-          { type: "h3", text: "✅ 해결: Pull Architecture + Anti-Windup + LPF" },
-          { type: "code", lang: "C", title: "PID with Anti-Windup + LPF", code: `#define KP  0.4f
+          { type: "h3", text: "🔍 문제: PID 누적 오차 + 서보 진동", text_en: "🔍 Problem: Accumulated PID Error + Servo Vibration" },
+          { type: "p", text: "Push 방식에서 gimbalSettingCamOffset()이 100Hz 제어 루프마다 호출되면서 PID 출력이 이중/삼중 누적. 동시에 P항만으로 제어 시 고주파 진동 발생.", text_en: "With the push approach, gimbalSettingCamOffset() ran on every 100Hz control loop, so PID output accumulated two or three times over. P-only control also produced high-frequency vibration." },
+          { type: "h3", text: "✅ 해결: Pull Architecture + Anti-Windup + LPF", text_en: "✅ Fix: Pull Architecture + Anti-Windup + LPF" },
+          { type: "code", lang: "C", title: "PID with Anti-Windup + LPF", title_en: "PID with Anti-Windup + LPF", code: `#define KP  0.4f
 #define KI  0.02f
 #define KD  0.15f
 #define IMAX 100.0f       // Anti-Windup 제한
@@ -740,11 +783,15 @@ float pid_update(float setpoint, float current) {
   
   return filtered;
 }` },
-          { type: "h3", text: "📈 결과" },
+          { type: "h3", text: "📈 결과", text_en: "📈 Result" },
           { type: "ul", items: [
             "Pull Architecture: 카메라 30Hz 갱신 시에만 1회 누적 → 이중 누적 문제 해결",
             "LPF(α=0.6): 서보 진동 폭 ±3° → ±0.5° 감소",
             "Anti-Windup: 타겟 상실 후 복귀 시 오버슈트 80% 감소"
+          ], items_en: [
+            "Pull architecture: accumulates once, only on a 30Hz camera update → no more double accumulation",
+            "LPF (α=0.6): servo vibration reduced from ±3° to ±0.5°",
+            "Anti-windup: 80% less overshoot when the target returns after being lost"
           ]}
         ]
       },
@@ -797,7 +844,7 @@ wire dht_safe = dht_sync_2;    // 이후 FSM에서 이 신호만 사용` },
         date: "2026. 08. 08",
         readTime: "8 min",
         tags: ["Verilog", "FPGA", "UART", "Setup Time", "BCD", "Timing"],
-        url: "posts/fpga-dht11-uart-reliability.html",
+        url: "posts/fpga-dht11-uart-reliability.html#uart",
         sections: [
           { type: "h3", text: "🔍 문제 상황" },
           { type: "p", text: "이전 커밋의 UART TX는 8-bit 입력을 16-bit 레지스터에 적재하고 bit counter가 15까지 진행했으며, TX baud divider에도 RX용 16배 oversampling 나눗셈이 남아 있었습니다." },
@@ -808,7 +855,7 @@ wire dht_safe = dht_sync_2;    // 이후 FSM에서 이 신호만 사용` },
             "온도·습도의 /10·%10은 비교/뺄셈 BCD로 교체했지만 time split과 FND에는 연산자가 남아 있음"
           ]},
           { type: "h3", text: "✅ 해결: 8N1 FSM + Snapshot + BCD 경로" },
-          { type: "code", lang: "Verilog", title: "나눗셈 제거 → BCD 디코더", code: `// ❌ 위험: 거대한 조합 논리 생성
+          { type: "code", lang: "Verilog", title: "나눗셈 제거 → BCD 디코더", title_en: "Removing Division → BCD Decoder", code: `// ❌ 위험: 거대한 조합 논리 생성
 // wire [3:0] tens = temp / 10;
 // wire [3:0] ones = temp % 10;
 
@@ -833,33 +880,35 @@ end` },
       {
         id: 14,
         title: "MPU6050 & HMC5883L 데이터시트 핵심 분석 및 실무진 면접 공략 (Side-by-Side)",
+        title_en: "MPU6050 & HMC5883L Datasheet Essentials and Technical Interview Notes (Side-by-Side)",
         excerpt: "방산·전장 시니어 엔지니어의 송곳 질문을 대비하는 MPU6050·HMC5883L 레지스터 심층 분석. SLEEP 모드 함정, SMPLRT_DIV 계산, I2C 버스 락업 복구(SCL 9-Clock Toggle), FreeRTOS NVIC 우선순위 설계까지 완전 정리.",
+        excerpt_en: "A register-level analysis of MPU6050·HMC5883L, prepared for in-depth questions from senior defense and automotive engineers: the SLEEP mode trap, SMPLRT_DIV calculation, I2C lock-up recovery (SCL 9-clock toggle) and FreeRTOS NVIC priority design.",
         category: "firmware",
         level: "Expert",
         date: "2026. 09. 04",
         readTime: "18 min",
         tags: ["MPU6050", "HMC5883L", "I2C", "FreeRTOS", "NVIC", "Bus Recovery", "Interview"],
         sections: [
-          { type: "h3", text: "🎯 개요: 왜 이 분석이 필요한가?" },
-          { type: "p", text: "방산 및 전장 업계의 시니어 엔지니어들은 신입 지원자가 단순히 오픈소스를 복사해 센서 값을 띄웠는지, 아니면 데이터시트의 하드웨어 특성을 완벽히 이해하고 예외 처리(Fail-Safe)를 반영했는지를 송곳 질문을 통해 검증합니다." },
+          { type: "h3", text: "🎯 개요: 왜 이 분석이 필요한가?", text_en: "🎯 Overview: Why This Analysis Matters" },
+          { type: "p", text: "방산 및 전장 업계의 시니어 엔지니어들은 신입 지원자가 단순히 오픈소스를 복사해 센서 값을 띄웠는지, 아니면 데이터시트의 하드웨어 특성을 완벽히 이해하고 예외 처리(Fail-Safe)를 반영했는지를 송곳 질문을 통해 검증합니다.", text_en: "Senior engineers in defense and automotive use pointed questions to find out whether an entry-level candidate merely copied open source to display sensor values, or fully understands the hardware characteristics in the datasheet and handles exceptions (fail-safe)." },
 
-          { type: "h3", text: "⚙️ MPU6050 (1) — PWR_MGMT_1 / SLEEP 함정" },
-          { type: "p", text: "레지스터: PWR_MGMT_1 (0x6B) | Bit 7: DEVICE_RESET | Bit 6: SLEEP | 기본값: 0x40 (부팅 즉시 SLEEP 진입)" },
-          { type: "p", text: "❓ 면접 질문: \"보드가 켜진 후 MPU6050 초기화 시 데이터가 전혀 읽히지 않는다면 가장 먼저 무엇을 확인하겠는가?\"" },
-          { type: "p", text: "✅ 모범 답변: MPU6050은 부팅 시 기본적으로 SLEEP 모드(Bit 6 = 1)로 시작합니다. 가동 직후 PWR_MGMT_1 레지스터의 Bit 6을 0으로 클리어하여 클럭 소스를 설정하고 센서를 깨워야 합니다. 또한 센서 락업을 차단하기 위해 초기화 첫 단계에서 Bit 7(0x80)을 작성하여 하드웨어 소프트 리셋을 선행해야 합니다." },
-          { type: "code", lang: "C", title: "MPU6050 초기화 핵심 순서", code: `// 1. 소프트 리셋 (Bit7 = 1)
-HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR<<1, 0x6B, 1, "\x80", 1, 50);
+          { type: "h3", text: "⚙️ MPU6050 (1) — PWR_MGMT_1 / SLEEP 함정", text_en: "⚙️ MPU6050 (1) — PWR_MGMT_1 / the SLEEP Trap" },
+          { type: "p", text: "레지스터: PWR_MGMT_1 (0x6B) | Bit 7: DEVICE_RESET | Bit 6: SLEEP | 기본값: 0x40 (부팅 즉시 SLEEP 진입)", text_en: "Register: PWR_MGMT_1 (0x6B) | Bit 7: DEVICE_RESET | Bit 6: SLEEP | Default: 0x40 (enters SLEEP right after power-up)" },
+          { type: "p", text: "❓ 면접 질문: \"보드가 켜진 후 MPU6050 초기화 시 데이터가 전혀 읽히지 않는다면 가장 먼저 무엇을 확인하겠는가?\"", text_en: "❓ Interview question: \"If no data can be read from the MPU6050 after the board powers up, what would you check first?\"" },
+          { type: "p", text: "✅ 모범 답변: MPU6050은 부팅 시 기본적으로 SLEEP 모드(Bit 6 = 1)로 시작합니다. 가동 직후 PWR_MGMT_1 레지스터의 Bit 6을 0으로 클리어하여 클럭 소스를 설정하고 센서를 깨워야 합니다. 또한 센서 락업을 차단하기 위해 초기화 첫 단계에서 Bit 7(0x80)을 작성하여 하드웨어 소프트 리셋을 선행해야 합니다.", text_en: "✅ Model answer: The MPU6050 starts in SLEEP mode (Bit 6 = 1) by default. Right after power-up, clear Bit 6 of PWR_MGMT_1 to select the clock source and wake the sensor. To avoid sensor lock-up, perform a device reset first by writing Bit 7 (0x80) as the very first initialization step." },
+          { type: "code", lang: "C", title: "MPU6050 초기화 핵심 순서", title_en: "MPU6050 Key Initialization Sequence", code: `// 1. 소프트 리셋 (Bit7 = 1)
+HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR<<1, 0x6B, 1, "\\x80", 1, 50);
 HAL_Delay(100);  // 리셋 안정화 대기
 
 // 2. SLEEP 해제 + PLL with X Gyro 클럭 소스 설정
 uint8_t pwr = 0x01;  // Bit6=0(WAKE), Bit2:0=001(CLKSEL=PLL X)
 HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR<<1, 0x6B, 1, &pwr, 1, 50);` },
 
-          { type: "h3", text: "⚙️ MPU6050 (2) — SMPLRT_DIV 계산" },
-          { type: "p", text: "레지스터: SMPLRT_DIV (0x19) | 공식: Sample Rate = Gyroscope Output Rate / (1 + SMPLRT_DIV)" },
-          { type: "p", text: "❓ 면접 질문: \"RTOS 환경에서 MPU6050의 샘플링 주기를 50Hz(20ms)로 제어하고 싶다. 관련 레지스터를 어떻게 계산하여 설정할 것인가?\"" },
-          { type: "p", text: "✅ 모범 답변: DLPF가 활성화된 상태에서 자이로 기본 출력 속도는 1kHz입니다. 50Hz = 1000 / (1 + SMPLRT_DIV) → SMPLRT_DIV = 19. 따라서 0x19 레지스터에 10진수 19(0x13)를 기입합니다." },
-          { type: "code", lang: "C", title: "SMPLRT_DIV 50Hz 설정", code: `// DLPF 활성화 (0x1A: CONFIG reg, DLPF_CFG=3 → Gyro BW 44Hz)
+          { type: "h3", text: "⚙️ MPU6050 (2) — SMPLRT_DIV 계산", text_en: "⚙️ MPU6050 (2) — Calculating SMPLRT_DIV" },
+          { type: "p", text: "레지스터: SMPLRT_DIV (0x19) | 공식: Sample Rate = Gyroscope Output Rate / (1 + SMPLRT_DIV)", text_en: "Register: SMPLRT_DIV (0x19) | Formula: Sample Rate = Gyroscope Output Rate / (1 + SMPLRT_DIV)" },
+          { type: "p", text: "❓ 면접 질문: \"RTOS 환경에서 MPU6050의 샘플링 주기를 50Hz(20ms)로 제어하고 싶다. 관련 레지스터를 어떻게 계산하여 설정할 것인가?\"", text_en: "❓ Interview question: \"You want a 50Hz (20ms) MPU6050 sampling period under an RTOS. How do you calculate and set the relevant register?\"" },
+          { type: "p", text: "✅ 모범 답변: DLPF가 활성화된 상태에서 자이로 기본 출력 속도는 1kHz입니다. 50Hz = 1000 / (1 + SMPLRT_DIV) → SMPLRT_DIV = 19. 따라서 0x19 레지스터에 10진수 19(0x13)를 기입합니다.", text_en: "✅ Model answer: With the DLPF enabled, the base gyro output rate is 1kHz. 50Hz = 1000 / (1 + SMPLRT_DIV) → SMPLRT_DIV = 19, so write decimal 19 (0x13) to register 0x19." },
+          { type: "code", lang: "C", title: "SMPLRT_DIV 50Hz 설정", title_en: "SMPLRT_DIV for 50Hz", code: `// DLPF 활성화 (0x1A: CONFIG reg, DLPF_CFG=3 → Gyro BW 44Hz)
 uint8_t dlpf = 0x03;
 HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR<<1, 0x1A, 1, &dlpf, 1, 50);
 
@@ -867,11 +916,11 @@ HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR<<1, 0x1A, 1, &dlpf, 1, 50);
 uint8_t smplrt = 19;
 HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR<<1, 0x19, 1, &smplrt, 1, 50);` },
 
-          { type: "h3", text: "⚙️ MPU6050 (3) — 인터럽트 Event-Driven 설계" },
-          { type: "p", text: "레지스터: INT_ENABLE (0x38) | Bit 0: DATA_RDY_EN | INT 핀에 High 펄스 출력" },
-          { type: "p", text: "❓ 면접 질문: \"인터럽트 방식(Event-Driven)으로 자이로를 읽을 때, CPU 점유율을 최소화하기 위한 FSM 설계와 핀 설정을 말해보라.\"" },
-          { type: "p", text: "✅ 모범 답변: INT_ENABLE의 DATA_RDY_EN을 활성화하여 ADC 연산 완료 시 INT 핀(GPIO EXTI)을 트리거합니다. EXTI ISR 내에서는 Binary Semaphore를 Release하기만 하고 즉시 복귀. 대기 중이던 전용 Task가 Deferred Interrupt Processing 아키텍처로 데이터를 취득합니다." },
-          { type: "code", lang: "C", title: "Deferred Interrupt Processing 패턴", code: `// EXTI ISR — 최소한의 작업만
+          { type: "h3", text: "⚙️ MPU6050 (3) — 인터럽트 Event-Driven 설계", text_en: "⚙️ MPU6050 (3) — Interrupt-Driven Design" },
+          { type: "p", text: "레지스터: INT_ENABLE (0x38) | Bit 0: DATA_RDY_EN | INT 핀에 High 펄스 출력", text_en: "Register: INT_ENABLE (0x38) | Bit 0: DATA_RDY_EN | Outputs a High pulse on the INT pin" },
+          { type: "p", text: "❓ 면접 질문: \"인터럽트 방식(Event-Driven)으로 자이로를 읽을 때, CPU 점유율을 최소화하기 위한 FSM 설계와 핀 설정을 말해보라.\"", text_en: "❓ Interview question: \"When reading the gyro event-driven via interrupts, describe the FSM design and pin configuration that minimize CPU usage.\"" },
+          { type: "p", text: "✅ 모범 답변: INT_ENABLE의 DATA_RDY_EN을 활성화하여 ADC 연산 완료 시 INT 핀(GPIO EXTI)을 트리거합니다. EXTI ISR 내에서는 Binary Semaphore를 Release하기만 하고 즉시 복귀. 대기 중이던 전용 Task가 Deferred Interrupt Processing 아키텍처로 데이터를 취득합니다.", text_en: "✅ Model answer: Enable DATA_RDY_EN in INT_ENABLE so the INT pin (GPIO EXTI) fires when ADC conversion completes. The EXTI ISR only releases a binary semaphore and returns immediately. A dedicated waiting task then acquires the data, following the deferred interrupt processing architecture." },
+          { type: "code", lang: "C", title: "Deferred Interrupt Processing 패턴", title_en: "Deferred Interrupt Processing Pattern", code: `// EXTI ISR — 최소한의 작업만
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
     if (GPIO_Pin == MPU_INT_Pin) {
         BaseType_t xHigherPriorityTaskWoken = pdFALSE;
@@ -893,11 +942,11 @@ void gyroSystemTask(void *arg) {
     }
 }` },
 
-          { type: "h3", text: "🧲 HMC5883L (1) — Single-Measurement 함정" },
-          { type: "p", text: "레지스터: Mode Register (0x02) | Bits 1-0: MD | 기본값: 0x01 (Single-Measurement 모드)" },
-          { type: "p", text: "❓ 면접 질문: \"HMC5883L을 가동하고 최초 1회만 데이터가 읽히고 이후 갱신되지 않는 현상이 발생한다면 원인이 무엇인가?\"" },
-          { type: "p", text: "✅ 모범 답변: HMC5883L의 디폴트 모드는 Single-Measurement이므로 데이터 1회 출력 후 절전 상태로 돌아갑니다. 초기화 시 Mode Register에 0x00을 써서 Continuous-Measurement 모드로 전환해야 주기적 갱신이 일어납니다." },
-          { type: "code", lang: "C", title: "HMC5883L Continuous 모드 초기화", code: `// Configuration Register A (0x00): DO = 75Hz (0b110 = 0x18)
+          { type: "h3", text: "🧲 HMC5883L (1) — Single-Measurement 함정", text_en: "🧲 HMC5883L (1) — the Single-Measurement Trap" },
+          { type: "p", text: "레지스터: Mode Register (0x02) | Bits 1-0: MD | 기본값: 0x01 (Single-Measurement 모드)", text_en: "Register: Mode Register (0x02) | Bits 1-0: MD | Default: 0x01 (Single-Measurement mode)" },
+          { type: "p", text: "❓ 면접 질문: \"HMC5883L을 가동하고 최초 1회만 데이터가 읽히고 이후 갱신되지 않는 현상이 발생한다면 원인이 무엇인가?\"", text_en: "❓ Interview question: \"The HMC5883L returns data only once after start-up and never updates again. What is the cause?\"" },
+          { type: "p", text: "✅ 모범 답변: HMC5883L의 디폴트 모드는 Single-Measurement이므로 데이터 1회 출력 후 절전 상태로 돌아갑니다. 초기화 시 Mode Register에 0x00을 써서 Continuous-Measurement 모드로 전환해야 주기적 갱신이 일어납니다.", text_en: "✅ Model answer: The HMC5883L defaults to Single-Measurement mode, so it returns to idle after one output. Write 0x00 to the Mode Register during initialization to switch to Continuous-Measurement mode and get periodic updates." },
+          { type: "code", lang: "C", title: "HMC5883L Continuous 모드 초기화", title_en: "HMC5883L Continuous Mode Initialization", code: `// Configuration Register A (0x00): DO = 75Hz (0b110 = 0x18)
 uint8_t cfgA = 0x18;
 HAL_I2C_Mem_Write(&hi2c1, HMC_ADDR<<1, 0x00, 1, &cfgA, 1, 50);
 
@@ -906,15 +955,15 @@ uint8_t mode = 0x00;
 HAL_I2C_Mem_Write(&hi2c1, HMC_ADDR<<1, 0x02, 1, &mode, 1, 50);
 HAL_Delay(10);  // 첫 측정 완료 대기` },
 
-          { type: "h3", text: "🧲 HMC5883L (2) — Stale Data 문제와 ODR 설계" },
-          { type: "p", text: "레지스터: Config Register A (0x00) | Bits 4-2: DO (Data Output Rate) | 최대 75Hz" },
-          { type: "p", text: "❓ 면접 질문: \"HMC5883L의 최대 ODR을 고려할 때, RTOS 제어 주기를 10ms(100Hz)로 설정하면 어떤 성능 낭비가 발생하는가?\"" },
-          { type: "p", text: "✅ 모범 답변: 지자계의 물리적 최대 속도는 75Hz(13.3ms 주기)입니다. 10ms 루프에서는 최소 1~2회 이상 레지스터 값이 변하지 않은 Stale Data를 읽어와 불필요한 I2C 대역폭 낭비와 연산 손실이 발생합니다. 지자계 태스크는 20ms 이상의 주기로 스케줄링하는 것이 효율적입니다." },
+          { type: "h3", text: "🧲 HMC5883L (2) — Stale Data 문제와 ODR 설계", text_en: "🧲 HMC5883L (2) — Stale Data and ODR Design" },
+          { type: "p", text: "레지스터: Config Register A (0x00) | Bits 4-2: DO (Data Output Rate) | 최대 75Hz", text_en: "Register: Config Register A (0x00) | Bits 4-2: DO (Data Output Rate) | Maximum 75Hz" },
+          { type: "p", text: "❓ 면접 질문: \"HMC5883L의 최대 ODR을 고려할 때, RTOS 제어 주기를 10ms(100Hz)로 설정하면 어떤 성능 낭비가 발생하는가?\"", text_en: "❓ Interview question: \"Given the HMC5883L's maximum ODR, what is wasted if the RTOS control period is set to 10ms (100Hz)?\"" },
+          { type: "p", text: "✅ 모범 답변: 지자계의 물리적 최대 속도는 75Hz(13.3ms 주기)입니다. 10ms 루프에서는 최소 1~2회 이상 레지스터 값이 변하지 않은 Stale Data를 읽어와 불필요한 I2C 대역폭 낭비와 연산 손실이 발생합니다. 지자계 태스크는 20ms 이상의 주기로 스케줄링하는 것이 효율적입니다.", text_en: "✅ Model answer: The magnetometer's physical maximum rate is 75Hz (13.3ms period). A 10ms loop reads unchanged, stale register values at least once or twice, wasting I2C bandwidth and computation. Scheduling the magnetometer task at a period of 20ms or longer is more efficient." },
 
-          { type: "h3", text: "🧲 HMC5883L (3) — Hard/Soft Iron 보상 및 Tilt Compensation" },
-          { type: "p", text: "❓ 면접 질문: \"지자계 센서가 장착된 보드를 기울일 때 발생하는 방위각 오차를 하드웨어/소프트웨어적으로 어떻게 보상하는가?\"" },
-          { type: "p", text: "✅ 모범 답변: 금속 프레임이나 모터 주변에 배치 시 영구 오프셋이 생기는 Hard Iron 왜곡이 발생하므로 360도 회전 수집으로 구형 오프셋을 보정합니다. 또한 센서 기울임 시 X, Y축 벡터가 찌그러지므로, MPU6050 상보필터로 도출한 Roll/Pitch를 활용하여 3D 좌표계를 수평면으로 투영하는 Tilt Compensation을 적용합니다." },
-          { type: "code", lang: "C", title: "Tilt Compensation Yaw 계산", code: `// Hard-Iron 캘리브레이션 오프셋 적용
+          { type: "h3", text: "🧲 HMC5883L (3) — Hard/Soft Iron 보상 및 Tilt Compensation", text_en: "🧲 HMC5883L (3) — Hard/Soft-Iron and Tilt Compensation" },
+          { type: "p", text: "❓ 면접 질문: \"지자계 센서가 장착된 보드를 기울일 때 발생하는 방위각 오차를 하드웨어/소프트웨어적으로 어떻게 보상하는가?\"", text_en: "❓ Interview question: \"How do you compensate, in hardware or software, for the heading error that appears when a board with a magnetometer is tilted?\"" },
+          { type: "p", text: "✅ 모범 답변: 금속 프레임이나 모터 주변에 배치 시 영구 오프셋이 생기는 Hard Iron 왜곡이 발생하므로 360도 회전 수집으로 구형 오프셋을 보정합니다. 또한 센서 기울임 시 X, Y축 벡터가 찌그러지므로, MPU6050 상보필터로 도출한 Roll/Pitch를 활용하여 3D 좌표계를 수평면으로 투영하는 Tilt Compensation을 적용합니다.", text_en: "✅ Model answer: Mounting near a metal frame or motor causes hard-iron distortion, a permanent offset, so collect data over a 360° rotation and correct the offset. Because the X and Y vectors distort when the sensor tilts, apply tilt compensation: use Roll/Pitch from the MPU6050 complementary filter to project the 3D coordinates onto the horizontal plane." },
+          { type: "code", lang: "C", title: "Tilt Compensation Yaw 계산", title_en: "Tilt-Compensated Yaw Calculation", code: `// Hard-Iron 캘리브레이션 오프셋 적용
 float mx = raw_mx - HARD_IRON_X;  // X offset = -14
 float my = raw_my - HARD_IRON_Y;  // Y offset = -36
 float mz = raw_mz;
@@ -930,12 +979,12 @@ float my_comp = mx*sinf(r)*sinf(p) + my*cosf(r) - mz*sinf(r)*cosf(p);
 // Yaw 방위각 산출
 float yaw_mag = atan2f(-my_comp, mx_comp) * RAD2DEG;` },
 
-          { type: "h3", text: "🔴 I2C 버스 락업(Lock-up) 원인 분석" },
-          { type: "p", text: "현업에서 가장 가혹하게 검증하는 트러블슈팅 주제: MCU가 슬레이브 센서로부터 데이터를 읽는 도중(SDA Low 구동 상태) 강제 리셋되거나 전기적 노이즈가 유입되면, 슬레이브 센서는 자신이 8비트 데이터를 다 송신하지 못했다고 판단하여 SDA 라인을 영원히 Low로 붙잡고 대기(SDA Hold)합니다. MCU가 재기동해도 SDA가 Low이므로 START 조건 자체가 불가능해집니다." },
+          { type: "h3", text: "🔴 I2C 버스 락업(Lock-up) 원인 분석", text_en: "🔴 Root Cause of I2C Bus Lock-up" },
+          { type: "p", text: "현업에서 가장 가혹하게 검증하는 트러블슈팅 주제: MCU가 슬레이브 센서로부터 데이터를 읽는 도중(SDA Low 구동 상태) 강제 리셋되거나 전기적 노이즈가 유입되면, 슬레이브 센서는 자신이 8비트 데이터를 다 송신하지 못했다고 판단하여 SDA 라인을 영원히 Low로 붙잡고 대기(SDA Hold)합니다. MCU가 재기동해도 SDA가 Low이므로 START 조건 자체가 불가능해집니다.", text_en: "One of the most rigorously probed troubleshooting topics in the field: if the MCU is reset, or electrical noise enters, while it is reading from a slave sensor (SDA driven Low), the slave believes it has not finished sending its 8 bits and holds SDA Low indefinitely (SDA hold). Even after the MCU restarts, SDA stays Low, so a START condition is impossible." },
 
-          { type: "h3", text: "🔧 I2C 버스 복구: SCL 9-Clock GPIO Toggling" },
-          { type: "p", text: "SCL에 9번의 클럭 펄스를 GPIO 수동 제어로 강제 주입합니다. 이 9개의 펄스가 슬레이브의 8-bit 시프트 레지스터 상태 머신을 끝까지 강제 구동시켜 ACK 단계로 진입시키고, 슬레이브는 SDA 라인 제어권을 놓고 High-Z 상태(SDA Release)로 복귀합니다." },
-          { type: "code", lang: "C", title: "MyI2C_BusRecovery() — 시스템 기동 시 I2C 버스 복구 루틴", code: `void MyI2C_BusRecovery(void) {
+          { type: "h3", text: "🔧 I2C 버스 복구: SCL 9-Clock GPIO Toggling", text_en: "🔧 I2C Bus Recovery: SCL 9-Clock GPIO Toggling" },
+          { type: "p", text: "SCL에 9번의 클럭 펄스를 GPIO 수동 제어로 강제 주입합니다. 이 9개의 펄스가 슬레이브의 8-bit 시프트 레지스터 상태 머신을 끝까지 강제 구동시켜 ACK 단계로 진입시키고, 슬레이브는 SDA 라인 제어권을 놓고 High-Z 상태(SDA Release)로 복귀합니다.", text_en: "Nine clock pulses are forced onto SCL under manual GPIO control. They drive the slave's 8-bit shift-register state machine through to the ACK phase, after which the slave gives up SDA and returns to High-Z (SDA release)." },
+          { type: "code", lang: "C", title: "MyI2C_BusRecovery() — 시스템 기동 시 I2C 버스 복구 루틴", title_en: "MyI2C_BusRecovery() — I2C Bus Recovery Routine at Start-up", code: `void MyI2C_BusRecovery(void) {
     // 1. PB6(SCL), PB7(SDA) → GPIO Output Open-Drain으로 전환
     GPIO_InitTypeDef GPIO_InitStruct = {0};
     __HAL_RCC_GPIOB_CLK_ENABLE();
@@ -972,8 +1021,8 @@ float yaw_mag = atan2f(-my_comp, mx_comp) * RAD2DEG;` },
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 }` },
 
-          { type: "h3", text: "🔥 FreeRTOS NVIC 우선순위 설계: EXTI4 마스킹 경계" },
-          { type: "p", text: "MPU6050의 INT 핀을 PA4(EXTI4)에 연결했을 때, EXTI4의 Preemption Priority를 반드시 5 이상으로 지정해야 하는 이유가 있습니다. FreeRTOS 커널은 configMAX_SYSCALL_INTERRUPT_PRIORITY(STM32 기본: 5) 이하의 인터럽트만 관리 범위에 둡니다." },
+          { type: "h3", text: "🔥 FreeRTOS NVIC 우선순위 설계: EXTI4 마스킹 경계", text_en: "🔥 FreeRTOS NVIC Priority Design: the EXTI4 Masking Boundary" },
+          { type: "p", text: "MPU6050의 INT 핀을 PA4(EXTI4)에 연결했을 때, EXTI4의 Preemption Priority를 반드시 5 이상으로 지정해야 하는 이유가 있습니다. FreeRTOS 커널은 configMAX_SYSCALL_INTERRUPT_PRIORITY(STM32 기본: 5) 이하의 인터럽트만 관리 범위에 둡니다.", text_en: "When the MPU6050 INT pin is wired to PA4 (EXTI4), the EXTI4 preemption priority must be set to 5 or higher in number. The FreeRTOS kernel only manages interrupts whose priority is at or below configMAX_SYSCALL_INTERRUPT_PRIORITY (STM32 default: 5)." },
           { type: "code", lang: "Text", title: "FreeRTOS NVIC Priority Map", code: `우선순위 0 (최고)
 ├── [0 ~ 4]: Kernel Unmasked Zone
 │            → RTOS API 사용 불가 영역
@@ -987,40 +1036,51 @@ float yaw_mag = atan2f(-my_comp, mx_comp) * RAD2DEG;` },
 │            → osSemaphoreRelease() / xSemaphoreGiveFromISR()
 │
 우선순위 15 (최저)` },
-          { type: "p", text: "⚠️ Hard Fault 원인: EXTI4 Priority를 0~4로 설정하면, ISR 내에서 osSemaphoreRelease() 또는 FromISR 계열 동기화 API 호출 시 커널 레지스터 구조 파괴(Assert)가 발생하여 즉시 Hard Fault로 시스템이 뻗습니다. CubeMX에서 EXTI4 NVIC Priority를 정확히 5로 설정하는 것이 핵심입니다." },
+          { type: "p", text: "⚠️ Hard Fault 원인: EXTI4 Priority를 0~4로 설정하면, ISR 내에서 osSemaphoreRelease() 또는 FromISR 계열 동기화 API 호출 시 커널 레지스터 구조 파괴(Assert)가 발생하여 즉시 Hard Fault로 시스템이 뻗습니다. CubeMX에서 EXTI4 NVIC Priority를 정확히 5로 설정하는 것이 핵심입니다.", text_en: "⚠️ Hard Fault cause: if EXTI4 priority is set to 0–4, calling osSemaphoreRelease() or any FromISR synchronization API inside the ISR corrupts kernel state (assert) and the system stops immediately with a Hard Fault. The key is setting the EXTI4 NVIC priority to exactly 5 in CubeMX." },
 
-          { type: "h3", text: "📊 포트폴리오 면접 시나리오 구성 — 4페이지 전략" },
+          { type: "h3", text: "📊 포트폴리오 면접 시나리오 구성 — 4페이지 전략", text_en: "📊 Structuring the Portfolio Interview — a 4-Page Strategy" },
           { type: "ul", items: [
             "PAGE 1. [문제 정의] I2C 100kHz Standard Mode 전송 병목 및 태스크 지연 상황 정량 분석 (18-Byte → 1.62ms 계산)",
             "PAGE 2. [물리 신호 검증] 로직 분석기를 이용한 1 Byte 전송 프레임(Start~Ack) 90μs 정밀 확인",
             "PAGE 3. [동작 설계] EXTI4 인터럽트(Active-High) 핀의 Pull-Down 보정 전후 신호 노이즈 극복기",
             "PAGE 4. [복구 시각화] SCL 9-Clock 강제 Toggling 적용 시 SDA Stuck-Low 리셋 전후 파형 비교"
+          ], items_en: [
+            "PAGE 1. [Problem definition] Quantify the I2C 100kHz Standard Mode bottleneck and task delay (18 bytes → 1.62ms)",
+            "PAGE 2. [Physical signal check] Confirm the 90μs one-byte frame (Start to Ack) with a logic analyzer",
+            "PAGE 3. [Behavior design] Signal noise on the EXTI4 interrupt pin (Active-High) before and after pull-down correction",
+            "PAGE 4. [Recovery visualization] Waveforms before and after resetting a stuck-Low SDA by forcing SCL 9-clock toggling"
           ]},
-          { type: "p", text: "측정 검증: 100kHz SCL에서 18-Byte 패킷(MPU6050) 전송 소요 시간 이론값 1.62ms와 오실로스코프 마커 실측값이 일치하는 도표를 포트폴리오에 첨부하면, 물리 계층 수준의 엔지니어링 역량을 증명할 수 있습니다." }
+          { type: "p", text: "측정 검증: 100kHz SCL에서 18-Byte 패킷(MPU6050) 전송 소요 시간 이론값 1.62ms와 오실로스코프 마커 실측값이 일치하는 도표를 포트폴리오에 첨부하면, 물리 계층 수준의 엔지니어링 역량을 증명할 수 있습니다.", text_en: "Measurement check: attaching a chart in which the theoretical 1.62ms transfer time of an 18-byte packet (MPU6050) at 100kHz SCL matches the oscilloscope marker measurement demonstrates engineering ability down to the physical layer." }
         ]
       },
       {
         id: 15,
         title: "ATmega328P 하이브리드 UART GPS 수신기: 라이브러리 탈피 Baremetal 설계 및 메모리 최적화",
+        title_en: "ATmega328P Hybrid-UART GPS Receiver: Library-Free Baremetal Design and Memory Optimization",
         excerpt: "외부 라이브러리(TinyGPS++)를 전혀 사용하지 않고 NMEA 원본을 직접 파싱하는 커스텀 펌웨어 설계. 단일 UART 버스 충돌을 Bit-banging으로 극복하고, TinyGPS++ 대비 RAM 17.3%p · Flash 24.6%p 절감을 실측 검증한 Baremetal 최적화 기록.",
+        excerpt_en: "Custom firmware that parses raw NMEA without any external library (TinyGPS++). Bit-banging resolves a single-UART bus conflict, with measured savings of 17.3%p RAM and 24.6%p Flash versus TinyGPS++.",
         category: "firmware",
         level: "Advanced",
         date: "2026. 09. 05",
         readTime: "15 min",
         tags: ["ATmega328P", "AVR-GCC", "NMEA", "Bit-banging", "GY-NEO6MV2", "Memory Optimization"],
         sections: [
-          { type: "h3", text: "🎯 프로젝트 개요" },
-          { type: "p", text: "ATmega328P(Arduino UNO) 기반 GY-NEO6MV2 GPS 모듈 프로젝트. 외부 라이브러리 의존도를 탈피하고 AVR-GCC Baremetal C로 NMEA 데이터를 직접 파싱하여 2KB RAM/32KB Flash 자원을 극대화했습니다. u-blox 6 칩의 MS621FE 백업 배터리를 활용해 Hot Start(TTFF 1초 내)를 구현했습니다." },
-          { type: "img", src: "images/9.GPS_img.png", alt: "GY-NEO6MV2 u-blox 6 GPS 모듈" },
+          { type: "h3", text: "🎯 프로젝트 개요", text_en: "🎯 Project Overview" },
+          { type: "p", text: "ATmega328P(Arduino UNO) 기반 GY-NEO6MV2 GPS 모듈 프로젝트. 외부 라이브러리 의존도를 탈피하고 AVR-GCC Baremetal C로 NMEA 데이터를 직접 파싱하여 2KB RAM/32KB Flash 자원을 극대화했습니다. u-blox 6 칩의 MS621FE 백업 배터리를 활용해 Hot Start(TTFF 1초 내)를 구현했습니다.", text_en: "A GY-NEO6MV2 GPS module project on the ATmega328P (Arduino UNO). It drops external libraries and parses NMEA data directly in AVR-GCC baremetal C to make the most of 2KB RAM and 32KB Flash. The u-blox 6 module's MS621FE backup battery enables Hot Start (TTFF within 1 second)." },
+          { type: "img", src: "images/9.GPS_img.png", alt: "GY-NEO6MV2 u-blox 6 GPS 모듈", alt_en: "GY-NEO6MV2 u-blox 6 GPS module" },
 
-          { type: "h3", text: "🔌 하이브리드 UART 아키텍처" },
-          { type: "p", text: "단일 HW UART 핀(0번)을 PC(CH340 USB-TTL)와 GPS가 공유하면 전압 오버드라이브로 GPS 신호가 묻히는 버스 충돌이 발생합니다. 이를 해결하기 위해 통신을 물리적으로 분리했습니다." },
+          { type: "h3", text: "🔌 하이브리드 UART 아키텍처", text_en: "🔌 Hybrid UART Architecture" },
+          { type: "p", text: "단일 HW UART 핀(0번)을 PC(CH340 USB-TTL)와 GPS가 공유하면 전압 오버드라이브로 GPS 신호가 묻히는 버스 충돌이 발생합니다. 이를 해결하기 위해 통신을 물리적으로 분리했습니다.", text_en: "When the PC (CH340 USB-TTL) and GPS share the single hardware UART pin (pin 0), voltage overdrive buries the GPS signal and causes a bus conflict. The two links were physically separated to solve this." },
           { type: "ul", items: [
             "GPS 수신 (RX): PB4 핀 — Bit-banging 소프트 시리얼 (9600bps, 104μs/bit, 중앙 샘플링)",
             "PC 송신 (TX): PD1 핀 — HW UART, UDR0/UCSR0A 레지스터 직접 제어 (논블로킹 비동기)",
             "GPS 모듈 RX 핀 NC 처리 — 시리얼 모니터 출력이 역류하는 칩 다운 현상 원천 차단"
+          ], items_en: [
+            "GPS receive (RX): PB4 — bit-banged soft serial (9600bps, 104μs/bit, center sampling)",
+            "PC transmit (TX): PD1 — hardware UART, direct UDR0/UCSR0A register control (non-blocking)",
+            "GPS module RX pin left NC — blocks serial monitor output from flowing back and taking the chip down"
           ]},
-          { type: "code", lang: "C", title: "Bit-banging 9600bps 수신 핵심 로직", code: `// PB4: GPS 소프트 RX 초기화
+          { type: "code", lang: "C", title: "Bit-banging 9600bps 수신 핵심 로직", title_en: "Bit-banged 9600bps Receive Core", code: `// PB4: GPS 소프트 RX 초기화
 void uart_softRX_init(void) {
     DDRB  &= ~(1 << PB4);   // 입력 모드
     PORTB |=  (1 << PB4);   // Pull-up 활성화
@@ -1045,9 +1105,9 @@ void uart_hw_putc(char c) {
     UDR0 = c;
 }` },
 
-          { type: "h3", text: "⚙️ NMEA 커스텀 파서 및 좌표 변환 알고리즘" },
-          { type: "p", text: "표준 strtok()는 빈 필드(,,)를 건너뛰어 인덱스 오염이 발생합니다. 쉼표 카운팅 기반 커스텀 파서로 $GPGGA 문장에서 위도/경도/시간/Fix Quality를 안전하게 추출합니다." },
-          { type: "code", lang: "C", title: "쉼표 카운팅 NMEA 파서 + DDMM→DD 변환", code: `// $GPGGA 쉼표 인덱스 구조:
+          { type: "h3", text: "⚙️ NMEA 커스텀 파서 및 좌표 변환 알고리즘", text_en: "⚙️ Custom NMEA Parser and Coordinate Conversion" },
+          { type: "p", text: "표준 strtok()는 빈 필드(,,)를 건너뛰어 인덱스 오염이 발생합니다. 쉼표 카운팅 기반 커스텀 파서로 $GPGGA 문장에서 위도/경도/시간/Fix Quality를 안전하게 추출합니다.", text_en: "The standard strtok() skips empty fields (,,) and corrupts the index. A comma-counting custom parser safely extracts latitude, longitude, time and Fix Quality from the $GPGGA sentence." },
+          { type: "code", lang: "C", title: "쉼표 카운팅 NMEA 파서 + DDMM→DD 변환", title_en: "Comma-Counting NMEA Parser + DDMM→DD Conversion", code: `// $GPGGA 쉼표 인덱스 구조:
 // $GPGGA,시간(1),위도(2),N/S(3),경도(4),E/W(5),Fix(6),...
 void parse_gpgga(const char *nmea) {
     int  comma_cnt = 0;
@@ -1056,10 +1116,10 @@ void parse_gpgga(const char *nmea) {
 
     for (int i = 0; nmea[i]; i++) {
         if (nmea[i] == ',') {
-            field[fi] = '\0'; fi = 0;
+            field[fi] = '\\0'; fi = 0;
             comma_cnt++;
             if (comma_cnt == 6 && field[0] == '0') {
-                uart_hw_print("[NO FIX]\r\n"); return;
+                uart_hw_print("[NO FIX]\\r\\n"); return;
             }
             // 위도(2), 경도(4) 필드 저장 처리 생략
         } else {
@@ -1083,17 +1143,17 @@ void build_google_url(double lat, double lon) {
     dtostrf(lat, 9, 6, buf); uart_hw_print(buf);
     uart_hw_putc(',');
     dtostrf(lon, 10, 6, buf); uart_hw_print(buf);
-    uart_hw_print("\r\n");
+    uart_hw_print("\\r\\n");
 }` },
 
-          { type: "h3", text: "📐 좌표 변환 수식 검증" },
-          { type: "p", text: "NMEA DDMM.MMMMM 포맷 → 십진수 도(DD) 변환 공식: 위도 3732.53067 → 37 + 32.53067/60 = 37.5421778°, 경도 12650.47927 → 126 + 50.47927/60 = 126.8413211°. 이 값을 Google Maps에 입력하면 실제 측정 위치가 정확히 일치합니다." },
-          { type: "img", src: "images/9.GPS_coord_formula.png", alt: "NMEA DDMM.MMMMM → DD 좌표 변환 수식" },
-          { type: "img", src: "images/9.GPS_map_result.png", alt: "Google Maps 위치 결과 - 서울 37°32'30.6\"N 126°50'29.5\"E" },
+          { type: "h3", text: "📐 좌표 변환 수식 검증", text_en: "📐 Verifying the Conversion Formula" },
+          { type: "p", text: "NMEA DDMM.MMMMM 포맷 → 십진수 도(DD) 변환 공식: 위도 3732.53067 → 37 + 32.53067/60 = 37.5421778°, 경도 12650.47927 → 126 + 50.47927/60 = 126.8413211°. 이 값을 Google Maps에 입력하면 실제 측정 위치가 정확히 일치합니다.", text_en: "NMEA DDMM.MMMMM → decimal degrees (DD): latitude 3732.53067 → 37 + 32.53067/60 = 37.5421778°, longitude 12650.47927 → 126 + 50.47927/60 = 126.8413211°. Entering these values in Google Maps matches the actual measurement location." },
+          { type: "img", src: "images/9.GPS_coord_formula.png", alt: "NMEA DDMM.MMMMM → DD 좌표 변환 수식", alt_en: "NMEA DDMM.MMMMM → DD conversion formula" },
+          { type: "img", src: "images/9.GPS_map_result.png", alt: "Google Maps 위치 결과 - 서울 37°32'30.6\"N 126°50'29.5\"E", alt_en: "Google Maps location result - Seoul 37°32'30.6\"N 126°50'29.5\"E" },
 
-          { type: "h3", text: "📊 메모리 최적화 성과 (PlatformIO Build 실측)" },
-          { type: "p", text: "세 가지 구현 방식의 RAM/Flash 사용량을 PlatformIO로 직접 빌드하여 비교 검증했습니다." },
-          { type: "code", lang: "Text", title: "TinyGPS++ vs Baremetal 빌드 결과 비교", code: `【TinyGPS++ 라이브러리 방식】
+          { type: "h3", text: "📊 메모리 최적화 성과 (PlatformIO Build 실측)", text_en: "📊 Memory Optimization Results (measured with PlatformIO Build)" },
+          { type: "p", text: "세 가지 구현 방식의 RAM/Flash 사용량을 PlatformIO로 직접 빌드하여 비교 검증했습니다.", text_en: "RAM/Flash usage of three implementations was compared by building each one directly in PlatformIO." },
+          { type: "code", lang: "Text", title: "TinyGPS++ vs Baremetal 빌드 결과 비교", title_en: "TinyGPS++ vs Baremetal Build Comparison", code: `【TinyGPS++ 라이브러리 방식】
 RAM:   [====          ] 32.1% (used 658 bytes from 2048 bytes)
 Flash: [======        ] 41.1% (used 13,272 bytes from 32,256 bytes)
 → 객체 생성, 복잡한 클래스, 미사용 프로토콜 포함
@@ -1111,67 +1171,87 @@ Flash: [==            ] 16.5% (used 5,318 bytes from 32,256 bytes)
 === 절감 성과 (TinyGPS++ 대비) ===
 RAM:   658 → 304 bytes  (-354 bytes, -17.3%p)
 Flash: 13,272 → 5,318 bytes (-7,954 bytes, -24.6%p)` },
-          { type: "img", src: "images/9.GPS_memory_compare.png", alt: "PlatformIO 빌드 메모리 비교 - TinyGPS++ vs Baremetal" },
+          { type: "img", src: "images/9.GPS_memory_compare.png", alt: "PlatformIO 빌드 메모리 비교 - TinyGPS++ vs Baremetal", alt_en: "PlatformIO build memory comparison - TinyGPS++ vs Baremetal" },
 
-          { type: "h3", text: "🔴 트러블슈팅 1: 하드웨어 핀 충돌 및 모듈 다운" },
-          { type: "p", text: "문제: 초기 0번 핀(RX) 연결 시 PC와 연결된 CH340의 전압 오버드라이브로 GPS 신호가 묻히는 전기적 충돌 발생. GPS RX 핀에 선 연결 시 시리얼 모니터 출력이 역류하여 버퍼 에러 유발." },
+          { type: "h3", text: "🔴 트러블슈팅 1: 하드웨어 핀 충돌 및 모듈 다운", text_en: "🔴 Troubleshooting 1: Hardware Pin Conflict and Module Shutdown" },
+          { type: "p", text: "문제: 초기 0번 핀(RX) 연결 시 PC와 연결된 CH340의 전압 오버드라이브로 GPS 신호가 묻히는 전기적 충돌 발생. GPS RX 핀에 선 연결 시 시리얼 모니터 출력이 역류하여 버퍼 에러 유발.", text_en: "Problem: with the initial pin 0 (RX) wiring, voltage overdrive from the PC-side CH340 buried the GPS signal. Wiring the GPS RX pin also let serial monitor output flow back and caused buffer errors." },
           { type: "ul", items: [
             "원인: 단일 HW UART를 두 디바이스(PC + GPS)가 공유 → 전압 레벨 충돌",
             "해결: 통신 핀을 PB4로 완전 분리 → CH340 간섭 원천 제거",
             "해결: GPS 모듈의 RX 핀 NC 처리 → 단방향 Listen-only 구조로 가비지 역류 차단"
+          ], items_en: [
+            "Cause: two devices (PC + GPS) shared a single hardware UART → voltage level conflict",
+            "Fix: moved the link entirely to PB4 → removed CH340 interference at the source",
+            "Fix: left the GPS module RX pin NC → a one-way, listen-only structure that blocks garbage backflow"
           ]},
 
-          { type: "h3", text: "🔴 트러블슈팅 2: Multipath로 인한 Fix 불량 분석" },
-          { type: "p", text: "문제: 6층 창가에서 Fix LED 점등(위성 탐색 성공)에도 불구하고 [NO FIX] 파싱 에러 지속. Raw NMEA 우회 출력으로 코드 무결성을 확인했으나 Fix Quality 값이 0으로 수신됨." },
+          { type: "h3", text: "🔴 트러블슈팅 2: Multipath로 인한 Fix 불량 분석", text_en: "🔴 Troubleshooting 2: Fix Failure Caused by Multipath" },
+          { type: "p", text: "문제: 6층 창가에서 Fix LED 점등(위성 탐색 성공)에도 불구하고 [NO FIX] 파싱 에러 지속. Raw NMEA 우회 출력으로 코드 무결성을 확인했으나 Fix Quality 값이 0으로 수신됨.", text_en: "Problem: at a 6th-floor window the Fix LED was lit (satellites found), yet the [NO FIX] parsing error persisted. Bypassing to raw NMEA output confirmed the code was sound, but Fix Quality was received as 0." },
           { type: "ul", items: [
             "초기 가설: 소프트웨어 타이밍 병목 → Raw NMEA 우회 출력으로 배제",
             "최종 원인: 도심 건물 전파 반사(Multipath) → SNR이 트래킹 임계값(-161dBm) 미달",
             "해결: 9층 옥상(Line-of-Sight 확보) 환경 전환 → Hot Start 정상 동작, 오차 5m 이내 수신 성공"
+          ], items_en: [
+            "Initial hypothesis: software timing bottleneck → ruled out with raw NMEA bypass output",
+            "Root cause: radio reflections off city buildings (multipath) → SNR below the tracking threshold (-161dBm)",
+            "Fix: moved to a 9th-floor rooftop (line of sight) → normal Hot Start, reception within 5m error"
           ]},
 
-          { type: "h3", text: "💡 고찰 및 핵심 배움" },
+          { type: "h3", text: "💡 고찰 및 핵심 배움", text_en: "💡 Reflections and Key Takeaways" },
           { type: "ul", items: [
             "임베디드 디버깅 3단계: 소프트웨어 타이밍 → 물리 계층 전압 충돌 → 환경적 RF 요인 순서로 가설 소거",
             "지역 변수(Stack)와 고정 문자열(Data Segment)이 MCU 메모리 맵에 미치는 영향을 수치로 직접 추적",
             "float 연산(atof, dtostrf) 추가 시 Flash 사용량이 1,188 → 5,318 bytes로 증가하는 Trade-off를 실측으로 체감",
             "MS621FE 백업 배터리의 Almanac/Ephemeris 유지가 Cold Start 27초 → Hot Start 1초로 단축하는 효과 검증"
+          ], items_en: [
+            "Three-step embedded debugging: eliminate hypotheses in order — software timing → physical-layer voltage conflict → environmental RF",
+            "Tracked in numbers how local variables (stack) and constant strings (data segment) affect the MCU memory map",
+            "Measured the trade-off of adding float operations (atof, dtostrf): Flash grew from 1,188 to 5,318 bytes",
+            "Verified that Almanac/Ephemeris retention by the MS621FE backup battery cuts a 27s Cold Start to a 1s Hot Start"
           ]}
         ]
       }      ,
       {
         id: 16,
-        title: "AWS Slack Notification: EventBridge\u2192SNS\u2192Lambda \uc11c\ubc84\ub9ac\uc2a4 \ubcf4\uc548 \ubaa8\ub2c8\ud130\ub9c1 + Terraform IaC",
-        excerpt: "\uc678\ubd80 \ub77c\uc774\ube0c\ub7ec\ub9ac \uc5c6\uc774 AWS CloudTrail \uc774\ubca4\ud2b8(IAM/EC2/Console Login)\ub97c \uc2e4\uc2dc\uac04 \uac10\uc9c0\ud558\uc5ec Slack\uc73c\ub85c \uc54c\ub9bc\uc744 \uc804\uc1a1\ud558\ub294 \uc11c\ubc84\ub9ac\uc2a4 \uc2dc\uc2a4\ud15c. Terraform 3-\ubaa8\ub4c8 IaC\uc640 GitLab CI/CD 4\ub2e8\uacc4 \ud30c\uc774\ud504\ub77c\uc778\uc73c\ub85c dev/prod \uc790\ub3d9\ud654 \ubc30\ud3ec\ub97c \uc644\uc131\ud558\uace0, SNS \uacf5\ud1b5\ud654\ub85c \ube44\uc6a9 \uc57d 12% \uc808\uac10\uc744 \ub2ec\uc131\ud55c \uae30\ub85d.",
+        title: "AWS Slack Notification: EventBridge→SNS→Lambda 서버리스 보안 모니터링 + Terraform IaC",
+        title_en: "AWS Slack Notification: EventBridge→SNS→Lambda Serverless Security Monitoring + Terraform IaC",
+        excerpt: "외부 라이브러리 없이 AWS CloudTrail 이벤트(IAM/EC2/Console Login)를 실시간 감지하여 Slack으로 알림을 전송하는 서버리스 시스템. Terraform 3-모듈 IaC와 GitLab CI/CD 4단계 파이프라인으로 dev/prod 자동화 배포를 완성하고, SNS 공통화로 비용 약 12% 절감을 달성한 기록.",
+        excerpt_en: "A serverless system that detects AWS CloudTrail events (IAM/EC2/Console Login) in real time and alerts Slack without external libraries. Three Terraform modules and a 4-stage GitLab CI/CD pipeline automate dev/prod deployment, and a shared SNS topic cut cost by about 12%.",
         category: "architecture",
         level: "Advanced",
         date: "2026. 09. 07",
         readTime: "14 min",
         tags: ["AWS", "Lambda", "EventBridge", "SNS", "Terraform", "GitLab CI/CD", "Node.js", "Serverless"],
         sections: [
-          { type: "h3", text: "\ud83c\udfaf \ud504\ub85c\uc81d\ud2b8 \uac1c\uc694" },
-          { type: "p", text: "AWS \ucf58\uc194 \ubc0f \ub9ac\uc18c\uc2a4\uc5d0\uc11c \ubc1c\uc0dd\ud558\ub294 \uc8fc\uc694 \ubcf4\uc548\u00b7\uc6b4\uc601 \uc774\ubca4\ud2b8(IAM, EC2, Console Login \ub4f1)\ub97c \uc2e4\uc2dc\uac04\uc73c\ub85c \uac10\uc9c0\ud558\uc5ec Slack \ucc44\ub110\ub85c \uc54c\ub9bc\uc744 \uc804\uc1a1\ud558\ub294 \uacbd\ub7c9 \ubaa8\ub2c8\ud130\ub9c1 \uc2dc\uc2a4\ud15c\uc785\ub2c8\ub2e4. Terraform\uc73c\ub85c \uc778\ud504\ub77c\ub97c \ubaa8\ub4c8\ud654\ud558\uace0, GitLab CI/CD\ub85c \ubc30\ud3ec\ub97c \uc790\ub3d9\ud654\ud558\uc5ec \uc7ac\uc0ac\uc6a9\uc131\uacfc \uc6b4\uc601 \ud6a8\uc728\uc131\uc744 \ud655\ubcf4\ud588\uc2b5\ub2c8\ub2e4." },
+          { type: "h3", text: "🎯 프로젝트 개요", text_en: "🎯 Project Overview" },
+          { type: "p", text: "AWS 콘솔 및 리소스에서 발생하는 주요 보안·운영 이벤트(IAM, EC2, Console Login 등)를 실시간으로 감지하여 Slack 채널로 알림을 전송하는 경량 모니터링 시스템입니다. Terraform으로 인프라를 모듈화하고, GitLab CI/CD로 배포를 자동화하여 재사용성과 운영 효율성을 확보했습니다.", text_en: "A lightweight monitoring system that detects key security and operational events in the AWS console and resources (IAM, EC2, Console Login, etc.) in real time and sends alerts to a Slack channel. Infrastructure is modularized with Terraform and deployment is automated with GitLab CI/CD for reusability and operational efficiency." },
           { type: "ul", items: [
-            "\ub2e8\ub3c5 \uc124\uacc4\u00b7\uad6c\ud604: \uc124\uacc4 \u2192 \uc778\ud504\ub77c \u2192 Lambda \u2192 CI/CD\uae4c\uc9c0 \uc804\uccb4 \uc2a4\ud0dd\uc744 1\uc778 \uc218\ud589",
-            "\ube44\uc6a9 \uc808\uac10: SNS\uc640 Lambda\ub97c \uacf5\ud1b5 \uad6c\uc870\ub85c \uc0ac\uc6a9\ud558\uc5ec \uc57d 12% \ube44\uc6a9 \uac10\uc18c",
-            "IaC: Terraform 3-\ubaa8\ub4c8(eventbridge/sns/lambda)\ub85c dev/prod \ud658\uacbd \ubd84\ub9ac",
-            "\ubcf4\uc548: CI/CD Variables(masked/protected)\ub85c Webhook URL\u00b7AWS \uc790\uaca9\uc99d\uba85 \ucf54\ub4dc \uc678\ubd80\ud654"
+            "단독 설계·구현: 설계 → 인프라 → Lambda → CI/CD까지 전체 스택을 1인 수행",
+            "비용 절감: SNS와 Lambda를 공통 구조로 사용하여 약 12% 비용 감소",
+            "IaC: Terraform 3-모듈(eventbridge/sns/lambda)로 dev/prod 환경 분리",
+            "보안: CI/CD Variables(masked/protected)로 Webhook URL·AWS 자격증명 코드 외부화"
+          ], items_en: [
+            "Solo design and implementation: the whole stack from design → infrastructure → Lambda → CI/CD",
+            "Cost reduction: about 12% lower by sharing SNS and Lambda as common structure",
+            "IaC: dev/prod separated with 3 Terraform modules (eventbridge/sns/lambda)",
+            "Security: webhook URL and AWS credentials kept out of code with CI/CD variables (masked/protected)"
           ]},
-          { type: "h3", text: "\ud83c\udfd7\ufe0f \uc2dc\uc2a4\ud15c \uc544\ud0a4\ud14d\ucc98 \u2014 \uc11c\ubc84\ub9ac\uc2a4 \ud30c\uc774\ud504\ub77c\uc778" },
-          { type: "p", text: "CloudTrail \u2192 EventBridge \u2192 SNS \u2192 Lambda \u2192 Slack\uc758 \uc644\uc804 \uc11c\ubc84\ub9ac\uc2a4 \ub2e8\ubc29\ud5a5 \ud30c\uc774\ud504\ub77c\uc778\uc785\ub2c8\ub2e4. \uc774\ubca4\ud2b8 \ud544\ud130\ub9c1\uc744 EventBridge\uc5d0\uc11c \uc120\ud589\ud558\uc5ec \ubd88\ud544\uc694\ud55c Lambda \ud638\ucd9c\uc744 \uc6d0\ucc9c \ucc28\ub2e8\ud569\ub2c8\ub2e4." },
-          { type: "code", lang: "Text", title: "\uc804\uccb4 \ub370\uc774\ud130 \ud750\ub984", code: `AWS CloudTrail / API \ud638\ucd9c\n        \u2193\nAmazon EventBridge (\uc774\ubca4\ud2b8 \ud328\ud134 \ud544\ud130\ub9c1)\n  \u251c\u2500\u2500 aws.iam   \u2192 IAM \uc815\ucc45/\uc0ac\uc6a9\uc790 \ubcc0\uacbd\n  \u251c\u2500\u2500 aws.ec2   \u2192 \uc778\uc2a4\ud134\uc2a4\u00b7SG \ubcc0\uacbd\n  \u2514\u2500\u2500 aws.signin \u2192 Console Login \uac10\uc9c0\n        \u2193\nAmazon SNS Topic (\ud32c\uc544\uc6c3 \u2014 Lambda \ud2b8\ub9ac\uac70)\n        \u2193\nAWS Lambda Node.js 22.x\n  \u251c\u2500\u2500 SNS \uc774\ubca4\ud2b8 \ud30c\uc2f1 (userIdentity, eventName, sourceIP)\n  \u251c\u2500\u2500 \uc0c9\uc0c1 \uc6b0\uc120\uc21c\uc704 \ubd84\uae30 (Root\u2192Black, Delete\u2192Red \u2026)\n  \u2514\u2500\u2500 Slack Attachment + CloudTrail \ubc14\ub85c\uac00\uae30 \ubc84\ud2bc POST\n        \u2193\nSlack Incoming Webhook \u2192 #devops \ucc44\ub110` },
-          { type: "h3", text: "\u2699\ufe0f EventBridge \uc774\ubca4\ud2b8 \ud544\ud130\ub9c1 \uc124\uacc4 (Terraform HCL)" },
-          { type: "p", text: "CloudTrail\uc5d0\uc11c \ubc1c\uc0dd\ud558\ub294 \uc218\ubc31 \uc885\uc758 \uc774\ubca4\ud2b8 \uc911 \ubcf4\uc548\u00b7\uc6b4\uc601\uc0c1 \uc758\ubbf8 \uc788\ub294 \uc774\ubca4\ud2b8\ub9cc EventBridge Rule\ub85c \uc120\ubcc4\ud569\ub2c8\ub2e4. \ud544\ud130\ub9c1\uc744 Lambda\uac00 \uc544\ub2cc EventBridge\uc5d0\uc11c \uc218\ud589\ud568\uc73c\ub85c\uc368 Lambda \ud638\ucd9c \ud69f\uc218\uc640 \ube44\uc6a9\uc744 \ucd5c\uc18c\ud654\ud588\uc2b5\ub2c8\ub2e4." },
-          { type: "code", lang: "HCL", title: "modules/eventbridge/main.tf", code: `resource "aws_cloudwatch_event_rule" "slack_notify" {\n  name        = "slack-notification-\${var.environment}"\n  description = "IAM/EC2/SignIn \ubcf4\uc548 \uc774\ubca4\ud2b8 \uac10\uc9c0"\n\n  event_pattern = jsonencode({\n    source      = ["aws.iam", "aws.ec2", "aws.signin"]\n    detail-type = [\n      "AWS API Call via CloudTrail",\n      "AWS Console Sign In via CloudTrail"\n    ]\n    detail = {\n      eventName = [\n        { prefix = "Attach" }, { prefix = "Detach" },\n        "CreateUser", "DeleteUser", "CreateAccessKey",\n        "ChangePassword", "RunInstances", "StopInstances",\n        "TerminateInstances", "ConsoleLogin"\n      ]\n    }\n  })\n}\n\nresource "aws_cloudwatch_event_target" "to_sns" {\n  rule = aws_cloudwatch_event_rule.slack_notify.name\n  arn  = var.sns_topic_arn\n}` },
-          { type: "h3", text: "\ud83d\udd14 Lambda \uc54c\ub9bc \ub85c\uc9c1 \u2014 \uc0c9\uc0c1 \uc6b0\uc120\uc21c\uc704 \ubd84\uae30 (Node.js)" },
-          { type: "p", text: "Lambda \ud568\uc218(app.js)\ub294 SNS \uc774\ubca4\ud2b8\uc5d0\uc11c CloudTrail detail\uc744 \ud30c\uc2f1\ud558\uace0, \uc774\ubca4\ud2b8 \uc720\ud615\uc5d0 \ub530\ub77c Slack \uccca\ubd80 \uba54\uc2dc\uc9c0\uc758 \uc0c9\uc0c1\uacfc \ub0b4\uc6a9\uc744 \uacb0\uc815\ud569\ub2c8\ub2e4. Root \uacc4\uc815 \ud65c\ub3d9\uc744 \ucd5c\uc6b0\uc120\uc73c\ub85c \ud0d0\uc9c0\ud569\ub2c8\ub2e4." },
-          { type: "code", lang: "JavaScript", title: "Lambda app.js \u2014 \uc0c9\uc0c1 \ubd84\uae30 + Slack Webhook POST", code: `// modules/lambda/app.js (Node.js 22.x)\nconst https = require('https');\n\nexports.handler = async (event) => {\n  const snsMsg  = JSON.parse(event.Records[0].Sns.Message);\n  const detail  = snsMsg.detail;\n  const evtName = detail.eventName;\n  const user    = detail.userIdentity;\n\n  // \uc0c9\uc0c1 \uc6b0\uc120\uc21c\uc704 \uacb0\uc815 (Root \ucd5c\uc6b0\uc120)\n  let color = '#ff00ff';\n  if (user.type === 'Root')                        color = '#000000';\n  else if (/Delete|Detach|Revoke/.test(evtName))  color = '#ff000f';\n  else if (/Create|Attach/.test(evtName))         color = '#00ff0f';\n  else if (evtName === 'ConsoleLogin')             color = '#0000ff';\n  else if (/Stop|Terminate/.test(evtName))        color = '#ff000f';\n\n  const ctUrl = \`https://\${snsMsg.region}.console.aws.amazon.com/cloudtrail/\`;\n\n  const payload = {\n    attachments: [{\n      color,\n      fallback: \`[\${evtName}] by \${user.userName || user.type}\`,\n      fields: [\n        { title: 'Event',     value: evtName,                    short: true },\n        { title: 'User',      value: user.userName || user.type, short: true },\n        { title: 'Region',    value: snsMsg.region,              short: true },\n        { title: 'Source IP', value: detail.sourceIPAddress,     short: true }\n      ],\n      actions: [{ type: 'button', text: '\ud83d\udccb CloudTrail \ubcf4\uae30', url: ctUrl }]\n    }]\n  };\n  await postToSlack(process.env.SLACK_WEBHOOK_URL, payload);\n};` },
-          { type: "h3", text: "\ud83d\udce6 Terraform 3-\ubaa8\ub4c8 IaC \uad6c\uc870" },
-          { type: "code", lang: "HCL", title: "env/prod/provisioning/main.tf \u2014 \ubaa8\ub4c8 \uc5f0\uacb0", code: `module "sns" {\n  source      = "../../../modules/sns"\n  environment = var.environment\n}\n\nmodule "lambda" {\n  source            = "../../../modules/lambda"\n  environment       = var.environment\n  sns_topic_arn     = module.sns.topic_arn\n  slack_webhook_url = var.slack_webhook_url\n  slack_channel     = var.slack_channel\n}\n\nmodule "eventbridge" {\n  source        = "../../../modules/eventbridge"\n  environment   = var.environment\n  sns_topic_arn = module.sns.topic_arn\n}` },
-          { type: "h3", text: "\ud83d\ude80 GitLab CI/CD \ud30c\uc774\ud504\ub77c\uc778 4\ub2e8\uacc4" },
-          { type: "p", text: ".gitlab-ci.yml\ub85c validate \u2192 plan \u2192 deploy \u2192 cleanup\uc758 \uc644\uc804 \uc790\ub3d9\ud654 \ud30c\uc774\ud504\ub77c\uc778\uc744 \uad6c\uc131\ud569\ub2c8\ub2e4. rules: changes \uc870\uac74\uc73c\ub85c \ubcc0\uacbd\ub41c \ud658\uacbd\uc758 job\ub9cc \uc2e4\ud589\ud558\uace0, resource_group\uc73c\ub85c \ub3d9\uc2dc apply \ucda9\ub3cc\uc744 \ubc29\uc9c0\ud569\ub2c8\ub2e4." },
-          { type: "code", lang: "YAML", title: ".gitlab-ci.yml \ud575\uc2ec \uad6c\uc870", code: `stages: [validate, plan, deploy, cleanup]\n\nvalidate:\n  stage: validate\n  script:\n    - terraform fmt -check\n    - terraform validate\n\nplan:prod:\n  stage: plan\n  script:\n    - terraform init\n    - terraform plan -out=plan.tfplan\n  artifacts:\n    paths: [plan.tfplan]\n    expire_in: 1 hour\n  rules:\n    - changes: [terraform/env/prod/**]\n\ndeploy:prod:\n  stage: deploy\n  script:\n    - terraform apply plan.tfplan\n  resource_group: prod\n  rules:\n    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH\n      changes: [terraform/env/prod/**]\n\ncleanup:prod:\n  stage: cleanup\n  script:\n    - terraform destroy -auto-approve\n  when: manual` },
-          { type: "h3", text: "\ud83d\udca1 \ud575\uc2ec \uc124\uacc4 \uacb0\uc815 \u2014 SNS \uacf5\ud1b5\ud654\ub85c \ube44\uc6a9 12% \uc808\uac10" },
-          { type: "code", lang: "Text", title: "\ube44\uad50: \uac1c\ubcc4 Lambda vs SNS \uacf5\ud1b5\ud654", code: `[\uac1c\ubcc4 Lambda \ubc29\uc2dd (\ucd08\uae30 \uc124\uacc4)]\nEventBridge(IAM)   \u2192 Lambda-IAM   (IAM Role, CloudWatch Logs \uac01\uac01)\nEventBridge(EC2)   \u2192 Lambda-EC2\nEventBridge(Login) \u2192 Lambda-Login\n\u2192 Lambda \ud568\uc218 3\uac1c, IAM Role 3\uac1c \u2192 \uad00\ub9ac \ube44\uc6a9 \uc99d\uac00\n\n[SNS \uacf5\ud1b5\ud654 \ubc29\uc2dd (\ucd5c\uc885 \ucc44\ud0dd)]\nEventBridge(IAM)   \u2500\u252c\u2500\u2192 SNS Topic \u2192 Lambda (\ub2e8\uc77c)\nEventBridge(EC2)   \u2500\u253c\u2500\u2192\nEventBridge(Login) \u2500\u2534\u2500\u2192\n\u2192 Lambda \ud568\uc218 1\uac1c, IAM Role 1\uac1c \u2192 \uc57d 12% \ube44\uc6a9 \uc808\uac10` }
+          { type: "h3", text: "🏗️ 시스템 아키텍처 — 서버리스 파이프라인", text_en: "🏗️ System Architecture — Serverless Pipeline" },
+          { type: "p", text: "CloudTrail → EventBridge → SNS → Lambda → Slack의 완전 서버리스 단방향 파이프라인입니다. 이벤트 필터링을 EventBridge에서 선행하여 불필요한 Lambda 호출을 원천 차단합니다.", text_en: "A fully serverless, one-way pipeline: CloudTrail → EventBridge → SNS → Lambda → Slack. Filtering events first in EventBridge blocks unnecessary Lambda invocations at the source." },
+          { type: "code", lang: "Text", title: "전체 데이터 흐름", title_en: "Overall Data Flow", code: `AWS CloudTrail / API 호출\n        ↓\nAmazon EventBridge (이벤트 패턴 필터링)\n  ├── aws.iam   → IAM 정책/사용자 변경\n  ├── aws.ec2   → 인스턴스·SG 변경\n  └── aws.signin → Console Login 감지\n        ↓\nAmazon SNS Topic (팬아웃 — Lambda 트리거)\n        ↓\nAWS Lambda Node.js 22.x\n  ├── SNS 이벤트 파싱 (userIdentity, eventName, sourceIP)\n  ├── 색상 우선순위 분기 (Root→Black, Delete→Red …)\n  └── Slack Attachment + CloudTrail 바로가기 버튼 POST\n        ↓\nSlack Incoming Webhook → #devops 채널` },
+          { type: "h3", text: "⚙️ EventBridge 이벤트 필터링 설계 (Terraform HCL)", text_en: "⚙️ EventBridge Event Filtering (Terraform HCL)" },
+          { type: "p", text: "CloudTrail에서 발생하는 수백 종의 이벤트 중 보안·운영상 의미 있는 이벤트만 EventBridge Rule로 선별합니다. 필터링을 Lambda가 아닌 EventBridge에서 수행함으로써 Lambda 호출 횟수와 비용을 최소화했습니다.", text_en: "Out of hundreds of CloudTrail event types, EventBridge rules select only those that matter for security and operations. Filtering in EventBridge instead of Lambda minimizes invocation count and cost." },
+          { type: "code", lang: "HCL", title: "modules/eventbridge/main.tf", code: `resource "aws_cloudwatch_event_rule" "slack_notify" {\n  name        = "slack-notification-\${var.environment}"\n  description = "IAM/EC2/SignIn 보안 이벤트 감지"\n\n  event_pattern = jsonencode({\n    source      = ["aws.iam", "aws.ec2", "aws.signin"]\n    detail-type = [\n      "AWS API Call via CloudTrail",\n      "AWS Console Sign In via CloudTrail"\n    ]\n    detail = {\n      eventName = [\n        { prefix = "Attach" }, { prefix = "Detach" },\n        "CreateUser", "DeleteUser", "CreateAccessKey",\n        "ChangePassword", "RunInstances", "StopInstances",\n        "TerminateInstances", "ConsoleLogin"\n      ]\n    }\n  })\n}\n\nresource "aws_cloudwatch_event_target" "to_sns" {\n  rule = aws_cloudwatch_event_rule.slack_notify.name\n  arn  = var.sns_topic_arn\n}` },
+          { type: "h3", text: "🔔 Lambda 알림 로직 — 색상 우선순위 분기 (Node.js)", text_en: "🔔 Lambda Alert Logic — Color Priority Branching (Node.js)" },
+          { type: "p", text: "Lambda 함수(app.js)는 SNS 이벤트에서 CloudTrail detail을 파싱하고, 이벤트 유형에 따라 Slack 첨부 메시지의 색상과 내용을 결정합니다. Root 계정 활동을 최우선으로 탐지합니다.", text_en: "The Lambda function (app.js) parses the CloudTrail detail from the SNS event and sets the color and content of the Slack attachment by event type. Root account activity is detected with top priority." },
+          { type: "code", lang: "JavaScript", title: "Lambda app.js — 색상 분기 + Slack Webhook POST", title_en: "Lambda app.js — Color Branching + Slack Webhook POST", code: `// modules/lambda/app.js (Node.js 22.x)\nconst https = require('https');\n\nexports.handler = async (event) => {\n  const snsMsg  = JSON.parse(event.Records[0].Sns.Message);\n  const detail  = snsMsg.detail;\n  const evtName = detail.eventName;\n  const user    = detail.userIdentity;\n\n  // 색상 우선순위 결정 (Root 최우선)\n  let color = '#ff00ff';\n  if (user.type === 'Root')                        color = '#000000';\n  else if (/Delete|Detach|Revoke/.test(evtName))  color = '#ff000f';\n  else if (/Create|Attach/.test(evtName))         color = '#00ff0f';\n  else if (evtName === 'ConsoleLogin')             color = '#0000ff';\n  else if (/Stop|Terminate/.test(evtName))        color = '#ff000f';\n\n  const ctUrl = \`https://\${snsMsg.region}.console.aws.amazon.com/cloudtrail/\`;\n\n  const payload = {\n    attachments: [{\n      color,\n      fallback: \`[\${evtName}] by \${user.userName || user.type}\`,\n      fields: [\n        { title: 'Event',     value: evtName,                    short: true },\n        { title: 'User',      value: user.userName || user.type, short: true },\n        { title: 'Region',    value: snsMsg.region,              short: true },\n        { title: 'Source IP', value: detail.sourceIPAddress,     short: true }\n      ],\n      actions: [{ type: 'button', text: '📋 CloudTrail 보기', url: ctUrl }]\n    }]\n  };\n  await postToSlack(process.env.SLACK_WEBHOOK_URL, payload);\n};` },
+          { type: "h3", text: "📦 Terraform 3-모듈 IaC 구조", text_en: "📦 Terraform 3-Module IaC Structure" },
+          { type: "code", lang: "HCL", title: "env/prod/provisioning/main.tf — 모듈 연결", title_en: "env/prod/provisioning/main.tf — Module Wiring", code: `module "sns" {\n  source      = "../../../modules/sns"\n  environment = var.environment\n}\n\nmodule "lambda" {\n  source            = "../../../modules/lambda"\n  environment       = var.environment\n  sns_topic_arn     = module.sns.topic_arn\n  slack_webhook_url = var.slack_webhook_url\n  slack_channel     = var.slack_channel\n}\n\nmodule "eventbridge" {\n  source        = "../../../modules/eventbridge"\n  environment   = var.environment\n  sns_topic_arn = module.sns.topic_arn\n}` },
+          { type: "h3", text: "🚀 GitLab CI/CD 파이프라인 4단계", text_en: "🚀 4-Stage GitLab CI/CD Pipeline" },
+          { type: "p", text: ".gitlab-ci.yml로 validate → plan → deploy → cleanup의 완전 자동화 파이프라인을 구성합니다. rules: changes 조건으로 변경된 환경의 job만 실행하고, resource_group으로 동시 apply 충돌을 방지합니다.", text_en: ".gitlab-ci.yml defines a fully automated validate → plan → deploy → cleanup pipeline. rules: changes runs only the jobs of changed environments, and resource_group prevents concurrent apply conflicts." },
+          { type: "code", lang: "YAML", title: ".gitlab-ci.yml 핵심 구조", title_en: ".gitlab-ci.yml Core Structure", code: `stages: [validate, plan, deploy, cleanup]\n\nvalidate:\n  stage: validate\n  script:\n    - terraform fmt -check\n    - terraform validate\n\nplan:prod:\n  stage: plan\n  script:\n    - terraform init\n    - terraform plan -out=plan.tfplan\n  artifacts:\n    paths: [plan.tfplan]\n    expire_in: 1 hour\n  rules:\n    - changes: [terraform/env/prod/**]\n\ndeploy:prod:\n  stage: deploy\n  script:\n    - terraform apply plan.tfplan\n  resource_group: prod\n  rules:\n    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH\n      changes: [terraform/env/prod/**]\n\ncleanup:prod:\n  stage: cleanup\n  script:\n    - terraform destroy -auto-approve\n  when: manual` },
+          { type: "h3", text: "💡 핵심 설계 결정 — SNS 공통화로 비용 12% 절감", text_en: "💡 Key Design Decision — 12% Lower Cost with a Shared SNS Topic" },
+          { type: "code", lang: "Text", title: "비교: 개별 Lambda vs SNS 공통화", title_en: "Comparison: Separate Lambdas vs Shared SNS", code: `[개별 Lambda 방식 (초기 설계)]\nEventBridge(IAM)   → Lambda-IAM   (IAM Role, CloudWatch Logs 각각)\nEventBridge(EC2)   → Lambda-EC2\nEventBridge(Login) → Lambda-Login\n→ Lambda 함수 3개, IAM Role 3개 → 관리 비용 증가\n\n[SNS 공통화 방식 (최종 채택)]\nEventBridge(IAM)   ─┬─→ SNS Topic → Lambda (단일)\nEventBridge(EC2)   ─┼─→\nEventBridge(Login) ─┴─→\n→ Lambda 함수 1개, IAM Role 1개 → 약 12% 비용 절감` }
         ]
       }
     ];
@@ -1187,45 +1267,46 @@ Flash: 13,272 → 5,318 bytes (-7,954 bytes, -24.6%p)` },
     ];
 
     /* ========================================
+       언어 헬퍼 — xxx_en 필드가 있으면 EN 모드에서 사용
+    ======================================== */
+    const isEnglish = () => Site.getLanguage() === 'en';
+    const localized = (item, field) => (isEnglish() && item[field + '_en']) || item[field];
+    const uiText = (korean, english) => isEnglish() ? english : korean;
+    const readTimeText = post => isEnglish() ? post.readTime : post.readTime.replace(/\s*min$/, '분');
+    const postHref = post => post.url || `blog.html?post=${post.id}`;
+
+    /* ========================================
        AUTO SNIPPETS — 포스트 내 code 섹션에서 자동 수집
     ======================================== */
     function collectSnippets() {
-      const snippets = [];
-      POSTS.forEach(post => {
-        if (!post.sections) return;
-        post.sections.forEach(sec => {
-          if (sec.type === 'code') {
-            snippets.push({
-              title: sec.title || post.title,
-              lang: sec.lang || 'C',
-              code: sec.code,
-              desc: `📄 출처: "${post.title}"`,
-              tags: post.tags.slice(0, 3),
-              category: post.category,   // ← 카테고리 필터용
-              postId: post.id
-            });
-          }
-        });
-      });
-      return snippets;
+      return POSTS.flatMap(post => (post.sections || [])
+        .filter(section => section.type === 'code')
+        .map(section => ({ section, post })));
     }
 
     /* ========================================
-       STATE & URL PARAMS
+       STATE — 주소(URL)가 곧 화면 상태: 새로고침·뒤로가기·링크 공유가 모두 같은 화면
     ======================================== */
-    const urlParams = new URLSearchParams(window.location.search);
-    let activeCategory = urlParams.get('cat') || "all";
-    let activeTab = urlParams.get('tab') || "posts";
-    let searchQuery = urlParams.get('q') || "";
-    let currentLang = urlParams.get('lang') || 'ko';
+    const TAB_IDS = ['posts', 'series', 'snippets'];
+    let activeCategory, activeTab, searchQuery, openPostId;
 
-    function updateUrlParams() {
-      const url = new URL(window.location);
-      if (activeCategory !== 'all') url.searchParams.set('cat', activeCategory); else url.searchParams.delete('cat');
-      if (activeTab !== 'posts') url.searchParams.set('tab', activeTab); else url.searchParams.delete('tab');
-      if (searchQuery) url.searchParams.set('q', searchQuery); else url.searchParams.delete('q');
-      if (currentLang !== 'ko') url.searchParams.set('lang', currentLang); else url.searchParams.delete('lang');
-      window.history.pushState({}, '', url);
+    function readStateFromUrl() {
+      const params = new URLSearchParams(location.search);
+      activeCategory = CATEGORIES.some(category => category.id === params.get('cat')) ? params.get('cat') : 'all';
+      activeTab = TAB_IDS.includes(params.get('tab')) ? params.get('tab') : 'posts';
+      searchQuery = params.get('q') || '';
+      const requestedPost = POSTS.find(post => String(post.id) === params.get('post') && !post.url);
+      openPostId = requestedPost ? requestedPost.id : null;
+    }
+
+    function buildStateUrl(overrides) {
+      const state = Object.assign({ cat: activeCategory, tab: activeTab, q: searchQuery, post: openPostId }, overrides);
+      const url = new URL(location.pathname, location.href);
+      if (state.cat !== 'all') url.searchParams.set('cat', state.cat);
+      if (state.tab !== 'posts') url.searchParams.set('tab', state.tab);
+      if (state.q) url.searchParams.set('q', state.q);
+      if (state.post) url.searchParams.set('post', state.post);
+      return url;
     }
 
     /* ========================================
@@ -1234,273 +1315,239 @@ Flash: 13,272 → 5,318 bytes (-7,954 bytes, -24.6%p)` },
     const overlay = document.getElementById('modal-overlay');
     const modalTitle = document.getElementById('modal-title');
     const modalBody = document.getElementById('modal-body');
-    const closeBtn = document.getElementById('modal-close');
+    const closeButton = document.getElementById('modal-close');
+    let renderedPostId = null;
 
-    function openPostModal(post) {
-      // EN 모드 대응: 제목은 title_en 우선
-      const title = (currentLang === 'en' && post.title_en) ? post.title_en : post.title;
-      modalTitle.textContent = title;
-      let html = `
-        <div class="tag-list">${post.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    function renderSection(section) {
+      switch (section.type) {
+        case 'h3': return `<h3>${localized(section, 'text')}</h3>`;
+        case 'p': return `<p>${localized(section, 'text')}</p>`;
+        case 'ul': return `<ul>${localized(section, 'items').map(item => `<li>${item}</li>`).join('')}</ul>`;
+        case 'img': return `<div class="img-wrap"><img src="${section.src}" alt="${localized(section, 'alt') || ''}" loading="lazy"></div>`;
+        case 'code': return `
+          <p style="font-size:13px;font-weight:700;color:var(--cyan);margin-top:12px">${localized(section, 'title') || ''}</p>
+          <pre><code>${escapeHtml(Site.translateCode(section.code))}</code></pre>`;
+        default: return '';
+      }
+    }
+
+    function renderModal() {
+      if (openPostId === null) {
+        renderedPostId = null;
+        Site.closeDialog(overlay);
+        return;
+      }
+      const post = POSTS.find(candidate => candidate.id === openPostId);
+      modalTitle.textContent = localized(post, 'title');
+      modalBody.innerHTML = `
+        <div class="tag-list">${post.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
         <p style="color:var(--muted);font-size:13px;margin-bottom:20px">
           <span class="level-badge ${getLevelClass(post.level)}">${post.level}</span>
-          &nbsp; ⏱ ${post.readTime} &nbsp; ${post.date}
+          &nbsp; ⏱ ${readTimeText(post)} &nbsp; ${post.date}
         </p>
-      `;
-      if (post.sections) {
-        post.sections.forEach(sec => {
-          if (sec.type === 'h3') html += `<h3>${sec.text}</h3>`;
-          else if (sec.type === 'p') html += `<p>${sec.text}</p>`;
-          else if (sec.type === 'ul') html += `<ul>${sec.items.map(i => `<li>${i}</li>`).join('')}</ul>`;
-          else if (sec.type === 'img') html += `<div class="img-wrap"><img src="${sec.src}" alt="${sec.alt}" loading="lazy"></div>`;
-          else if (sec.type === 'code') {
-            html += `<p style="font-size:13px;font-weight:700;color:var(--cyan);margin-top:12px">${sec.title || ''}</p>`;
-            html += `<pre><code>${escapeHtml(sec.code)}</code></pre>`;
-          }
-        });
-      }
-      // EN 모드: 포스트 하단에 번역 안내
-      if (currentLang === 'en') {
-        html += `<p style="margin-top:24px;padding:12px 16px;background:rgba(14,165,233,.05);border-radius:10px;font-size:13px;color:var(--muted)">📝 Full English translation is available in the dedicated post page (Ctrl+Click the card).</p>`;
-      }
-      modalBody.innerHTML = html;
-      overlay.classList.add('active');
-      document.body.style.overflow = 'hidden';
+        ${(post.sections || []).map(renderSection).join('')}`;
+      if (renderedPostId !== openPostId) modalBody.scrollTop = 0;   // 이전 글의 스크롤 위치가 남지 않게
+      renderedPostId = openPostId;
+      Site.openDialog(overlay);
     }
-    function closeModal() {
-      overlay.classList.remove('active');
-      document.body.style.overflow = '';
+
+    function openPostModal(postId) {
+      openPostId = postId;
+      history.pushState({ openedFromList: true }, '', buildStateUrl());
+      renderModal();
     }
-    closeBtn.addEventListener('click', closeModal);
-    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    function closePostModal() {
+      if (openPostId === null) return;
+      if (history.state && history.state.openedFromList) { history.back(); return; }   // 뒤로가기와 같은 동작
+      openPostId = null;
+      history.replaceState(null, '', buildStateUrl());
+      renderModal();
+    }
+
+    closeButton.addEventListener('click', closePostModal);
+    overlay.addEventListener('click', event => { if (event.target === overlay) closePostModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closePostModal(); });
 
     /* ========================================
        RENDER
     ======================================== */
+    const categoryLabel = categoryId => localized(CATEGORIES.find(category => category.id === categoryId), 'label');
+    const emptyState = () => `<div class="empty-state"><p>${uiText('검색 결과가 없습니다.', 'No results found.')}</p></div>`;
+    const tagList = tags => tags.map(tag => `<span class="post-tag">#${tag}</span>`).join('');
+
+    function getLevelClass(level) {
+      return { Expert: 'level-expert', Advanced: 'level-advanced', Intermediate: 'level-intermediate', Beginner: 'level-beginner' }[level] || 'level-intermediate';
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    /* 검색은 현재 언어와 상관없이 한국어·영어 제목과 요약을 모두 대상으로 함 */
+    function matchesSearch(texts) {
+      const keyword = searchQuery.trim().toLowerCase();
+      return !keyword || texts.some(text => text && text.toLowerCase().includes(keyword));
+    }
+    const matchesCategory = post => activeCategory === 'all' || post.category === activeCategory;
+
     function renderCategories() {
-      const ul = document.getElementById('category-list');
-      ul.innerHTML = CATEGORIES.map(c => `
-        <li><button class="cat-btn ${activeCategory === c.id ? 'active' : ''}" data-cat="${c.id}">
-          ${c.icon ? '<span>'+c.icon+'</span>' : ''} ${c.label}
-        </button></li>
-      `).join('');
-      ul.querySelectorAll('.cat-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          if (e.ctrlKey || e.metaKey) {
-            window.open(`?cat=${btn.dataset.cat}&tab=${activeTab}&lang=${currentLang}`, '_blank');
-          } else {
-            activeCategory = btn.dataset.cat;
-            updateUrlParams();
-            render();
-          }
-        });
-      });
+      document.getElementById('category-list').innerHTML = CATEGORIES.map(category => `
+        <li><button class="cat-btn ${activeCategory === category.id ? 'active' : ''}" data-cat="${category.id}" aria-pressed="${activeCategory === category.id}">
+          ${category.icon ? '<span>' + category.icon + '</span>' : ''} ${localized(category, 'label')}
+        </button></li>`).join('');
     }
 
     function renderTabs() {
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === activeTab);
-        btn.onclick = (e) => {
-          if (e.ctrlKey || e.metaKey) {
-            window.open(`?cat=${activeCategory}&tab=${btn.dataset.tab}&lang=${currentLang}`, '_blank');
-          } else {
-            activeTab = btn.dataset.tab;
-            updateUrlParams();
-            render();
-          }
-        };
-      });
-    }
-
-    function getLevelClass(l) {
-      return { Expert:'level-expert', Advanced:'level-advanced', Intermediate:'level-intermediate', Beginner:'level-beginner' }[l] || 'level-intermediate';
-    }
-
-    function filterPosts() {
-      return POSTS.filter(p => {
-        const catMatch = activeCategory === "all" || p.category === activeCategory;
-        const q = searchQuery.toLowerCase();
-        const sMatch = !q || p.title.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q)) || p.excerpt.toLowerCase().includes(q);
-        return catMatch && sMatch;
+      document.querySelectorAll('.tab-btn').forEach(button => {
+        button.classList.toggle('active', button.dataset.tab === activeTab);
+        button.setAttribute('aria-pressed', String(button.dataset.tab === activeTab));
       });
     }
 
     function renderPosts() {
-      const filtered = filterPosts();
-      const catLabel = CATEGORIES.find(c => c.id === activeCategory)?.label || "All";
-      let html = `<div class="feed-header"><h2>${activeCategory === 'all' ? 'Latest Posts' : catLabel}</h2><span>${filtered.length} posts</span></div>`;
-      if (!filtered.length) {
-        html += `<div class="empty-state"><p>${currentLang === 'en' ? 'No results found.' : '검색 결과가 없습니다.'}</p></div>`;
-      } else {
-        filtered.forEach(p => {
-          // EN 모드일 때 title_en / excerpt_en 우선 사용
-          const title   = (currentLang === 'en' && p.title_en)   ? p.title_en   : p.title;
-          const excerpt = (currentLang === 'en' && p.excerpt_en) ? p.excerpt_en : p.excerpt;
-          const ctrlHint = p.url ? (currentLang === 'en' ? ' (Ctrl+Click: new page)' : ' (Ctrl+클릭: 새 탭)') : '';
-          html += `
-            <article class="post-card" data-post-id="${p.id}">
-              <div class="post-meta">
-                <span class="level-badge ${getLevelClass(p.level)}">${p.level}</span>
-                <span class="meta-text">⏱ ${p.readTime}</span>
-                <span class="meta-text">${p.date}</span>
-              </div>
-              <h3 class="post-title">${title}</h3>
-              <p class="post-excerpt">${excerpt}</p>
-              <div class="post-footer">
-                <div class="post-tags">${p.tags.map(t => `<span class="post-tag">#${t}</span>`).join('')}</div>
-                <span class="read-more">Read Article${ctrlHint} →</span>
-              </div>
-            </article>`;
-        });
-      }
-      return html;
+      const filteredPosts = POSTS.filter(post => matchesCategory(post) &&
+        matchesSearch([post.title, post.title_en, post.excerpt, post.excerpt_en, ...post.tags]));
+      const heading = activeCategory === 'all' ? uiText('최신 글', 'Latest Posts') : categoryLabel(activeCategory);
+      const countText = uiText(`${filteredPosts.length}개의 글`, `${filteredPosts.length} posts`);
+      return `<div class="feed-header"><h2>${heading}</h2><span>${countText}</span></div>` + (filteredPosts.map(post => `
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="level-badge ${getLevelClass(post.level)}">${post.level}</span>
+            <span class="meta-text">⏱ ${readTimeText(post)}</span>
+            <span class="meta-text">${post.date}</span>
+          </div>
+          <h3 class="post-title"><a class="post-link" href="${postHref(post)}" ${post.url ? '' : `data-modal-post="${post.id}"`}>${localized(post, 'title')}</a></h3>
+          <p class="post-excerpt">${localized(post, 'excerpt')}</p>
+          <div class="post-footer">
+            <div class="post-tags">${tagList(post.tags)}</div>
+            <span class="read-more" aria-hidden="true">${uiText('글 읽기', 'Read article')} →</span>
+          </div>
+        </article>`).join('') || emptyState());
     }
 
     function renderSeries() {
-      const headerTitle = currentLang === 'en' ? 'Learning Series' : '학습 시리즈';
-      let html = `<div class="feed-header"><h2>${headerTitle}</h2><span>${SERIES.length} series</span></div><div class="series-list">`;
-      SERIES.forEach(s => {
-        const pct = Math.round((s.completed / s.posts) * 100);
-        const title = (currentLang === 'en' && s.title_en) ? s.title_en : s.title;
-        const desc  = (currentLang === 'en' && s.desc_en)  ? s.desc_en  : s.desc;
-        html += `
+      return `<div class="feed-header"><h2>${uiText('학습 시리즈', 'Learning Series')}</h2><span>${uiText(`${SERIES.length}개의 시리즈`, `${SERIES.length} series`)}</span></div>
+        <div class="series-list">${SERIES.map(series => {
+          const percent = Math.round((series.completed / series.posts) * 100);
+          return `
           <div class="series-card">
-            <h4>${title}</h4><p>${desc}</p>
-            <div class="series-meta"><span>📄 ${s.completed}/${s.posts}</span><span>📊 ${pct}%</span></div>
-            <div class="post-tags" style="margin-top:8px">${s.tags.map(t => `<span class="post-tag">#${t}</span>`).join('')}</div>
-            <div class="series-progress"><div class="series-progress-bar" style="width:${pct}%"></div></div>
+            <h4>${localized(series, 'title')}</h4><p>${localized(series, 'desc')}</p>
+            <div class="series-meta"><span>📄 ${series.completed}/${series.posts}</span><span>📊 ${percent}%</span></div>
+            <div class="post-tags" style="margin-top:8px">${tagList(series.tags)}</div>
+            <div class="series-progress"><div class="series-progress-bar" style="width:${percent}%"></div></div>
           </div>`;
-      });
-      return html + '</div>';
+        }).join('')}</div>`;
     }
 
     function renderSnippets() {
-      const snippets = collectSnippets();
-      const q = searchQuery.toLowerCase();
-
-      // 카테고리 필터 (sidebar 카테고리와 동기화)
-      const filtered = snippets.filter(s => {
-        const catMatch = activeCategory === 'all' || s.category === activeCategory;
-        const searchMatch = !q || s.title.toLowerCase().includes(q) || s.tags.some(t => t.toLowerCase().includes(q));
-        return catMatch && searchMatch;
-      });
-
-      // 스니펫 고유 카테고리 목록
-      const allCats = [...new Set(snippets.map(s => s.category))];
-      const autoCollectTxt = currentLang === 'en' ? 'snippets (auto-collected)' : 'snippets (포스트에서 자동 수집)';
-      let html = `<div class="feed-header"><h2>Code Snippets</h2><span>${filtered.length} ${autoCollectTxt}</span></div>`;
-      html += `<div class="snippet-cats">`;
-      html += `<button class="snippet-cat-btn ${activeCategory==='all'?'active':''}" data-scat="all">All</button>`;
-      allCats.forEach(cat => {
-        const label = CATEGORIES.find(c => c.id === cat)?.label || cat;
-        html += `<button class="snippet-cat-btn ${activeCategory===cat?'active':''}" data-scat="${cat}">${label}</button>`;
-      });
-      html += `</div>`;
-
-      if (!filtered.length) {
-        html += `<div class="empty-state"><p>${currentLang === 'en' ? 'No results found.' : '검색 결과가 없습니다.'}</p></div>`;
-      } else {
-        filtered.forEach(s => {
-          const sTitle = (currentLang === 'en' && s.title_en) ? s.title_en : s.title;
-          const sDesc  = (currentLang === 'en') ? `💡 Source: "${sTitle}"` : `💡 출처: "${sTitle}"`;
-          html += `
-            <div class="snippet-card">
-              <div class="snippet-header"><h4>${sTitle}</h4><span class="snippet-lang">${s.lang}</span></div>
-              <div class="snippet-code">${escapeHtml(s.code)}</div>
-              <div class="snippet-desc">${sDesc}</div>
-              <div class="post-tags">${s.tags.map(t => `<span class="post-tag">#${t}</span>`).join('')}</div>
-            </div>`;
-        });
-      }
-      return html;
+      const allSnippets = collectSnippets();
+      const filteredSnippets = allSnippets.filter(({ section, post }) => matchesCategory(post) &&
+        matchesSearch([section.title, section.title_en, post.title, post.title_en, ...post.tags]));
+      const categoryIds = ['all', ...new Set(allSnippets.map(({ post }) => post.category))];
+      const countText = uiText(`${filteredSnippets.length}개 · 글에서 자동 수집`, `${filteredSnippets.length} snippets · auto-collected`);
+      return `<div class="feed-header"><h2>${uiText('코드 스니펫', 'Code Snippets')}</h2><span>${countText}</span></div>
+        <div class="snippet-cats">${categoryIds.map(categoryId =>
+          `<button class="snippet-cat-btn ${activeCategory === categoryId ? 'active' : ''}" data-cat="${categoryId}">${categoryLabel(categoryId)}</button>`).join('')}</div>` +
+        (filteredSnippets.map(({ section, post }) => `
+          <div class="snippet-card">
+            <div class="snippet-header"><h4>${localized(section, 'title') || localized(post, 'title')}</h4><span class="snippet-lang">${section.lang || 'C'}</span></div>
+            <div class="snippet-code" tabindex="0">${escapeHtml(Site.translateCode(section.code))}</div>
+            <div class="snippet-desc">💡 ${uiText('출처', 'Source')}: <a href="${postHref(post)}" ${post.url ? '' : `data-modal-post="${post.id}"`}>${localized(post, 'title')}</a></div>
+            <div class="post-tags">${tagList(post.tags.slice(0, 3))}</div>
+          </div>`).join('') || emptyState());
     }
 
-    function escapeHtml(s) {
-      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    }
+    const feedElement = document.getElementById('feed-content');
+    const searchInput = document.getElementById('search-input');
 
     function render() {
       renderCategories();
       renderTabs();
-      const feed = document.getElementById('feed-content');
-      if (activeTab === 'posts') feed.innerHTML = renderPosts();
-      else if (activeTab === 'series') feed.innerHTML = renderSeries();
-      else if (activeTab === 'snippets') feed.innerHTML = renderSnippets();
+      feedElement.innerHTML = { posts: renderPosts, series: renderSeries, snippets: renderSnippets }[activeTab]();
+    }
 
-      // 포스트 카드 클릭 이벤트 바인딩
-      if (activeTab === 'posts') {
-        feed.querySelectorAll('.post-card').forEach(card => {
-          card.addEventListener('click', (e) => {
-            const postId = parseInt(card.dataset.postId);
-            const post = POSTS.find(p => p.id === postId);
-            if (!post) return;
+    function renderStaticTexts() {
+      const language = Site.getLanguage();
+      document.querySelectorAll('[data-ko][data-en]').forEach(element => { element.innerHTML = element.getAttribute(`data-${language}`); });
+      document.querySelectorAll('[data-title-ko]').forEach(element => { element.title = element.getAttribute(`data-title-${language}`); });
+      searchInput.placeholder = uiText('제목·태그 검색 (예: FreeRTOS, I2C)', 'Search titles or tags (e.g. FreeRTOS)');
+      searchInput.setAttribute('aria-label', uiText('글 검색', 'Search posts'));
+      closeButton.setAttribute('aria-label', uiText('닫기', 'Close'));
+      document.title = uiText('Dev.Embedded — 임베디드 기술 블로그', 'Dev.Embedded — Embedded Engineering Blog');
+    }
 
-            // Ctrl+Click → 새 페이지로 이동
-            if ((e.ctrlKey || e.metaKey) && post.url) {
-              window.open(post.url, '_blank');
-              return;
-            }
-            // 일반 클릭 → 모달 열기
-            openPostModal(post);
-          });
-        });
+    /* 필터를 바꾸면 목록 길이가 달라지므로, 목록을 지나쳐 있을 때만 목록 시작점으로 이동 */
+    function changeFilter(changes) {
+      if (changes.category !== undefined) {
+        activeCategory = changes.category;
+        if (activeTab === 'series') activeTab = 'posts';   // 시리즈에는 카테고리가 없음
       }
-      // 스니펫 카테고리 버튼 이벤트 바인딩
-      if (activeTab === 'snippets') {
-        feed.querySelectorAll('.snippet-cat-btn').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            if (e.ctrlKey || e.metaKey) {
-              window.open(`?cat=${btn.dataset.scat}&tab=snippets&lang=${currentLang}`, '_blank');
-            } else {
-              activeCategory = btn.dataset.scat;
-              updateUrlParams();
-              render();
-            }
-          });
-        });
-      }
+      if (changes.tab !== undefined) activeTab = changes.tab;
+      history.pushState(null, '', buildStateUrl());
+      render();
+      const tabNav = document.getElementById('tab-nav');
+      if (tabNav.getBoundingClientRect().top < 64) tabNav.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
 
     /* ========================================
-       LANGUAGE TOGGLE
+       EVENTS — 목록이 다시 그려져도 유지되도록 상위 요소에서 한 번만 연결
     ======================================== */
-    // currentLang 은 STATE 섹션에서 선언됨
+    const opensNewTab = event => event.ctrlKey || event.metaKey || event.shiftKey;
 
-    document.getElementById('lang-toggle').addEventListener('click', (e) => {
-      const btn = e.target.closest('.lang-btn');
-      if (!btn || btn.dataset.lang === currentLang) return;
-      currentLang = btn.dataset.lang;
-      updateUrlParams();
-      document.querySelectorAll('.lang-btn').forEach(b =>
-        b.classList.toggle('active', b.dataset.lang === currentLang)
-      );
-      // data-ko / data-en 속성 교체 (히어로 섹션)
-      document.querySelectorAll('[data-ko][data-en]').forEach(el => {
-        el.innerHTML = el.getAttribute(`data-${currentLang}`);
-      });
-      // 포스트 카드 재렌더링 (title_en / excerpt_en 반영)
+    document.querySelector('.main').addEventListener('click', event => {
+      const modalLink = event.target.closest('[data-modal-post]');
+      if (modalLink) {
+        if (opensNewTab(event)) return;   // 새 탭은 브라우저 기본 동작
+        event.preventDefault();
+        openPostModal(Number(modalLink.dataset.modalPost));
+        return;
+      }
+      const categoryButton = event.target.closest('[data-cat]');
+      const tabButton = event.target.closest('.tab-btn');
+      if (!categoryButton && !tabButton) return;
+      if (opensNewTab(event)) {
+        window.open(buildStateUrl(categoryButton ? { cat: categoryButton.dataset.cat } : { tab: tabButton.dataset.tab }), '_blank');
+        return;
+      }
+      changeFilter(categoryButton ? { category: categoryButton.dataset.cat } : { tab: tabButton.dataset.tab });
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      if (activeTab === 'series') activeTab = 'posts';
+      history.replaceState(null, '', buildStateUrl());   // 글자마다 뒤로가기 기록이 쌓이지 않게
       render();
+    });
+
+    window.addEventListener('popstate', () => {
+      const previousView = [activeCategory, activeTab, searchQuery].join('|');
+      readStateFromUrl();
+      searchInput.value = searchQuery;
+      if (previousView !== [activeCategory, activeTab, searchQuery].join('|')) render();
+      renderModal();
+    });
+
+    let renderedLanguage = Site.getLanguage();
+    Site.onChange(language => {
+      if (language === renderedLanguage) return;
+      renderedLanguage = language;
+      Site.keepReadingPosition('.post-card, .snippet-card, .series-card', () => {
+        renderStaticTexts();
+        render();
+        if (openPostId !== null) renderModal();
+      });
     });
 
     /* ========================================
        INIT
     ======================================== */
-    // Initial lang UI setup
-    document.querySelectorAll('.lang-btn').forEach(b =>
-      b.classList.toggle('active', b.dataset.lang === currentLang)
-    );
-    document.querySelectorAll('[data-ko][data-en]').forEach(el => {
-      el.innerHTML = el.getAttribute(`data-${currentLang}`);
-    });
-
-    document.getElementById('search-input').value = searchQuery;
-    document.getElementById('search-input').addEventListener('input', e => {
-      searchQuery = e.target.value;
-      updateUrlParams();
-      render();
-    });
+    Site.mountControls(document.querySelector('.navbar-inner'));
+    readStateFromUrl();
+    searchInput.value = searchQuery;
+    renderStaticTexts();
     render();
+    renderModal();
   </script>
 </body>
 </html>

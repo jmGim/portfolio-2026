@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <script src="../site-common.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QThread에서 QLabel을 바꾸면 안 되는 이유: OpenCV 영상 스레드 안전성 — Dev.Embedded</title>
   <meta name="description" content="Qt OpenCV 영상 스레드의 GUI 직접 접근, 공유 플래그 경쟁, QImage 버퍼 수명, 프레임 차이 포화 연산과 HSV 분류 한계를 분석하고 개선안을 정리한 기록.">
@@ -9,6 +10,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="troubleshooting-post.css">
+  <link rel="stylesheet" href="../site-common.css">
+  <link rel="stylesheet" href="../blog-theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -132,6 +135,9 @@ connect(cam, &amp;WebCamThread::frameReady, this, [this](const QImage &amp;i){
   </main>
 
   <footer class="post-footer"><span>© 2026 Dev.Embedded</span><a href="../blog.html?cat=troubleshooting">Troubleshooting 글 더 보기 →</a></footer>
+  <script src="../code-comments-en.js"></script>
+  <script src="posts-en.js"></script>
+  <script src="i18n-post.js"></script>
   <script src="troubleshooting-post.js"></script>
 </body>
 </html>

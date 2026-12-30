@@ -1,0 +1,41 @@
+/* 모든 페이지 공용: 줄바꿈, 포커스, 모달, 모션 감소 */
+:root { --muted: #64748b; }
+[data-theme="dark"] { color-scheme: dark; --muted: #8b9bb1; }
+
+body { word-break: keep-all; overflow-wrap: break-word; }
+h1, h2, h3, h4, .post-title, .project-card-title { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+:focus-visible { outline: 2px solid #0ea5e9; outline-offset: 3px; border-radius: 6px; }
+
+/* 모달이 열려도 화면이 옆으로 밀리지 않게 스크롤바 폭만큼 채움 */
+.dialog-open body { overflow: hidden; padding-right: var(--scrollbar-gap, 0px); }
+.dialog-open .topbar { padding-right: calc(clamp(18px, 5vw, 72px) + var(--scrollbar-gap, 0px)); }
+.modal-overlay { visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.modal-overlay.active { visibility: visible; transition: opacity .3s ease; }
+.modal-content { position: relative; max-height: 90dvh; }
+.modal-header { gap: 16px; }
+.modal-close { flex: none; }
+.modal-body { overscroll-behavior: contain; }
+
+/* 상단 테마 / 언어 버튼 */
+.site-controls { display: flex; align-items: center; gap: 8px; flex: none; }
+.theme-switch { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: rgba(14, 165, 233, .06); font-size: 15px; line-height: 1; cursor: pointer; }
+.lang-switch { display: flex; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; }
+.lang-switch button { height: 32px; padding: 0 11px; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; transition: background .2s, color .2s; }
+.lang-switch button.active { background: #0ea5e9; color: #fff; }
+.lang-switch button:focus-visible { outline-offset: -3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+
+/* EN 모드에서 한국어 원문이 먼저 번쩍이지 않도록 번역 적용까지 본문을 숨김 (site-common.js 가 해제) */
+.language-pending body { visibility: hidden; }
+
+/* 아주 좁은 화면: 상단바 버튼이 밀려나지 않게 */
+@media (max-width: 400px) {
+  .topbar-back { margin-left: 0 !important; }
+  .topbar:has(.topbar-back) .topbar-brand, .navbar .nav-home { display: none !important; }
+  .topbar:has(.topbar-back) .site-controls { margin-left: auto !important; }
+}

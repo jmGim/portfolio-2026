@@ -4,7 +4,6 @@
   --line: rgba(15, 23, 42, .09);
   --text: #1e293b;
   --text-soft: #475569;
-  --muted: #94a3b8;
   --cyan: #0ea5e9;
   --green: #10b981;
   --purple: #8b5cf6;
@@ -43,7 +42,8 @@ a { color: inherit; text-decoration: none; }
   font-size: 11px;
 }
 .brand-accent, .topbar-back { color: var(--cyan); }
-.topbar-back { margin-left: auto; font-size: 13px; font-weight: 700; }
+.topbar-back { margin-left: auto; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.topbar .site-controls { margin-left: 16px; }
 
 .post-header, .post-content, .tab-nav, .post-footer { width: min(860px, 100%); margin-inline: auto; }
 .post-header { padding: 88px 24px 28px; }
@@ -75,7 +75,7 @@ a { color: inherit; text-decoration: none; }
 .hero-media figcaption { padding: 11px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.55; text-align: center; }
 
 .tab-nav-wrap { position: sticky; top: 56px; z-index: 50; border-block: 1px solid var(--line); background: rgba(247, 248, 252, .94); backdrop-filter: blur(12px); }
-.tab-nav { display: flex; overflow-x: auto; padding-inline: 24px; }
+.tab-nav { display: flex; overflow-x: auto; padding-inline: 24px; scrollbar-width: none; overscroll-behavior-x: contain; }
 .tab-nav a { display: flex; align-items: center; gap: 7px; padding: 14px 18px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 14px; font-weight: 700; white-space: nowrap; }
 .tab-nav a:hover, .tab-nav a.active { color: var(--cyan); }
 .tab-nav a.active { border-bottom-color: var(--cyan); }
@@ -94,7 +94,7 @@ a { color: inherit; text-decoration: none; }
 .section code:not(pre code) { padding: 2px 5px; border-radius: 5px; color: #0369a1; background: #e0f2fe; font-family: "JetBrains Mono", monospace; font-size: .9em; }
 
 .code-block { margin: 16px 0 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
-.code-header { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 800; }
+.code-header { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 800; }
 .code-lang { color: var(--cyan); font-size: 11px; }
 .code-block pre, .diagram {
   margin: 0;
@@ -153,3 +153,9 @@ a { color: inherit; text-decoration: none; }
   .timing-row { grid-template-columns: 104px 1fr 48px; gap: 8px; font-size: 12px; }
 }
 
+
+@media (max-width: 480px) {
+  .topbar .brand-mark { display: none; }
+  .topbar .site-controls { margin-left: 10px; gap: 6px; }
+  .topbar-back { font-size: 12px; }
+}
