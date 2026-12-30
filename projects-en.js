@@ -8,6 +8,12 @@ window.projectsEn = {
   video: {
     "title": "Video SoC Frame Integrity Diagnostics",
     "subtitle": "Embedded Linux · From frame buffer to PC",
+    "snapshot": {
+      "layer": "Linux Driver → C HTTP API → PC Client",
+      "scope": "Read-path analysis & error-case verification",
+      "verif": "5 simulated responses (length / CRC / HTTP)",
+      "evidence": "Isolated silent save gap on missing CRC"
+    },
     "brief": "Traced frame reads from the kernel to the PC and checked how the client handles five simulated responses.",
     "hw": "Video SoC · Linux board · PC",
     "summary": "I traced the path through the driver, HTTP API and test client to narrow down where a captured camera frame could be corrupted.",
@@ -38,6 +44,12 @@ window.projectsEn = {
   qtledkey: {
     title: "Qt + Device Driver Mini Project — LED/KEY Control & IoT Monitoring",
     subtitle: "User-space /dev/ledkey integration + Qt GUI · TCP · Charts · SQLite · OpenCV",
+    snapshot: {
+      layer: "Linux Char Device (/dev/ledkey) → Qt6 App",
+      scope: "Kernel module integration + Qt/TCP/DB",
+      verif: "insmod/dmesg cross-check & code review",
+      evidence: "Major 230/0 · QSocketNotifier · 3 review notes"
+    },
     brief: "Connects the Raspberry Pi LED/KEY device file to the Qt event loop, extended with TCP, sensor charts, SQLite and OpenCV",
     period: "2026.07.03 ~ 2026.07.10 (Git commit range)",
     target: "Qt Application / Embedded Linux System Integration",
@@ -115,6 +127,12 @@ window.projectsEn = {
   bmsota: {
     title: "BMS OTA Integration Platform",
     subtitle: "ASPICE-based SWRS definition and offline HIL pipeline",
+    snapshot: {
+      layer: "OTA Bootloader · CAN · RPi HIL · CI/CD",
+      scope: "ASPICE SWRS/TS · QA/HIL automation",
+      verif: "Ubuntu Static/Host + RPi HIL pipeline",
+      evidence: "36 reqs · Fresh ACK & power-loss analysis"
+    },
     brief: "Translated 36 requirements into test criteria and separated stale CAN data from a new relay acknowledgement.",
     target: "Embedded SW Engineer (Automotive Electronics & Defense)",
     hw: "Raspberry Pi (HIL-PI), STM32F446 (BMS), STM32F429 (EVSE), ST-Link",
@@ -196,6 +214,12 @@ window.projectsEn = {
   gimbal: {
     title: "STM32-based 3-Axis Gimbal Control System",
     subtitle: "Real-time attitude control and Fail-Safe design on an RTOS architecture",
+    snapshot: {
+      layer: "STM32F411 · FreeRTOS 6-Task · I²C/EXTI",
+      scope: "RTOS architecture · Fail-Safe · timing budget",
+      verif: "RTOS debugger · UART logs · I²C bus budget",
+      evidence: "2.52ms/20ms (12.6%) · Stack Hook · 9-clock recovery"
+    },
     brief: "Separated command handling from high-rate telemetry to keep the six-task controller responsive.",
     target: "Embedded SW Engineer (Automotive Electronics & Defense)",
     hw: "STM32F411, MPU6050 (6-axis IMU), HMC5883L (3-axis magnetometer), SG90 Servo ×3",
@@ -300,6 +324,12 @@ window.projectsEn = {
   rhythm: {
     title: "SDL2 Rhythm Game",
     subtitle: "A pitch-judging game using Fourier theory (frequency analysis)",
+    snapshot: {
+      layer: "C App · DSP (FFT) · SDL2 Audio/Render",
+      scope: "FFT pitch judgment & real-time loop",
+      verif: "Audio spectrum & frame latency checks",
+      evidence: "Noise filtering + low-latency render loop"
+    },
     brief: "FFT pitch-judging rhythm game (C + SDL2)",
     tags: ["C", "SDL2", "Fourier Transform", "AI-assisted Development"],
     summary: "A rhythm game built with C and the SDL2 library that applies an algorithm to Fourier-transform (FFT) the microphone input signal and judge the user's pitch in real time.",
@@ -323,6 +353,12 @@ window.projectsEn = {
   verilog: {
     title: "Basys3-based Smart Climate Control System",
     subtitle: "DHT11 Fail-Safe FSM and source-level verification of a 117-byte UART pipeline",
+    snapshot: {
+      layer: "FPGA RTL (Verilog) · DHT11 1-Wire · UART",
+      scope: "7-State FSM · CDC · 117B UART serializer",
+      verif: "Oscilloscope waveform · 40-bit log · Git diff",
+      evidence: "inout 1'bz fix · 5 timeouts · 8N1 9600bps"
+    },
     brief: "Reviewed five timeout paths in a seven-state sensor controller and traced a 117-byte UART message.",
     target: "Embedded SW Engineer (Automotive Electronics & Defense)",
     hw: "Xilinx Basys3 (Artix-7), DHT11, UART, 7-Seg FND (Motor/Rotary/RTC are in staged integration within the repository)",
@@ -443,6 +479,12 @@ window.projectsEn = {
   airdrum: {
     title: "IoT Air Drum",
     subtitle: "MPU6050 gesture mapping and AWS cloud integration",
+    snapshot: {
+      layer: "Arduino · MPU6050 (I²C) · AWS IoT (MQTT)",
+      scope: "Gesture thresholds & MQTT telemetry",
+      verif: "Angular-velocity tuning & delay checks",
+      evidence: "Buffer tuning reduced false triggers & drift"
+    },
     brief: "MPU6050 gesture-recognition AWS air drum",
     summary: "An IoT instrument you play by motion: it analyzes the movement of a stick fitted with accelerometer/gyro sensors and plays drum sounds through a cloud server (AWS).",
     role: [
@@ -465,6 +507,12 @@ window.projectsEn = {
   vending: {
     title: "Smart IoT Vending Machine",
     subtitle: "Real-time inventory dashboard across terminals, server and warehouse",
+    snapshot: {
+      layer: "Arduino · RPi C Socket Server · STM32 · DB",
+      scope: "Multi-node TCP protocol & auto-restock",
+      verif: "End-to-end sale/restock DB sync checks",
+      evidence: "1 stepper rev = 1 item synced with MariaDB"
+    },
     brief: "IoT vending machine real-time inventory dashboard",
     summary: "An integrated system that collects sales and sensor data from multiple vending machine terminals on a central server, and when stock runs low, physically restocks using stepper motors in an STM32-based smart warehouse.",
     role: [
@@ -489,6 +537,12 @@ window.projectsEn = {
   store: {
     title: "Store Management System (Edge Cloud)",
     subtitle: "Edge-Cloud IoT gateway integration based on Node-RED",
+    snapshot: {
+      layer: "Arduino Node · Edge Gateway · Node-RED",
+      scope: "Sensor/actuator node & cloud pipeline",
+      verif: "Disconnect buffering & timer-conflict review",
+      evidence: "Servo/buzzer conflict avoidance & live dashboard"
+    },
     brief: "Edge-Cloud IoT gateway store management",
     summary: "A cloud-infrastructure integration project that connects an edge device collecting local store sensor data with a central cloud, enabling real-time store monitoring and remote control.",
     role: [
@@ -512,6 +566,12 @@ window.projectsEn = {
   parking: {
     title: "Data-driven Autonomous Parking System",
     subtitle: "Verifying motor control error using polynomial curve fitting",
+    snapshot: {
+      layer: "MCU Control · OpenCV Vision · Ultrasonic",
+      scope: "Motor control · slot detection · error model",
+      verif: "Dozens of physical runs & polynomial regression",
+      evidence: "KICS Silver Award · Published on DBpia"
+    },
     brief: "Data-driven motor control error correction for autonomous parking",
     summary: "A hands-on project that, without test tooling, recorded dozens of driving runs in a spreadsheet and analyzed them to mathematically correct the physical error of the parking motor control.",
     role: [
@@ -529,7 +589,7 @@ window.projectsEn = {
       "[강점] Overcame the lack of QA testing experience through the ability to derive formulas from data and self-verify",
       "[해결] Compensated for motor speed loss caused by battery voltage drop with a formula weight"
     ],
-    links: ["Local project (private repository)"]
+    links: ["DBpia Paper"]
   },
 
   cctv: {
@@ -558,6 +618,12 @@ window.projectsEn = {
   yolo: {
     title: "YOLOv8-based Unmanned Checkout System",
     subtitle: "24.9% Jetson Nano E2E FPS improvement with TensorRT FP16 optimization",
+    snapshot: {
+      layer: "Jetson Nano · TensorRT FP16 · MQTT/Grafana",
+      scope: "Dataset · cart FSM · TensorRT benchmark",
+      verif: "300-frame fixed video · warm-up isolated",
+      evidence: "FPS +24.9% · E2E -19.9% · p95 -18.6%"
+    },
     brief: "Jetson Nano product tracking · cart MQTT events",
     summary: "Detected four product classes with YOLOv8n on a Jetson Nano at mAP50-95 90.8%, and published ADD/REMOVE/PAYMENT events over MQTT using a ByteTrack-based cart state machine. I then converted YOLOv8s to TensorRT FP16, achieving FPS 4.116→5.140 (24.9% improvement) and p95 latency 260→211ms (18.6% reduction).",
     role: [
@@ -583,6 +649,12 @@ window.projectsEn = {
   gps: {
     title: "AVR Hybrid UART GPS Receiver",
     subtitle: "Library-free custom NMEA parser and memory optimization",
+    snapshot: {
+      layer: "ATmega328P Bare-metal · Bit-banging UART",
+      scope: "Direct register control & NMEA FSM parser",
+      verif: "PlatformIO RAM/Flash build · Google Maps check",
+      evidence: "RAM -53.8% (304B) · Flash -59.9% (5.3KB)"
+    },
     brief: "ATmega328P Baremetal GPS / NMEA parser / memory optimization",
     target: "Embedded SW Engineer (low-power / resource-constrained domain)",
     hw: "Arduino UNO (ATmega328P), GY-NEO6MV2 (u-blox 6 GPS module), MS621FE backup battery",
@@ -633,6 +705,12 @@ window.projectsEn = {
   awsslack: {
     title: "AWS Slack Notification System",
     subtitle: "EventBridge → SNS → Lambda real-time security event alerts + IaC automation",
+    snapshot: {
+      layer: "AWS CloudTrail/EventBridge/SNS/Lambda · Terraform",
+      scope: "Serverless pipeline · Terraform IaC · GitLab CI",
+      verif: "Isolated dev/prod deploy & live alert checks",
+      evidence: "Shared SNS cut cost ~12% · 4-stage CI/CD"
+    },
     brief: "AWS CloudTrail events → real-time Slack alerts / Terraform IaC / GitLab CI/CD",
     target: "DevOps / Cloud Engineer (AWS infrastructure monitoring domain)",
     hw: "AWS (EventBridge, SNS, Lambda Node.js 22.x), Terraform 1.5+, GitLab CI",

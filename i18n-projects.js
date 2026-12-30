@@ -8,6 +8,9 @@ const getLang = () => Site.getLanguage();
 const UI = {
   ko: {
     period: '기간', hw: '하드웨어', target: '지원 직무',
+    snapLayer: '타겟 계층', snapScope: '담당 범위', snapVerif: '검증 방식', snapEvidence: '핵심 근거',
+    copyLink: '링크 복사', copiedLink: '복사됨 ✓',
+    copyEmail: '복사', copiedEmail: '복사됨 ✓',
     role: '💼 담당 역할', arch: '🏗️ 시스템 구성',
     detail: '📌 핵심 구현 및 동작 원리', verif: '📊 동작 조건 및 검증 근거',
     ts: '🔧 트러블 슈팅 (Troubleshooting)', tsSimple: '🔧 트러블슈팅 / 오차 검증 경험',
@@ -19,6 +22,9 @@ const UI = {
   },
   en: {
     period: 'Period', hw: 'Hardware', target: 'Target Role',
+    snapLayer: 'Target Layer', snapScope: 'Ownership', snapVerif: 'Verification', snapEvidence: 'Key Evidence',
+    copyLink: 'Copy link', copiedLink: 'Copied ✓',
+    copyEmail: 'Copy', copiedEmail: 'Copied ✓',
     role: '💼 Role & Responsibilities', arch: '🏗️ System Architecture',
     detail: '📌 Key Implementation & How It Works', verif: '📊 Operating Conditions & Verification',
     ts: '🔧 Troubleshooting', tsSimple: '🔧 Troubleshooting / Error Verification',
@@ -48,6 +54,7 @@ function localizeProject(key) {
   const mergeByIndex = (base, over) => base.map((x, i) => Object.assign({}, x, (over && over[i]) || {}));
   if (e.detailSections && p.detailSections) o.detailSections = mergeByIndex(p.detailSections, e.detailSections);
   if (e.troubleDetail && p.troubleDetail) o.troubleDetail = mergeByIndex(p.troubleDetail, e.troubleDetail);
+  if (e.snapshot && p.snapshot) o.snapshot = Object.assign({}, p.snapshot, e.snapshot);
   if (e.links && p.links) o.links = p.links.map(([l, u], i) => [e.links[i] || l, u]);
   return o;
 }

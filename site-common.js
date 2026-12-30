@@ -145,7 +145,7 @@
     updateLanguageLinks();
     dialogOpener = document.activeElement;
     // A language change can rebuild the list while its dialog is open.
-    var opener = dialogOpener.closest('[data-modal-post]');
+    var opener = dialogOpener && dialogOpener.closest ? dialogOpener.closest('[data-modal-post]') : null;
     if (opener) overlayElement.dataset.opener = opener.dataset.modalPost;
     overlayElement.inert = false;
     rootElement.style.setProperty('--scrollbar-gap', (window.innerWidth - rootElement.clientWidth) + 'px');

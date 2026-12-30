@@ -1252,16 +1252,19 @@
   <section class="hero-wrap" id="about">
     <div class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">C / C++ · Embedded Linux · FreeRTOS</p>
+        <p class="eyebrow" id="hero-eyebrow">C / C++ · Embedded Linux · FreeRTOS</p>
         <h1 data-ko="임베디드 SW 엔지니어&lt;br&gt;&lt;span&gt;김종민&lt;/span&gt;" data-en="Embedded Software Engineer&lt;br&gt;&lt;span&gt;Jongmin Kim&lt;/span&gt;">임베디드 SW 엔지니어<br><span>김종민</span></h1>
-        <p class="lead" data-ko="영상 SoC에서 PC까지 프레임이 전달되는 경로를 추적합니다. Linux 드라이버와 API에서 복사 길이를 확인하고, 테스트 앱에서 수신 오류를 재현합니다." data-en="I trace video frames from the SoC to a PC, check byte counts at the Linux driver and API boundary, and reproduce transfer errors in the test client.">영상 SoC에서 PC까지 프레임이 전달되는 경로를 추적합니다. Linux 드라이버와 API에서 복사 길이를 확인하고, 테스트 앱에서 수신 오류를 재현합니다.</p>
+        <p class="lead" id="hero-lead" data-ko="영상 SoC에서 PC까지 프레임이 전달되는 경로를 추적합니다. Linux 드라이버와 API에서 복사 길이를 확인하고, 테스트 앱에서 수신 오류를 재현합니다." data-en="I trace video frames from the SoC to a PC, check byte counts at the Linux driver and API boundary, and reproduce transfer errors in the test client.">영상 SoC에서 PC까지 프레임이 전달되는 경로를 추적합니다. Linux 드라이버와 API에서 복사 길이를 확인하고, 테스트 앱에서 수신 오류를 재현합니다.</p>
+        <p class="hero-status ko-only">타겟 직무 · BSP Engineer · Linux Device Driver · Embedded Firmware</p>
+        <p class="hero-status en-only">Open to Relocation (2+ yrs Onsite/Hybrid) · BSP · Linux Driver · Firmware</p>
         <div class="hero-actions">
           <a class="btn primary" href="#projects" data-ko="대표 프로젝트 ↓" data-en="Projects ↓">대표 프로젝트 ↓</a>
           <a class="btn ghost" href="https://github.com/jmGim" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/%EC%A2%85%EB%AF%BC-%EA%B9%80-b59839378/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           <a class="btn ghost" href="#contact" data-ko="연락처" data-en="Contact">연락처</a>
         </div>
       </div>
-      <aside class="case-list">
+      <aside class="case-list" id="hero-cases">
         <p class="eyebrow" data-ko="문제 해결 기록" data-en="Engineering notes">문제 해결 기록</p>
         <a href="posts/frame-integrity.html"><span>LINUX / VIDEO</span><strong data-ko="파일이 저장되면 프레임도 정상일까?" data-en="Does a saved file prove the frame is intact?">파일이 저장되면 프레임도 정상일까?</strong><b aria-hidden="true">↗</b></a>
         <a href="posts/bms-fresh-ack-relay-troubleshooting.html"><span>CAN / HIL</span><strong data-ko="이전 응답을 새 ACK로 오인한 이유" data-en="When a stale CAN message looks like a new ACK">이전 응답을 새 ACK로 오인한 이유</strong><b aria-hidden="true">↗</b></a>
@@ -1274,7 +1277,14 @@
       <div class="section-heading">
         <p class="eyebrow">Selected work</p>
         <h2 data-ko="대표 프로젝트" data-en="Featured projects">대표 프로젝트</h2>
-        <p data-ko="카드를 열면 담당 범위와 구현 과정, 검증 근거를 볼 수 있습니다." data-en="Open a project to see my role, implementation decisions and test evidence.">카드를 열면 담당 범위와 구현 과정, 검증 근거를 볼 수 있습니다.</p>
+        <p data-ko="직무 트랙을 고르면 관련 프로젝트와 문제 해결 기록이 우선 배치됩니다. 카드를 열면 담당 범위와 검증 근거를 볼 수 있습니다." data-en="Pick a role track to prioritize matching projects and notes. Open any card for scope, decisions and test evidence.">직무 트랙을 고르면 관련 프로젝트와 문제 해결 기록이 우선 배치됩니다. 카드를 열면 담당 범위와 검증 근거를 볼 수 있습니다.</p>
+      </div>
+      <div class="track-bar" id="track-bar" role="group" aria-label="직무 필터" data-aria-ko="직무 필터" data-aria-en="Role track filter">
+        <button type="button" class="track-btn active" data-track="all" aria-pressed="true" data-ko="전체" data-en="All">전체</button>
+        <button type="button" class="track-btn" data-track="bsp" aria-pressed="false">BSP &amp; Linux</button>
+        <button type="button" class="track-btn" data-track="driver" aria-pressed="false">Device Driver</button>
+        <button type="button" class="track-btn" data-track="firmware" aria-pressed="false">Firmware &amp; HIL</button>
+        <span class="track-note" id="track-note"></span>
       </div>
       <div class="project-grid project-grid--main" id="project-grid-main">
         <!-- JS가 생성 -->
@@ -1435,32 +1445,39 @@
           </div>
         </article>
 
-        <!-- Awards -->
+        <!-- Education & Awards -->
         <article >
-          <h3>🏆 Awards &amp; GPA</h3>
-          <div class="award-row"><span class="award-icon">🎓</span><span data-ko="학점 <strong>4.17/4.5</strong> — 성적장학금 7회 (50% 5회)" data-en="GPA <strong>4.17/4.5</strong> — 7 academic scholarships (5 at 50%)">학점 <strong>4.17/4.5</strong> — 성적장학금 7회 (50% 5회)</span></div>
+          <h3 data-ko="🎓 Education &amp; Awards" data-en="🎓 Education &amp; Awards">🎓 Education &amp; Awards</h3>
+          <div class="award-row"><span class="award-icon">🏫</span><span data-ko="<strong>한국공학대학교</strong> 전자공학부 임베디드시스템전공" data-en="<strong>Tech University of Korea</strong> — B.S. in Embedded Systems Engineering"><strong>한국공학대학교</strong> 전자공학부 임베디드시스템전공</span></div>
+          <div class="award-row"><span class="award-icon">🎓</span><span data-ko="학점 <strong>4.17/4.5</strong> (전공 4.07) — 성적장학금 7회" data-en="GPA <strong>4.17/4.5</strong> (Major 4.07) — 7 merit scholarships">학점 <strong>4.17/4.5</strong> (전공 4.07) — 성적장학금 7회</span></div>
           <div class="award-row"><span class="award-icon">🥈</span><span data-ko="2023 총장배 로봇프로그래밍 (AI-EYE) <strong>2등상</strong>" data-en="2023 President’s Cup Robot Programming (AI-EYE) — <strong>2nd Place</strong>">2023 총장배 로봇프로그래밍 (AI-EYE) <strong>2등상</strong></span></div>
           <div class="award-row"><span class="award-icon">🥉</span><span data-ko="2022 한국통신학회 추계학술대회 <strong>은상</strong>" data-en="2022 KICS Fall Conference — <strong>Silver Award</strong>">2022 한국통신학회 추계학술대회 <strong>은상</strong></span></div>
         </article>
 
-        <!-- Licenses & English -->
-        <article >
-          <h3>📜 Licenses</h3>
+        <!-- Licenses & English (KO mode) -->
+        <article class="ko-only">
+          <h3>📜 Licenses &amp; English</h3>
           <div class="skill-tags" style="margin-bottom:12px">
-            <span class="sk sk-violet" data-ko="정보처리기사" data-en="Engineer Information Processing">정보처리기사</span>
-            <span class="sk sk-violet" data-ko="임베디드기사" data-en="Engineer Embedded Systems">임베디드기사</span>
-            <span class="sk sk-violet" data-ko="컴퓨터시스템기사" data-en="Engineer Computer Systems">컴퓨터시스템기사</span>
-            <span class="sk" data-ko="컴퓨터활용능력 1급" data-en="Computer Skills Level 1">컴퓨터활용능력 1급</span>
-            <span class="sk" data-ko="운전면허 1종보통" data-en="Class 1 Driver's License">운전면허 1종보통</span>
+            <span class="sk sk-violet">임베디드기사</span>
+            <span class="sk sk-violet">정보처리기사</span>
+            <span class="sk sk-violet">컴퓨터시스템기사</span>
             <span class="sk">ADsP</span>
             <span class="sk">SQLD</span>
-            <span class="sk sk-orange" data-ko="태권도 4단" data-en="Taekwondo 4th Dan">태권도 4단</span>
           </div>
           <h3 style="margin-top:12px">🌐 English</h3>
           <div class="skill-tags">
-            <span class="sk sk-yellow">TOEIC 860</span>
             <span class="sk sk-yellow">OPIC IH</span>
+            <span class="sk sk-yellow">TOEIC 860</span>
           </div>
+        </article>
+
+        <!-- Global Readiness & Mobility (EN mode) -->
+        <article class="en-only">
+          <h3>🌍 Target Roles &amp; Mobility</h3>
+          <div class="award-row"><span class="award-icon">✈️</span><span><strong>Relocation Ready</strong> — Open to onsite / hybrid roles abroad (2+ years)</span></div>
+          <div class="award-row"><span class="award-icon">🎯</span><span><strong>1st:</strong> BSP Engineer · <strong>2nd:</strong> Linux Device Driver / MCU Firmware</span></div>
+          <div class="award-row"><span class="award-icon">💬</span><span><strong>English:</strong> Professional working proficiency (OPIC IH · technical specs &amp; reviews)</span></div>
+          <div class="award-row"><span class="award-icon">📜</span><span><strong>National Certifications:</strong> Engineer Embedded Systems · Engineer Information Processing</span></div>
         </article>
 
       </div>
@@ -1471,12 +1488,13 @@
       <div class="contact-wrap">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2 data-ko="김종민에게 연락하기" data-en="Contact Jongmin Kim">김종민에게 연락하기</h2>
-          <p data-ko="임베디드 Linux 드라이버, BSP, MCU 펌웨어와 하드웨어 연동 검증에 관심이 있습니다." data-en="I’m interested in embedded Linux drivers, BSPs, MCU firmware and hardware integration testing.">임베디드 Linux 드라이버, BSP, MCU 펌웨어와 하드웨어 연동 검증에 관심이 있습니다.</p>
+          <h2 data-ko="연락하기" data-en="Contact Jongmin Kim">김종민에게 연락하기</h2>
+          <p data-ko="임베디드 Linux BSP, 디바이스 드라이버, MCU 펌웨어 및 하드웨어 연동 검증 포지션에 관심이 있습니다." data-en="Open to Embedded Linux BSP, Device Driver and MCU Firmware roles — including international relocation (2+ years onsite/hybrid).">임베디드 Linux BSP, 디바이스 드라이버, MCU 펌웨어 및 하드웨어 연동 검증 포지션에 관심이 있습니다.</p>
         </div>
         <div class="contact-card">
-          <span>GitHub</span><strong><a href="https://github.com/jmGim">github.com/jmGim ↗</a></strong>
-          <span>Email</span><strong><a href="mailto:whdals5049@naver.com">whdals5049@naver.com</a></strong>
+          <span>GitHub</span><strong><a href="https://github.com/jmGim" target="_blank" rel="noreferrer">github.com/jmGim ↗</a></strong>
+          <span>LinkedIn</span><strong><a href="https://www.linkedin.com/in/%EC%A2%85%EB%AF%BC-%EA%B9%80-b59839378/" target="_blank" rel="noreferrer">linkedin.com/in/jongmin-kim ↗</a></strong>
+          <span>Email</span><strong class="contact-email-row"><a href="mailto:whdals5049@naver.com">whdals5049@naver.com</a><button type="button" class="contact-copy" id="email-copy-btn">복사</button></strong>
         </div>
       </div>
     </section>
@@ -1492,6 +1510,7 @@
       <div class="modal-handle"></div>
       <div class="modal-header">
         <span class="modal-title" id="modal-title"></span>
+        <button type="button" class="dialog-copy" id="modal-copy">🔗 <span>링크 복사</span></button>
         <button class="modal-close" id="modal-close" aria-label="닫기" data-aria-ko="닫기" data-aria-en="Close">✕</button>
       </div>
       <div class="modal-body" id="modal-body" tabindex="0"></div>
@@ -1510,6 +1529,12 @@
         "title": "영상 SoC 프레임 무결성 진단",
         "subtitle": "Embedded Linux · 영상 버퍼에서 PC까지",
         "image": "images/frame-path.svg",
+        "snapshot": {
+          "layer": "Linux 드라이버 → C HTTP API → PC 앱",
+          "scope": "읽기 경로 분석 · 오류 조건 검증",
+          "verif": "모의 응답 5종 주입 (길이·CRC·HTTP)",
+          "evidence": "CRC 누락 시 미확인 저장 갭 식별"
+        },
         "tags": [
           "Embedded Linux",
           "C",
@@ -1552,6 +1577,12 @@
         title: "Qt + Device Driver Mini Project — LED/KEY 제어 IoT 모니터링",
         subtitle: "/dev/ledkey 사용자 공간 연동 + Qt GUI · TCP · 차트 · SQLite · OpenCV",
         image: "images/11.Qt_LedKey_Device_Driver_img.webp",
+        snapshot: {
+          layer: "Linux 문자 장치 (/dev/ledkey) → Qt6 앱",
+          scope: "커널 모듈 적재·연동 + Qt UI/TCP/DB",
+          verif: "insmod/dmesg 교차 확인 · 코드 리뷰",
+          evidence: "Major 230/0 · QSocketNotifier · 리뷰 3건"
+        },
         brief: "Raspberry Pi LED/KEY 디바이스 파일을 Qt 이벤트 루프에 연결하고 TCP·센서 차트·SQLite·OpenCV로 확장",
         num: 11,
         tags: ["Qt", "C++", "Embedded Linux", "Device File", "QSocketNotifier", "TCP", "SQLite", "OpenCV"],
@@ -1654,6 +1685,12 @@ else strColor = "NONE";`
         title: "BMS OTA 통합 플랫폼",
         subtitle: "ASPICE 기반 SWRS 정의 및 오프라인 HIL 파이프라인 구축",
         image: "images/10. BMS_OTA_Integration_Management.webp",
+        snapshot: {
+          layer: "OTA Bootloader · CAN · RPi HIL · CI/CD",
+          scope: "ASPICE SWRS/TS · QA/HIL 자동화",
+          verif: "Ubuntu Static/Host + RPi HIL 파이프라인",
+          evidence: "요구사항 36건 · Fresh ACK·전원차단 분석"
+        },
         brief: "요구사항 36개를 테스트 기준으로 옮기고, 이전 CAN 응답을 새 릴레이 승인으로 오인하는 조건을 분석했습니다.",
         num: 9,
         tags: ["BMS", "EVSE", "CAN", "WiFi", "Gateway Server", "OTA", "Bootloader", "Embedded C", "No Cloud"],
@@ -1737,6 +1774,12 @@ else strColor = "NONE";`
         title: "STM32 기반 3축 짐벌 제어 시스템",
         subtitle: "RTOS 아키텍처 기반 실시간 자세 제어 및 Fail-Safe 설계",
         image: "images/1.STM32_3Axis_Gimbal_System_img.webp",
+        snapshot: {
+          layer: "STM32F411 · FreeRTOS 6-Task · I²C/EXTI",
+          scope: "RTOS 아키텍처 · Fail-Safe · 타이밍 분석",
+          verif: "RTOS 디버거 · UART 로그 · I²C 예산 계산",
+          evidence: "2.52ms/20ms(12.6%) · Stack Hook · 9-Clock 복구"
+        },
         brief: "6개 태스크로 제어를 분리하고, UART 출력 때문에 긴급 명령 입력이 밀리는 문제를 개선했습니다.",
         num: 1,
         tags: ["STM32F411", "FreeRTOS", "I2C", "EXTI", "Sensor Fusion", "PWM", "Fail-Safe"],
@@ -1920,6 +1963,12 @@ void gimbalExecuteCombinedControl(void) {
         title: "SDL2 Rhythm Game",
         subtitle: "푸리에 이론(주파수 분석)을 활용한 음정 판정 게임",
         image: "images/2.SDL2_Rhythm_game_img.webp",
+        snapshot: {
+          layer: "C 응용 · DSP(FFT) · SDL2 오디오/렌더",
+          scope: "FFT 음정 판정 · 실시간 렌더링 루프",
+          verif: "오디오 입력 주파수 스펙트럼 비교",
+          evidence: "노이즈 필터링 + 지연 최소화 루프 구현"
+        },
         brief: "FFT 음정 판정 리듬 게임 (C언어 + SDL2)",
         num: 2,
         period: "2026.03 ~ 2026.08",
@@ -1941,6 +1990,12 @@ void gimbalExecuteCombinedControl(void) {
         title: "Basys3 기반 스마트 공조 제어 시스템",
         subtitle: "DHT11 Fail-Safe FSM 및 117-byte UART 파이프라인 소스 검증",
         image: "images/3.Verilog_Air_Conditioner_img.webp",
+        snapshot: {
+          layer: "FPGA RTL (Verilog) · DHT11 1-Wire · UART",
+          scope: "7-State FSM · CDC · UART 117B 직렬화",
+          verif: "오실로스코프 파형 · 40-bit 원시 로그 · Git Diff",
+          evidence: "inout 1'bz 수정 · 5 Timeout · 8N1 9600bps"
+        },
         brief: "센서 상태 7개와 타임아웃 경로 5개를 검토하고, UART 메시지 117바이트가 전달되는 과정을 추적했습니다.",
         num: 3,
         tags: ["Verilog HDL", "FPGA (Basys3)", "DHT11", "UART", "CDC", "FSM", "Fail-Safe"],
@@ -2066,6 +2121,12 @@ void gimbalExecuteCombinedControl(void) {
         title: "IoT Air Drum",
         subtitle: "MPU6050 제스처 매핑 및 AWS 클라우드 연동",
         image: "images/4.IoT_Air_Drum_img.webp",
+        snapshot: {
+          layer: "Arduino · MPU6050(I²C) · AWS IoT(MQTT)",
+          scope: "제스처 임계값 로직 · MQTT 전송 연동",
+          verif: "축별 각속도 임계값 튜닝 · 지연 관측",
+          evidence: "버퍼 튜닝 기반 타격 판정 및 오동작 완화"
+        },
         brief: "MPU6050 제스처 인식 AWS 에어드럼",
         num: 4,
         period: "2021.11 ~ 2021.12",
@@ -2087,6 +2148,12 @@ void gimbalExecuteCombinedControl(void) {
         title: "Smart IoT 자판기",
         subtitle: "단말기-서버-창고 간 실시간 재고 관리 대시보드",
         image: "images/5.Smart_IoT_Vending_Machine_img.webp",
+        snapshot: {
+          layer: "Arduino · RPi C 소켓 서버 · STM32 · DB",
+          scope: "멀티 노드 TCP 프로토콜 · 자동 보충 제어",
+          verif: "판매/입고/자동 보충 End-to-End 연동 확인",
+          evidence: "스텝모터 1회전=1개 보충 + MariaDB 동기화"
+        },
         brief: "IoT 자판기 실시간 재고 관리 대시보드",
         num: 5,
         tags: ["STM32", "Raspberry Pi", "MariaDB", "PHP", "Step Motor", "TCP/IP"],
@@ -2108,6 +2175,12 @@ void gimbalExecuteCombinedControl(void) {
         title: "매장관리 시스템 (Edge Cloud)",
         subtitle: "Node-RED 기반 Edge-Cloud IoT 게이트웨이 연동",
         image: "images/6.IoT_Store_Management_img.webp",
+        snapshot: {
+          layer: "Arduino 노드 · Edge Gateway · Node-RED",
+          scope: "센서/액추에이터 노드 · 클라우드 파이프라인",
+          verif: "네트워크 단절·동시 구동 충돌 시나리오 검토",
+          evidence: "서보·부저 타이머 충돌 회피 및 실시간 대시보드"
+        },
         brief: "Edge-Cloud IoT 게이트웨이 매장관리",
         num: 6,
         tags: ["Node-RED", "IBM Gateway", "Arduino", "Dashboard", "IoT Edge"],
@@ -2128,6 +2201,12 @@ void gimbalExecuteCombinedControl(void) {
         title: "데이터 기반 자율주차 시스템",
         subtitle: "다항식 피팅(Curve Fitting)을 이용한 모터 제어 오차 검증",
         image: "images/7.Automatic_Parking_img.webp",
+        snapshot: {
+          layer: "MCU 제어 · OpenCV 비전 · 초음파 센서",
+          scope: "모터 제어 · 주차 공간 인식 · 오차 보정",
+          verif: "수십 회 주행 실측 데이터 · 다항식 회귀",
+          evidence: "KICS 학술대회 은상 · DBpia 논문 게재"
+        },
         brief: "데이터 기반 모터 제어 오차 보정 자율주차",
         num: 7,
         tags: ["RC Car", "Data Verification", "Polynomial Fitting", "Motor Control"],
@@ -2142,7 +2221,7 @@ void gimbalExecuteCombinedControl(void) {
           "[강점] QA 테스트 경험 부재를 '데이터 기반 수식 도출 및 자체 검증' 능력으로 극복",
           "[해결] 배터리 전압 강하에 따른 모터 속도 저하 문제를 수식 가중치로 보완"
         ],
-        links: [["GitHub", "로컬 프로젝트 (Repository 비공개)"]]
+        links: [["DBpia 논문", "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11197374"]]
       },
       cctv: {
         title: "스마트 CCTV 모니터링",
@@ -2168,6 +2247,12 @@ void gimbalExecuteCombinedControl(void) {
         title: "YOLOv8 기반 무인결제 시스템",
         subtitle: "TensorRT FP16 최적화로 Jetson Nano E2E FPS 24.9% 개선",
         image: "images/8.YOLOv8_Unmanned_Payment_img.webp",
+        snapshot: {
+          layer: "Jetson Nano · TensorRT FP16 · MQTT/Grafana",
+          scope: "데이터셋·상태 머신·TensorRT 벤치마크",
+          verif: "동일 영상 300 Frame · Warm-up 분리 실측",
+          evidence: "FPS +24.9% · E2E -19.9% · p95 -18.6%"
+        },
         brief: "Jetson Nano 상품 추적·장바구니 MQTT 이벤트",
         num: 8,
         tags: ["YOLOv8", "TensorRT FP16", "Jetson Nano", "MQTT", "OpenCV", "ByteTrack"],
@@ -2190,6 +2275,12 @@ void gimbalExecuteCombinedControl(void) {
         title: "AVR 하이브리드 UART GPS 수신기",
         subtitle: "라이브러리 탈피 NMEA 커스텀 파서 및 메모리 최적화",
         image: "images/9.GPS_img.png",
+        snapshot: {
+          layer: "ATmega328P Bare-metal · Bit-banging UART",
+          scope: "레지스터 직접 제어 · NMEA 상태 머신 파서",
+          verif: "PlatformIO RAM/Flash 실측 · Google Maps 대조",
+          evidence: "RAM -53.8% (304B) · Flash -59.9% (5.3KB)"
+        },
         brief: "ATmega328P Baremetal GPS / NMEA 파서 / 메모리 최적화",
         num: 9,
         tags: ["ATmega328P", "AVR-GCC", "NMEA", "Bit-banging", "GY-NEO6MV2", "PlatformIO"],
@@ -2247,6 +2338,12 @@ void gimbalExecuteCombinedControl(void) {
         title: "AWS Slack Notification 시스템",
         subtitle: "EventBridge → SNS → Lambda 실시간 보안 이벤트 알림 + IaC 자동화",
         image: "images/10. BMS_OTA_Integration_Management.webp",
+        snapshot: {
+          layer: "AWS CloudTrail/EventBridge/SNS/Lambda · Terraform",
+          scope: "서버리스 파이프라인 · Terraform IaC · GitLab CI",
+          verif: "dev/prod 격리 배포 · 실시간 이벤트 알림 검증",
+          evidence: "SNS 공통화로 비용 ~12% 절감 · 4단계 CI/CD"
+        },
         brief: "AWS CloudTrail 이벤트 → Slack 실시간 알림 / Terraform IaC / GitLab CI/CD",
         num: 10,
         tags: ["AWS", "Lambda", "EventBridge", "SNS", "Terraform", "GitLab CI/CD", "Node.js"],
@@ -2345,16 +2442,77 @@ exports.handler = async (event) => {
       }
     };
 
-    /* ===== Main / Sub 프로젝트 분리 ===== */
-    const mainProjects = ['video', 'bmsota', 'gimbal', 'verilog'];
-    const subProjects = ['qtledkey', 'yolo', 'parking', 'vending', 'airdrum', 'store', 'rhythm', 'gps', 'awsslack'];
+    /* ===== Role Track 프리셋 & 프로젝트 정렬 ===== */
+    const allProjectKeys = ['video', 'bmsota', 'gimbal', 'verilog', 'qtledkey', 'yolo', 'parking', 'vending', 'airdrum', 'store', 'rhythm', 'gps', 'awsslack'];
     // 'cctv' — 비공개 처리
-    const projectOrder = [...mainProjects, ...subProjects];
+    const TRACK_ORDER = {
+      all:      ['video', 'bmsota', 'gimbal', 'verilog'],
+      bsp:      ['video', 'qtledkey', 'bmsota', 'gimbal'],
+      driver:   ['video', 'qtledkey', 'gimbal', 'verilog'],
+      firmware: ['bmsota', 'gimbal', 'verilog', 'gps']
+    };
+    const TRACK_META = {
+      all: {
+        eyebrow: 'C / C++ · Embedded Linux · FreeRTOS',
+        lead_ko: '영상 SoC에서 PC까지 프레임이 전달되는 경로를 추적합니다. Linux 드라이버와 API에서 복사 길이를 확인하고, 테스트 앱에서 수신 오류를 재현합니다.',
+        lead_en: 'I trace video frames from the SoC to a PC, check byte counts at the Linux driver and API boundary, and reproduce transfer errors in the test client.',
+        note_ko: 'URL 프리셋: ?track=bsp · ?track=driver · ?track=firmware',
+        note_en: 'Shareable presets: ?track=bsp · ?track=driver · ?track=firmware',
+        cases: [
+          { tag: 'LINUX / VIDEO', href: 'posts/frame-integrity.html', ko: '파일이 저장되면 프레임도 정상일까?', en: 'Does a saved file prove the frame is intact?' },
+          { tag: 'CAN / HIL', href: 'posts/bms-fresh-ack-relay-troubleshooting.html', ko: '이전 응답을 새 ACK로 오인한 이유', en: 'When a stale CAN message looks like a new ACK' },
+          { tag: 'STM32 / RTOS', href: 'posts/i2c-mutex-troubleshooting.html', ko: '두 센서가 I²C 버스를 공유할 때', en: 'Sharing one I²C bus between two sensors' }
+        ]
+      },
+      bsp: {
+        eyebrow: 'Embedded Linux BSP · Kernel Driver · Bootloader / Flash · HIL',
+        lead_ko: 'Linux 문자 장치·크로스 컴파일·Flash 파티셔닝과 HIL 검증까지, 보드와 OS 경계의 데이터 경로를 증거 기반으로 추적합니다.',
+        lead_en: 'From Linux character drivers and cross-compiled kernel modules to Flash partitioning and HIL verification, I trace board-to-OS boundaries with reproducible evidence.',
+        note_ko: 'BSP & Linux 포커스 — 드라이버 · 커널 모듈 · OTA/Flash · RTOS 우선 정렬',
+        note_en: 'BSP & Linux focus — Drivers · Kernel module · OTA/Flash · RTOS prioritized',
+        cases: [
+          { tag: 'LINUX / VIDEO', href: 'posts/frame-integrity.html', ko: '파일이 저장되면 프레임도 정상일까?', en: 'Does a saved file prove the frame is intact?' },
+          { tag: 'LINUX / CHARDEV', href: 'posts/qt-ledkey-device-file-event-loop.html', ko: '/dev/ledkey를 Qt 이벤트 루프에 연결하기', en: 'Connecting /dev/ledkey to the Qt event loop' },
+          { tag: 'FLASH / OTA', href: 'posts/evse-flash-overlap-troubleshooting.html', ko: 'EVSE Flash 파티션 경계 침범 분석', en: 'Tracing EVSE Flash partition overlap' }
+        ]
+      },
+      driver: {
+        eyebrow: 'Linux Device Driver · STM32 HAL / Register · I²C / UART / CAN',
+        lead_ko: 'open/read/ioctl 문자 장치 인터페이스부터 I²C 버스 경합·9-Clock 복구·DHT11 1-Wire 타이밍까지 하드웨어 경계를 디버깅합니다.',
+        lead_en: 'Debugging hardware boundaries from Linux character-device contracts (open/read/ioctl) to I²C bus contention, 9-clock recovery and 1-Wire timing.',
+        note_ko: 'Device Driver 포커스 — Linux 드라이버 · I²C/EXTI · 1-Wire/UART 우선 정렬',
+        note_en: 'Device Driver focus — Linux drivers · I²C/EXTI · 1-Wire/UART prioritized',
+        cases: [
+          { tag: 'LINUX / CHARDEV', href: 'posts/qt-ledkey-device-file-event-loop.html', ko: '/dev/ledkey를 Qt 이벤트 루프에 연결하기', en: 'Connecting /dev/ledkey to the Qt event loop' },
+          { tag: 'LINUX / VIDEO', href: 'posts/frame-integrity.html', ko: '파일이 저장되면 프레임도 정상일까?', en: 'Does a saved file prove the frame is intact?' },
+          { tag: 'STM32 / I²C', href: 'posts/i2c-mutex-troubleshooting.html', ko: '두 센서가 I²C 버스를 공유할 때', en: 'Sharing one I²C bus between two sensors' }
+        ]
+      },
+      firmware: {
+        eyebrow: 'STM32 · FreeRTOS · Bare-metal C · OTA / CAN HIL · Verilog',
+        lead_ko: 'RTOS 태스크 시간 예산, OTA 전원 차단 경계, CAN/HIL 오라클 검증과 Bare-metal 메모리 최적화로 실시간 제어 신뢰성을 확보합니다.',
+        lead_en: 'Building reliable real-time firmware through RTOS timing budgets, power-loss-safe OTA design, CAN/HIL oracle checks and bare-metal memory optimization.',
+        note_ko: 'Firmware & HIL 포커스 — BMS OTA · FreeRTOS · Verilog · Bare-metal 우선 정렬',
+        note_en: 'Firmware & HIL focus — BMS OTA · FreeRTOS · Verilog · Bare-metal prioritized',
+        cases: [
+          { tag: 'CAN / HIL', href: 'posts/bms-fresh-ack-relay-troubleshooting.html', ko: '이전 응답을 새 ACK로 오인한 이유', en: 'When a stale CAN message looks like a new ACK' },
+          { tag: 'OTA / POWER', href: 'posts/ota-power-loss-gap-troubleshooting.html', ko: 'OTA 전원 차단 시 부팅 불가 구간 막기', en: 'Closing the OTA power-loss brick window' },
+          { tag: 'RTOS / BUDGET', href: 'posts/stm32-gimbal-resource-analysis.html', ko: '20ms 제어 주기의 I²C 12.6% 병목 분석', en: '12.6% I²C bottleneck inside a 20ms loop' }
+        ]
+      }
+    };
 
-    /* ==============================================
-       프로젝트 경험 숫자 자동 카운트
-    =============================================== */
-    document.getElementById('project-count').textContent = '(' + subProjects.length + ')';
+    function readTrackFromUrl() {
+      const t = new URLSearchParams(location.search).get('track');
+      return TRACK_ORDER[t] ? t : 'all';
+    }
+    let activeTrack = readTrackFromUrl();
+    let mainProjects = TRACK_ORDER[activeTrack];
+    let subProjects = allProjectKeys.filter(k => !mainProjects.includes(k));
+    let projectOrder = [...mainProjects, ...subProjects];
+
+    const mainGrid = document.getElementById('project-grid-main');
+    const subGrid = document.getElementById('project-grid-sub');
 
     /* ==============================================
        PROJECT CARD GRID 생성 (Main / Sub 분리)
@@ -2377,16 +2535,43 @@ exports.handler = async (event) => {
           <div class="project-card-tags">${p.tags.slice(0, isMain ? 6 : 4).map(t => `<span class="tag-mini">${t}</span>`).join('')}</div>
         </div>
       `;
-      card.addEventListener('click', () => openModal(key));
-      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(key); } });
+      card.addEventListener('click', () => openModal(key, true));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(key, true); } });
       return card;
     }
 
-    const mainGrid = document.getElementById('project-grid-main');
-    mainProjects.forEach((key, idx) => mainGrid.appendChild(createCard(key, idx, true)));
+    function renderTrackHeroAndNotes() {
+      const lang = Site.getLanguage();
+      const meta = TRACK_META[activeTrack] || TRACK_META.all;
+      document.getElementById('hero-eyebrow').textContent = meta.eyebrow;
+      const leadEl = document.getElementById('hero-lead');
+      leadEl.setAttribute('data-ko', meta.lead_ko);
+      leadEl.setAttribute('data-en', meta.lead_en);
+      leadEl.textContent = lang === 'en' ? meta.lead_en : meta.lead_ko;
+      document.getElementById('track-note').textContent = lang === 'en' ? meta.note_en : meta.note_ko;
+      document.querySelectorAll('#track-bar .track-btn').forEach(btn => {
+        const on = btn.dataset.track === activeTrack;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      const casesEl = document.getElementById('hero-cases');
+      casesEl.innerHTML = `<p class="eyebrow" data-ko="문제 해결 기록" data-en="Engineering notes">${lang === 'en' ? 'Engineering notes' : '문제 해결 기록'}</p>` +
+        meta.cases.map(c => `<a href="${c.href}"><span>${c.tag}</span><strong data-ko="${c.ko}" data-en="${c.en}">${lang === 'en' ? c.en : c.ko}</strong><b aria-hidden="true">↗</b></a>`).join('');
+      Site.updateLanguageLinks();
+    }
 
-    const subGrid = document.getElementById('project-grid-sub');
-    subProjects.forEach((key, idx) => subGrid.appendChild(createCard(key, mainProjects.length + idx, false)));
+    function renderProjectGrids() {
+      mainProjects = TRACK_ORDER[activeTrack] || TRACK_ORDER.all;
+      subProjects = allProjectKeys.filter(k => !mainProjects.includes(k));
+      projectOrder = [...mainProjects, ...subProjects];
+      document.getElementById('project-count').textContent = '(' + subProjects.length + ')';
+      mainGrid.innerHTML = '';
+      subGrid.innerHTML = '';
+      mainProjects.forEach((key, idx) => mainGrid.appendChild(createCard(key, idx, true)));
+      subProjects.forEach((key, idx) => subGrid.appendChild(createCard(key, mainProjects.length + idx, false)));
+    }
+
+    renderProjectGrids();
 
     /* ==============================================
        TROUBLESHOOT BADGE FORMATTER
@@ -2514,6 +2699,16 @@ exports.handler = async (event) => {
           <div class="modal-image"><img width="${imageWidth || ''}" height="${imageHeight || ''}" src="${p.image}" alt="${p.title}"></div>
         </div>`;
 
+      /* 10초 요약 스트립 (Snapshot) */
+      if (p.snapshot) {
+        html += `<div class="modal-snapshot">
+          <div class="snap-card"><div class="snap-label">${ui().snapLayer}</div><div class="snap-val">${p.snapshot.layer}</div></div>
+          <div class="snap-card"><div class="snap-label">${ui().snapScope}</div><div class="snap-val">${p.snapshot.scope}</div></div>
+          <div class="snap-card"><div class="snap-label">${ui().snapVerif}</div><div class="snap-val">${p.snapshot.verif}</div></div>
+          <div class="snap-card"><div class="snap-label">${ui().snapEvidence}</div><div class="snap-val">${p.snapshot.evidence}</div></div>
+        </div>`;
+      }
+
       /* 메타 정보 카드 (기간, H/W 등) */
       if (p.period || p.hw || p.target) {
         html += `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:20px 0 8px">`;
@@ -2612,23 +2807,129 @@ exports.handler = async (event) => {
         </table></div>`;
     }
 
+    const copyLinkBtn = document.getElementById('modal-copy');
+    let copyLinkTimer = 0;
+
+    function buildIndexUrl(overrides = {}) {
+      const nextTrack = overrides.track !== undefined ? overrides.track : activeTrack;
+      const nextProject = overrides.project !== undefined ? overrides.project : currentModalKey;
+      const url = new URL(location.href);
+      url.searchParams.delete('track');
+      url.searchParams.delete('project');
+      url.searchParams.delete('lang');
+      if (overrides.includeLang) url.searchParams.set('lang', Site.getLanguage());
+      if (nextTrack && nextTrack !== 'all') url.searchParams.set('track', nextTrack);
+      if (nextProject) url.searchParams.set('project', nextProject);
+      return url;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      return Promise.resolve();
+    }
+
+    function refreshCopyButton() {
+      copyLinkBtn.classList.remove('copied');
+      copyLinkBtn.innerHTML = `🔗 <span>${ui().copyLink}</span>`;
+      copyLinkBtn.setAttribute('aria-label', ui().copyLink);
+    }
+
+    copyLinkBtn.addEventListener('click', () => {
+      const shareUrl = buildIndexUrl({ includeLang: true }).href;
+      copyTextToClipboard(shareUrl).then(() => {
+        clearTimeout(copyLinkTimer);
+        copyLinkBtn.classList.add('copied');
+        copyLinkBtn.innerHTML = `<span>${ui().copiedLink}</span>`;
+        copyLinkTimer = setTimeout(refreshCopyButton, 1800);
+      });
+    });
+
+    const emailCopyBtn = document.getElementById('email-copy-btn');
+    let emailCopyTimer = 0;
+    function refreshEmailCopyButton() {
+      emailCopyBtn.classList.remove('copied');
+      emailCopyBtn.textContent = ui().copyEmail;
+    }
+    emailCopyBtn.addEventListener('click', () => {
+      copyTextToClipboard('whdals5049@naver.com').then(() => {
+        clearTimeout(emailCopyTimer);
+        emailCopyBtn.classList.add('copied');
+        emailCopyBtn.textContent = ui().copiedEmail;
+        emailCopyTimer = setTimeout(refreshEmailCopyButton, 1800);
+      });
+    });
+
     let currentModalKey = null;
-    function openModal(key) {
+    function openModal(key, pushHistory = false) {
+      if (key !== 'all' && !projects[key]) return;
       currentModalKey = key;
       modalTitle.textContent = key === 'all' ? ui().matrixTitle : localizeProject(key).title;
       modalBody.innerHTML = key === 'all' ? renderMatrix() : renderProject(localizeProject(key));
       modalBody.scrollTop = 0;   // 이전 프로젝트의 스크롤 위치가 남지 않게
+      refreshCopyButton();
+      if (pushHistory) {
+        try { history.pushState({ openedModal: true }, '', buildIndexUrl({ project: key })); } catch (err) {}
+      }
       Site.openDialog(overlay);
     }
     function closeModal() {
+      if (!currentModalKey) return;
+      if (history.state && history.state.openedModal) { history.back(); return; }
       currentModalKey = null;
+      try { history.replaceState(null, '', buildIndexUrl({ project: null })); } catch (err) {}
       Site.closeDialog(overlay);
     }
+
+    function setTrack(track, pushHistory = true) {
+      const next = TRACK_ORDER[track] ? track : 'all';
+      if (next === activeTrack) return;
+      activeTrack = next;
+      renderTrackHeroAndNotes();
+      renderProjectGrids();
+      if (pushHistory) {
+        try { history.pushState(null, '', buildIndexUrl({ track: activeTrack })); } catch (err) {}
+      }
+    }
+
+    document.getElementById('track-bar').addEventListener('click', e => {
+      const btn = e.target.closest('.track-btn');
+      if (btn) setTrack(btn.dataset.track, true);
+    });
+
+    window.addEventListener('popstate', () => {
+      const params = new URLSearchParams(location.search);
+      const urlTrack = TRACK_ORDER[params.get('track')] ? params.get('track') : 'all';
+      if (urlTrack !== activeTrack) {
+        activeTrack = urlTrack;
+        renderTrackHeroAndNotes();
+        renderProjectGrids();
+      }
+      const urlProject = params.get('project');
+      if (urlProject && (urlProject === 'all' || projects[urlProject])) {
+        openModal(urlProject, false);
+      } else if (currentModalKey) {
+        currentModalKey = null;
+        Site.closeDialog(overlay);
+      }
+    });
 
     closeBtn.addEventListener('click', closeModal);
     overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-    document.getElementById('matrix-btn').addEventListener('click', () => openModal('all'));
+    document.getElementById('matrix-btn').addEventListener('click', () => openModal('all', true));
 
     /* ==============================================
        SIDEBAR TOC — Active Section Highlight
@@ -2719,9 +3020,12 @@ exports.handler = async (event) => {
         el.innerHTML = el.getAttribute(`data-${lang}`);
       });
 
-      // Re-render project cards and (if open) the modal in the current language
+      // Re-render track copy, project cards and (if open) the modal in the current language
+      renderTrackHeroAndNotes();
       refreshCards();
       refreshSkToggles();
+      refreshCopyButton();
+      refreshEmailCopyButton();
       if (currentModalKey && overlay.classList.contains('active')) {
         modalTitle.textContent = currentModalKey === 'all' ? ui().matrixTitle : localizeProject(currentModalKey).title;
         modalBody.innerHTML = currentModalKey === 'all' ? renderMatrix() : renderProject(localizeProject(currentModalKey));
@@ -2729,6 +3033,14 @@ exports.handler = async (event) => {
     }
 
     applyLanguage();
+
+    // URL에 ?project=<key>가 있으면 초기 로드 시 바로 해당 모달 열기
+    (function openInitialProjectFromUrl() {
+      const initialProject = new URLSearchParams(location.search).get('project');
+      if (initialProject && (initialProject === 'all' || projects[initialProject])) {
+        openModal(initialProject, false);
+      }
+    })();
 
     function toggleLanguage() {
       Site.setLanguage(Site.getLanguage() === 'ko' ? 'en' : 'ko');
