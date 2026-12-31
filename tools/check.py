@@ -48,10 +48,21 @@ def check_project_parity() -> set[str]:
     if ko_snaps != len(ko_keys) or en_snaps != len(en_keys):
         errors.append(f"[SNAPSHOT COUNT] ko_snaps={ko_snaps}/{len(ko_keys)}, en_snaps={en_snaps}/{len(en_keys)}")
 
-    # Check JS post links in index.html
-    for link in sorted(set(re.findall(r"'(posts/[^']+)'", idx))):
+    ko_dec = len(re.findall(r'"?decisions"?\s*:\s*\[', idx))
+    en_dec = len(re.findall(r'"?decisions"?\s*:\s*\[', pen))
+    if ko_dec != en_dec:
+        errors.append(f"[DECISIONS PARITY] index.html={ko_dec}, projects-en.js={en_dec}")
+
+    # Check profile-config.js post links and project keys
+    cfg = read_text(ROOT / "profile-config.js")
+    for link in sorted(set(re.findall(r"'(posts/[^']+)'", idx + "\n" + cfg))):
         if not (ROOT / link).exists():
-            errors.append(f"[MISSING JS POST] index.html: {link}")
+            errors.append(f"[MISSING JS POST] {link}")
+
+    for arr in re.findall(r"order:\s*\[([^\]]+)\]", cfg):
+        for k in re.findall(r"'([a-z0-9]+)'", arr):
+            if k not in ko_keys:
+                errors.append(f"[PROFILE CONFIG] unknown project key '{k}'")
 
     # Check getElementById targets in index.html
     for dom_id in sorted(set(re.findall(r"getElementById\('([^']+)'\)", idx))):
@@ -89,6 +100,7 @@ def check_forbidden_and_style() -> None:
     scan_files = [
         ROOT / "index.html",
         ROOT / "blog.html",
+        ROOT / "profile-config.js",
         ROOT / "projects-en.js",
         ROOT / "i18n-projects.js",
         ROOT / "site-common.js",

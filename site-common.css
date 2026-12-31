@@ -260,3 +260,37 @@ html[lang="ko"] .en-only { display: none !important; }
   .stack-grid { grid-template-columns: minmax(0, 1fr); }
   .stack-map-box { padding: 14px; }
 }
+
+/* 모달 내 핵심 해결 방법 및 선택 이유 (Engineering Decisions) */
+.decision-list { display: grid; gap: 10px; margin: 14px 0 6px; }
+.decision-card {
+  padding: 14px 16px; border-radius: 13px;
+  background: var(--bg); border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+}
+.decision-row {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px;
+  font-size: 13px; line-height: 1.58; margin-bottom: 5px;
+}
+.decision-row:last-child { margin-bottom: 0; }
+.decision-key {
+  font-size: 11px; font-weight: 800; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em; padding-top: 2px;
+}
+.decision-row--why .decision-key { color: var(--cyan); }
+.decision-row--verif .decision-key { color: var(--green); }
+.decision-val { color: var(--text-s); }
+.decision-row--why .decision-val { color: var(--text); font-weight: 600; }
+
+/* URL ?industry=... 프리셋 활성 시 안내 배지 */
+.industry-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(14, 165, 233, .12); color: var(--cyan);
+  font-size: 11.5px; font-weight: 700;
+}
+.industry-pill a { color: inherit; text-decoration: underline; margin-left: 4px; }
+
+@media (max-width: 540px) {
+  .decision-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

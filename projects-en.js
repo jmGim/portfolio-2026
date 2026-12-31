@@ -28,6 +28,13 @@ window.projectsEn = {
       "User-space API — checks buffer metadata against the request and verifies the number of bytes read.",
       "PC test client — checks the declared length and any supplied CRC32, then saves the frame and metadata."
     ],
+    "decisions": [
+      {
+        "challenge": "Unclear failure boundary across driver, HTTP API and PC client, plus confusion between saved files and integrity-verified frames.",
+        "why": "Isolated the client first by injecting 5 simulated responses (removing board/network variance), cleanly exposing a silent-save gap where an omitted CRC header still exited 0.",
+        "verif": "Verified 5 cases (valid, 21/24B truncated, wrong CRC, HTTP 400, missing CRC); explicitly separated board DMA latency & frame coherence for hardware testing."
+      }
+    ],
     "verification": [
       "A valid response produced a frame file and metadata.",
       "Truncated data, a CRC mismatch and an HTTP error each prevented a save.",
@@ -67,6 +74,13 @@ window.projectsEn = {
       "Mouse checkbox → TCP LED command → server response → dial → LED write (server-routed path)",
       "SocketClient → Tab2 parser → Tab3 (LAMP/GAS) · Tab4 chart · Tab5 SQLite",
       "WebCamThread (OpenCV) → COLOR / INTRUDER / GAS messages → SocketClient"
+    ],
+    decisions: [
+      {
+        challenge: "Blocking read() on /dev/ledkey stalls the GUI loop, while integrating TCP, SQLite and OpenCV adds framing and thread-safety risks.",
+        why: "Wired fd readability directly into Qt's main event loop via QSocketNotifier instead of spawning a polling thread — keeping UI responsiveness without extra lock overhead, and cross-checked ledkey_dev.ko via insmod/dmesg.",
+        verif: "Confirmed Major 230/0 module load & dmesg logs, and authored 3 post-implementation code-review notes (TCP framing, prepared queries, OpenCV signals)."
+      }
     ],
     detailSections: [
       {
@@ -143,6 +157,13 @@ window.projectsEn = {
     ],
     roleNote: "Scope: test design and HIL infrastructure. EVSE runner setup and end-to-end OTA ECU operation and state checks remain unverified.",
     architecture: ["Local Gateway Server", "Raspberry Pi HIL Runner", "STM32F446 BMS Controller", "STM32F429 EVSE Controller", "CAN Transceiver", "OTA Bootloader"],
+    decisions: [
+      {
+        challenge: "ABI conflict on Raspberry Pi (aarch64 kernel + armhf userspace) and False-PASS verdicts when a stale CAN charge_permit=1 frame was read as a new ACK.",
+        why: "Split CI into Ubuntu (static/host) and RPi HIL (linux/arm/v7 + udev ST-Link rules) so hardware-independent faults fail fast, and replaced single-frame checks with independent SWRS/ICD oracles, CAN sequence/freshness and GPIO ODR cross-checks.",
+        verif: "36-requirement traceability matrix & Flash boundary CI gate applied; unverified ECU OTA states explicitly separated as gaps."
+      }
+    ],
     detailSections: [
       {
         heading: "📋 Software Requirements (SWRS) and Test Specification",
@@ -235,6 +256,13 @@ window.projectsEn = {
       "Application — FreeRTOS 6-Task scheduling, CLI diagnostics, Fail-Safe state management",
       "Actuation — SG90 ×3, float PWM interpolation, 10°~170° software limit"
     ],
+    decisions: [
+      {
+        challenge: "Shared I2C1 contention (HAL_BUSY), CLI starvation under 50Hz blocking printf, and risk of CubeMX regeneration overwriting user code or creating circular includes.",
+        why: "Used EXTI Semaphore + I2C1 Mutex + 9-clock manual recovery instead of polling; combined priority ordering (32/29/27) with a ≥100ms text clamp and binary telemetry split (mon on) since raising priority alone could not clear blocking printf; isolated app code via CubeMX __weak overrides and callback dependency inversion (cliSetCtrlHandler).",
+        verif: "Quantified 2.52ms/20ms (12.6%) I2C budget, captured stack exhaustion via vApplicationStackOverflowHook (myTaskMag 0B), verified Qt_Gimbal binary viewer (measured rise-time & 30-min soak flagged as next checks)."
+      }
+    ],
     detailSections: [
       {
         heading: "🏗️ 2.0 Layered Architecture and 6-Task Separation of Responsibility",
@@ -243,7 +271,7 @@ window.projectsEn = {
           "<strong>Driver</strong> — encapsulates I2C/UART/PWM/EXTI and sensor register access",
           "<strong>Service</strong> — raw sensor correction, complementary filter, tilt compensation and relative angle calculation",
           "<strong>Application</strong> — responsible for task periods, CLI commands, control modes and Fail-Safe transitions",
-          "<strong>Real-time path</strong> — the ISR does no computation and only releases a Semaphore, avoiding long ISRs and priority inversion"
+          "<strong>Real-time path</strong> — the ISR does no computation and only releases a Semaphore, minimizing ISR latency"
         ]
       },
       {
@@ -314,7 +342,8 @@ window.projectsEn = {
     links: [
       "Tech Blog Details",
       "Resource Analysis",
-      "GitHub"
+      "GitHub · Firmware",
+      "GitHub · Qt Monitor"
     ]
   },
 
@@ -373,6 +402,13 @@ window.projectsEn = {
       "117-byte Formatter — Time/Alarm/Target/Temperature/Humidity/Fan ASCII frame",
       "FND — 4-mode MUX, 1ms digit scan, 4-digit full refresh at 250Hz",
       "Integration Boundary — Motor/Rotary/RTC are currently unconnected to the top hierarchy or preset"
+    ],
+    decisions: [
+      {
+        challenge: "1-bit shift errors (humidity >100%) from jumper RC delay & async input, sensor no-response from inout 1'b0 contention, and 16-bit/16x UART TX framing bug.",
+        why: "Fixed timing at the RTL boundary with a 2-stage synchronizer, single-counter FSM, open-drain High-Z (1'bz) and 5 timeout exits instead of software filtering; separated TX 100MHz/9600 divider from RX /16 oversampling.",
+        verif: "Verified on oscilloscope & 40-bit raw logs, reduced framing bits 18→10 (−44.4%); missing Vivado timing report stated explicitly."
+      }
     ],
     detailSections: [
       {
@@ -523,6 +559,13 @@ window.projectsEn = {
       "PHP Web Dashboard",
       "STM32F411RE Stock Manager (BT)"
     ],
+    decisions: [
+      {
+        challenge: "Heterogeneous transport collisions and DB drift across two WiFi Arduino terminals and a Bluetooth STM32F411RE stock manager.",
+        why: "Separated the Raspberry Pi POSIX C TCP server (iot_server.c) and Bluetooth bridge (iot_client_bluetooth.c) behind MariaDB transactions to centralize stock authority, and structured STM32 firmware with CMake (gcc-arm-none-eabi).",
+        verif: "End-to-end sale (−1), restock (+1), 1 stepper rev = 1 item sync and PHP dashboard verified across 3 GitHub repositories."
+      }
+    ],
     troubleshooting: [
       "[개선] Defined a protocol to prevent communication collisions when AI and sensor events occur simultaneously",
       "[최적화] Transaction management to reduce database query load in multi-device communication"
@@ -605,11 +648,19 @@ window.projectsEn = {
       "YOLOv8s FP16 TensorRT conversion — same video, 30-frame warm-up, 300-frame measurement, CSV/JSON/tegrastats benchmark",
       "Integrated Raspberry Pi Edge Gateway (Mosquitto · Python/Java Micronaut · MySQL · Grafana · systemd/Docker) with duplicate eventId guard"
     ],
+    roleNote: "Owned Jetson Nano YOLOv8, TensorRT FP16, ByteTrack cart FSM, MQTT contract and Python/Mosquitto/MySQL integration (Java Micronaut gateway rewrite PR in the repo is separated as collaborator/auxiliary scope).",
     architecture: [
       "Jetson Nano (YOLOv8 + TensorRT FP16)",
       "ByteTrack cart state machine",
       "Eclipse Mosquitto + RPi Edge Gateway (Python / Micronaut)",
       "MySQL transactional storage + Grafana dashboard"
+    ],
+    decisions: [
+      {
+        challenge: "Jetson Nano PyTorch latency (4.116 FPS) and duplicate checkout risk from cart occlusion or MQTT retries.",
+        why: "Converted YOLOv8s to TensorRT FP16 under identical benchmark conditions and kept pricing authority plus duplicate eventId guards on the Raspberry Pi Edge Gateway (MySQL transactions) rather than trusting edge payloads.",
+        verif: "Measured +24.9% E2E FPS and −18.6% p95 latency over 300 frames (30-frame warm-up isolated); thermal/power soak flagged as unverified."
+      }
     ],
     troubleshooting: [
       "[분석] Detection loss after cart occlusion → ADD confirmed by preserving track ID and motion direction; duplicates prevented by a re-entry lock after REMOVE",
@@ -643,6 +694,13 @@ window.projectsEn = {
       "NMEA Parser — lightweight $GPGGA comma-counting parser (extracts latitude/longitude/time/Fix)",
       "Coordinate Converter — DDMM.MMMMM → DD (atof/60) / DMS (dtostrf)",
       "PC TX — HW UART PD1, direct UDR0/UCSR0A register control (non-blocking high-speed transmit)"
+    ],
+    decisions: [
+      {
+        challenge: "TinyGPS++ memory overhead on 2KB RAM / 32KB Flash and electrical bus contention on shared HW UART pin 0 (CH340 vs GPS).",
+        why: "Replaced TinyGPS++ with a custom comma-counting $GPGGA parser (avoiding strtok empty-field skips) and physically separated PB4 bit-banged RX, PD1 HW UART TX and GPS RX NC.",
+        verif: "PlatformIO build measured −53.8% RAM (304B) and −59.9% Flash (5.3KB); verified <5m position accuracy against Google Maps in open-sky LOS."
+      }
     ],
     detailSections: [
       {
@@ -698,6 +756,13 @@ window.projectsEn = {
       "EventBridge → SNS Topic (fan-out) → Lambda trigger",
       "Lambda (Node.js) — event parsing + color branching + Slack Webhook POST",
       "Terraform modules: eventbridge / sns / lambda / cloudtrail / s3 / dynamodb (independent state per environment)"
+    ],
+    decisions: [
+      {
+        challenge: "Unnecessary Lambda invocations from noisy CloudTrail streams and maintenance overhead of per-event Lambdas/IAM roles.",
+        why: "Pre-filtered security events in EventBridge rules, consolidated fan-out onto a shared SNS topic + single Lambda, and isolated dev/prod Terraform state across modular IaC.",
+        verif: "Verified isolated dev/prod deploys and live Slack alerts; shared SNS structure reduced cost by ~12%."
+      }
     ],
     detailSections: [
       {

@@ -1581,6 +1581,7 @@
   </div>
 
   <script src="code-comments-en.js"></script>
+  <script src="profile-config.js"></script>
   <script src="projects-en.js"></script>
   <script src="i18n-projects.js"></script>
   <script>
@@ -1619,6 +1620,13 @@
           "디바이스 드라이버 — 읽기 범위 검사 및 Mutex 기반 공유 자원 접근 직렬화",
           "사용자 공간 API — 버퍼 정보·요청 조건 대조 및 실제 읽기 바이트 수 확인",
           "PC 테스트 앱 — 수신 길이·제공된 CRC32 검증 후 프레임·메타데이터 저장"
+        ],
+        "decisions": [
+          {
+            "challenge": "드라이버·HTTP API·PC 앱 다계층 중 프레임 손상 구간 불명확 및 저장 파일과 무결성 확인 파일의 혼동",
+            "why": "보드·네트워크 변수를 먼저 제거하기 위해 PC 클라이언트에 모의 응답 5종을 주입해 경계를 분리 — CRC 헤더 누락 시 비교를 건너뛰고 exit 0으로 저장되는 silent-save 결함을 재현성 있게 특정",
+            "verif": "모의 응답 5종(정상·21/24B 절단·CRC 불일치·HTTP 400·CRC 누락) 검증 완료 · 보드 DMA 복사 시간·프레임 일관성은 실물 시험 대상으로 분리"
+          }
         ],
         "verification": [
           "정상 응답 시 프레임 데이터·메타데이터 저장 확인",
@@ -1665,6 +1673,13 @@
           "마우스 체크박스 → TCP LED 명령 → 서버 응답 → 다이얼 → LED write (서버 경유 경로)",
           "SocketClient → Tab2 파서 → Tab3(LAMP/GAS) · Tab4 차트 · Tab5 SQLite",
           "WebCamThread(OpenCV) → COLOR / INTRUDER / GAS 메시지 → SocketClient"
+        ],
+        decisions: [
+          {
+            challenge: "/dev/ledkey 블로킹 read() 직접 호출 시 GUI 정지, 다기능 통합(TCP·SQLite·OpenCV) 과정의 스레드·프레이밍 리스크",
+            why: "별도 폴링 스레드 대신 QSocketNotifier로 fd 읽기 준비 이벤트를 Qt 메인 루프에 통합 — 스레드 동기화 복잡도를 낮추면서 GUI 응답성 유지, 커널 모듈(ledkey_dev.ko)은 insmod/dmesg로 호출 경로 교차 확인",
+            verif: "Major 230/0 적재·dmesg 확인 및 사후 코드 리뷰로 3개 개선 과제(TCP 줄바꿈 프레이밍·SQLite prepared query·OpenCV signal 분리) 문서화"
+          }
         ],
         detailSections: [
           {
@@ -1766,6 +1781,13 @@ else strColor = "NONE";`
         ],
         roleNote: "시험 설계 및 HIL 환경 구축 범위 완료. EVSE Runner 설치 및 OTA 실물 ECU 구동·상태 검증 미완료",
         architecture: ["Local Gateway Server", "Raspberry Pi HIL Runner", "STM32F446 BMS Controller", "STM32F429 EVSE Controller", "CAN Transceiver", "OTA Bootloader"],
+        decisions: [
+          {
+            challenge: "RPi 64-bit 커널(aarch64)·32-bit 유저스페이스(armhf) ABI 충돌 및 이전 CAN 프레임(charge_permit=1)을 신규 승인으로 오인하는 False-PASS",
+            why: "CI를 Ubuntu(정적/Host)와 RPi HIL(동적/하드웨어)로 분리해 하드웨어 비의존 결함을 먼저 차단하고, 단일 로그 대신 독립 SWRS/ICD 오라클·CAN 시퀀스·GPIO ODR 교차 판정 적용",
+            verif: "요구사항 36건 추적 매트릭스·Flash 경계 CI Gate 적용, 미검증 ECU 상태는 GAP으로 분리 기록"
+          }
+        ],
         detailSections: [
           {
             heading: "📋 소프트웨어 요구사항(SWRS) 및 테스트 명세화",
@@ -1860,6 +1882,13 @@ else strColor = "NONE";`
           "Service — 상보 필터, 지자기 Tilt Compensation, 상대 Roll/Pitch/Yaw 산출",
           "Application — FreeRTOS 6-Task 스케줄링, CLI 진단, Fail-Safe 상태 관리",
           "Actuation — SG90 ×3, float PWM 보간, 10°~170° Software Limit"
+        ],
+        decisions: [
+          {
+            challenge: "공유 I²C1 경합(HAL_BUSY), 50Hz Blocking printf로 인한 CLI 기아, CubeMX 코드 재생성 시 유저 로직 유실·순환 참조 위험",
+            why: "폴링 대신 EXTI Semaphore + I2C1 Mutex 및 타임아웃 9-Clock 수동 복구 적용. 단순 우선순위 상향만으로는 기아가 해소되지 않아 우선순위(32/29/27)+Text ≥100ms 제한+Binary(mon on) 경로 분리. CubeMX __weak 오버라이드·콜백 역전(cliSetCtrlHandler)으로 자동 생성 코드·하위 드라이버 격리",
+            verif: "20ms 주기 내 I²C 2.52ms(12.6%) 예산 산출, vApplicationStackOverflowHook(myTaskMag 0B) 포착, Qt_Gimbal 바이너리 모니터 연동 확인 (I²C Rise Time 실측·30분 회귀는 추후 보강 대상)"
+          }
         ],
         // === 핵심 구현 섹션 ===
         detailSections: [
@@ -2014,7 +2043,8 @@ void gimbalExecuteCombinedControl(void) {
         links: [
           ["Tech Blog 상세", "posts/stm32-gimbal-failsafe-architecture.html"],
           ["리소스 분석", "posts/stm32-gimbal-resource-analysis.html"],
-          ["GitHub", "https://github.com/KCCI-Ottogi/Gimbal_IMU_STM32F411"]
+          ["GitHub · Firmware", "https://github.com/KCCI-Ottogi/Gimbal_IMU_STM32F411"],
+          ["GitHub · Qt Monitor", "https://github.com/KCCI-Ottogi/Qt_Gimbal"]
         ]
       },
       rhythm: {
@@ -2074,6 +2104,13 @@ void gimbalExecuteCombinedControl(void) {
           "117-byte Formatter — Time/Alarm/Target/Temperature/Humidity/Fan ASCII frame",
           "FND — 4-mode MUX, 1ms digit scan, 4-digit full refresh 250Hz",
           "Integration Boundary — Motor/Rotary/RTC top hierarchy 미연결 또는 preset 상태"
+        ],
+        decisions: [
+          {
+            challenge: "점퍼선 RC 지연·비동기 입력의 1-bit shift(습도>100%), inout 1'b0 고정 무응답, UART TX 16-bit·16× baud 오류",
+            why: "소프트웨어 보정 대신 RTL 경계에서 2-Stage Synchronizer·단일 카운터 FSM·Open-Drain(1'bz)·5 Timeout 복귀를 적용하고 TX divider를 RX /16 oversampling과 분리해 근본 타이밍 결함 제거",
+            verif: "오실로스코프 파형·40-bit 원시 로그 검증, 문자당 비트 18→10(−44.4%) 교정 · Vivado Timing report 미확보 한계 명시"
+          }
         ],
         detailSections: [
           {
@@ -2220,6 +2257,13 @@ void gimbalExecuteCombinedControl(void) {
           "STM32F411RE(CMake 빌드·Bluetooth 연동) 스텝모터 자동 재고 보충(RESTOCK) 로직 구현"
         ],
         architecture: ["Arduino + ESP-01 Vending 1 & 2 (WiFi)", "RPi C Socket Server + MariaDB", "PHP Web Dashboard", "STM32F411RE Stock Manager (BT)"],
+        decisions: [
+          {
+            challenge: "Arduino(ESP-01 WiFi) 2대와 STM32F411RE(Bluetooth) 재고 장치 간 이기종 통신 충돌 및 DB 재고 불일치 위험",
+            why: "단말 프로토콜 차이를 Raspberry Pi POSIX C 소켓 서버(iot_server.c)와 Bluetooth 브리지(iot_client_bluetooth.c)로 분리 흡수하고 MariaDB 트랜잭션으로 재고 단일 상태 관리, STM32는 CMake(gcc-arm-none-eabi) 기반으로 빌드 구조화",
+            verif: "판매(−1)·입고(+1)·스텝모터 1회전=1개 보충 및 PHP 대시보드 End-to-End 연동 확인 (3개 GitHub 저장소)"
+          }
+        ],
         troubleshooting: [
           "[개선] AI 및 센서 이벤트가 동시다발적으로 발생할 때 통신 충돌 방지를 위한 프로토콜 정의",
           "[최적화] 다중 기기 통신 시 Database Query 부하 감소를 위한 트랜잭션 관리"
@@ -2302,7 +2346,15 @@ void gimbalExecuteCombinedControl(void) {
           "YOLOv8s FP16 TensorRT 변환 — 동일 영상·warm-up 30f·측정 300f 조건, CSV/JSON/tegrastats 벤치마크",
           "Raspberry Pi Edge Gateway(Mosquitto · Python/Java Micronaut · MySQL · Grafana · systemd/Docker) 연동 및 중복 eventId 방지 구현"
         ],
+        roleNote: "Jetson Nano YOLOv8·TensorRT FP16·ByteTrack 상태 머신·MQTT 계약 및 Python/Mosquitto/MySQL 연동 담당 (저장소 내 Java Micronaut 재구현 PR은 협업/보조 구현 범위로 구분)",
         architecture: ["Jetson Nano (YOLOv8 + TensorRT FP16)", "ByteTrack 장바구니 상태 머신", "Eclipse Mosquitto + RPi Edge Gateway (Python / Micronaut)", "MySQL 트랜잭션 저장 + Grafana 대시보드"],
+        decisions: [
+          {
+            challenge: "Jetson Nano PyTorch 추론 지연(4.116 FPS) 및 카트 가림·MQTT 재전송에 따른 중복 결제 이벤트 위험",
+            why: "동일 조건 TensorRT FP16 변환으로 추론 병목을 낮추고, 가격 조회·중복 eventId 차단을 Jetson이 아닌 Raspberry Pi Edge Gateway(MySQL 트랜잭션)로 분리해 엣지 단말 오류의 결제 전파 방지",
+            verif: "동일 영상 300-Frame(Warm-up 30f 분리) 기준 FPS +24.9%·p95 −18.6% 실측 · 장시간 열/전원 soak 시험은 미검증으로 분리"
+          }
+        ],
         troubleshooting: [
           "[분석] 카트 가림 후 검출 소실 → track ID·이동 방향 보존으로 ADD 확정, REMOVE 후 재진입 잠금으로 중복 방지",
           "[최적화] PyTorch FPS 4.116 → TensorRT FP16 FPS 5.140 (+24.9%), p95 260.244→211.846ms (−18.6%), backend 33.4% 감소",
@@ -2340,6 +2392,13 @@ void gimbalExecuteCombinedControl(void) {
           "NMEA Parser — $GPGGA 쉼표 카운팅 기반 경량 파서 (위도/경도/시간/Fix 추출)",
           "Coordinate Converter — DDMM.MMMMM → DD(atof/60) / DMS(dtostrf) 변환",
           "PC TX — HW UART PD1, UDR0/UCSR0A 레지스터 직접 제어 (논블로킹 고속 송신)"
+        ],
+        decisions: [
+          {
+            challenge: "2KB RAM·32KB Flash에서 TinyGPS++ 메모리 과점유 및 단일 HW UART(0번 핀) PC–GPS 전압 충돌",
+            why: "외부 라이브러리 대신 $GPGGA 쉼표 카운팅 커스텀 파서(strtok 빈 필드 버그 회피)와 PB4 Bit-banging RX / PD1 HW UART TX / GPS RX NC 물리 분리를 적용해 전기적 간섭 차단과 최소 메모리 동시 달성",
+            verif: "PlatformIO 빌드 실측 RAM −53.8%(304B)·Flash −59.9%(5.3KB), 옥상 LOS 환경 오차 5m 이내 Google Maps 대조"
+          }
         ],
         detailSections: [
           {
@@ -2402,6 +2461,13 @@ void gimbalExecuteCombinedControl(void) {
           "EventBridge → SNS Topic (팬아웃) → Lambda 트리거",
           "Lambda(Node.js) — 이벤트 파싱 + 색상 분기 + Slack Webhook POST",
           "Terraform modules: eventbridge / sns / lambda / cloudtrail / s3 / dynamodb (env별 독립 state)"
+        ],
+        decisions: [
+          {
+            challenge: "CloudTrail 대량 이벤트의 불필요 Lambda 호출 비용 및 이벤트별 개별 Lambda·IAM Role 관리 부담",
+            why: "필터링을 Lambda가 아닌 EventBridge Rule에서 선행하고 단일 SNS Topic·단일 Lambda 공통 구조 + 환경별 독립 Terraform state(dev/prod) 채택으로 비용·운영 복잡도 동시 절감",
+            verif: "dev/prod 격리 배포 및 실시간 Slack 알림 동작 확인, SNS 공통화로 비용 약 12% 절감"
+          }
         ],
         detailSections: [
           {
@@ -2481,113 +2547,54 @@ exports.handler = async (event) => {
       }
     };
 
-    /* ===== Role Track 프리셋 & 프로젝트 정렬 ===== */
-    const allProjectKeys = ['video', 'bmsota', 'gimbal', 'verilog', 'qtledkey', 'yolo', 'parking', 'vending', 'airdrum', 'store', 'rhythm', 'gps', 'awsslack'];
-    // 'cctv' — 비공개 처리
-    const TRACK_ORDER = {
-      all:      ['video', 'bmsota', 'gimbal', 'verilog'],
-      bsp:      ['video', 'qtledkey', 'bmsota', 'gimbal'],
-      driver:   ['video', 'qtledkey', 'gimbal', 'verilog'],
-      firmware: ['bmsota', 'gimbal', 'verilog', 'gps']
-    };
-    const TRACK_META = {
-      all: {
-        eyebrow: 'C / C++ · Embedded Linux · FreeRTOS',
-        lead_ko: '영상 SoC~PC 프레임 전달 경로 추적. Linux 드라이버·API 복사 길이 검증 및 테스트 앱 수신 오류 재현',
-        lead_en: 'I trace video frames from the SoC to a PC, check byte counts at the Linux driver and API boundary, and reproduce transfer errors in the test client.',
-        note_ko: 'URL 프리셋: ?track=bsp · ?track=driver · ?track=firmware',
-        note_en: 'Shareable presets: ?track=bsp · ?track=driver · ?track=firmware',
-        cases: [
-          { tag: 'LINUX / VIDEO', href: 'posts/frame-integrity.html', ko: '파일 저장과 프레임 무결성 분리 검증', en: 'Does a saved file prove the frame is intact?' },
-          { tag: 'CAN / HIL', href: 'posts/bms-fresh-ack-relay-troubleshooting.html', ko: '이전 CAN 응답의 신규 ACK 오인 차단', en: 'When a stale CAN message looks like a new ACK' },
-          { tag: 'STM32 / RTOS', href: 'posts/i2c-mutex-troubleshooting.html', ko: '2-센서 공유 I²C 버스 경합·Hang 해결', en: 'Sharing one I²C bus between two sensors' }
-        ]
-      },
-      bsp: {
-        eyebrow: 'Embedded Linux BSP · Kernel Driver · Bootloader / Flash · HIL',
-        lead_ko: 'Linux 문자 장치·크로스 컴파일·Flash 파티셔닝·HIL 검증 기반 보드~OS 경계 데이터 경로 증거 추적',
-        lead_en: 'From Linux character drivers and cross-compiled kernel modules to Flash partitioning and HIL verification, I trace board-to-OS boundaries with reproducible evidence.',
-        note_ko: 'BSP & Linux 포커스 — 드라이버 · 커널 모듈 · OTA/Flash · RTOS 우선 정렬',
-        note_en: 'BSP & Linux focus — Drivers · Kernel module · OTA/Flash · RTOS prioritized',
-        cases: [
-          { tag: 'LINUX / VIDEO', href: 'posts/frame-integrity.html', ko: '파일 저장과 프레임 무결성 분리 검증', en: 'Does a saved file prove the frame is intact?' },
-          { tag: 'LINUX / CHARDEV', href: 'posts/qt-ledkey-device-file-event-loop.html', ko: '/dev/ledkey · Qt 이벤트 루프 연동 분석', en: 'Connecting /dev/ledkey to the Qt event loop' },
-          { tag: 'FLASH / OTA', href: 'posts/evse-flash-overlap-troubleshooting.html', ko: 'EVSE Flash 파티션 경계 침범 분석', en: 'Tracing EVSE Flash partition overlap' }
-        ]
-      },
-      driver: {
-        eyebrow: 'Linux Device Driver · STM32 HAL / Register · I²C / UART / CAN',
-        lead_ko: 'open/read/ioctl 문자 장치 인터페이스~I²C 경합·9-Clock 복구·DHT11 1-Wire 타이밍 하드웨어 경계 디버깅',
-        lead_en: 'Debugging hardware boundaries from Linux character-device contracts (open/read/ioctl) to I²C bus contention, 9-clock recovery and 1-Wire timing.',
-        note_ko: 'Device Driver 포커스 — Linux 드라이버 · I²C/EXTI · 1-Wire/UART 우선 정렬',
-        note_en: 'Device Driver focus — Linux drivers · I²C/EXTI · 1-Wire/UART prioritized',
-        cases: [
-          { tag: 'LINUX / CHARDEV', href: 'posts/qt-ledkey-device-file-event-loop.html', ko: '/dev/ledkey · Qt 이벤트 루프 연동 분석', en: 'Connecting /dev/ledkey to the Qt event loop' },
-          { tag: 'LINUX / VIDEO', href: 'posts/frame-integrity.html', ko: '파일 저장과 프레임 무결성 분리 검증', en: 'Does a saved file prove the frame is intact?' },
-          { tag: 'STM32 / I²C', href: 'posts/i2c-mutex-troubleshooting.html', ko: '2-센서 공유 I²C 버스 경합·Hang 해결', en: 'Sharing one I²C bus between two sensors' }
-        ]
-      },
-      firmware: {
-        eyebrow: 'STM32 · FreeRTOS · Bare-metal C · OTA / CAN HIL · Verilog',
-        lead_ko: 'RTOS 시간 예산·OTA 전원 차단 방어·CAN/HIL 오라클 검증·Bare-metal 메모리 최적화 기반 실시간 제어 신뢰성 확보',
-        lead_en: 'Building reliable real-time firmware through RTOS timing budgets, power-loss-safe OTA design, CAN/HIL oracle checks and bare-metal memory optimization.',
-        note_ko: 'Firmware & HIL 포커스 — BMS OTA · FreeRTOS · Verilog · Bare-metal 우선 정렬',
-        note_en: 'Firmware & HIL focus — BMS OTA · FreeRTOS · Verilog · Bare-metal prioritized',
-        cases: [
-          { tag: 'CAN / HIL', href: 'posts/bms-fresh-ack-relay-troubleshooting.html', ko: '이전 CAN 응답의 신규 ACK 오인 차단', en: 'When a stale CAN message looks like a new ACK' },
-          { tag: 'OTA / POWER', href: 'posts/ota-power-loss-gap-troubleshooting.html', ko: 'OTA 전원 차단 부팅 불가 구간 차단', en: 'Closing the OTA power-loss brick window' },
-          { tag: 'RTOS / BUDGET', href: 'posts/stm32-gimbal-resource-analysis.html', ko: '20ms 제어 주기 I²C 12.6% 병목 분석', en: '12.6% I²C bottleneck inside a 20ms loop' }
-        ]
-      }
-    };
-
-    /* ===== BSP 4계층 스택 맵 데이터 ===== */
-    const PROJECT_LAYERS = {
-      video:    ['userspace', 'kernel', 'hw'],
-      qtledkey: ['userspace', 'kernel', 'boot'],
-      bmsota:   ['userspace', 'boot', 'hw'],
-      gimbal:   ['kernel', 'hw'],
-      verilog:  ['hw'],
-      yolo:     ['userspace', 'hw'],
-      parking:  ['userspace', 'hw'],
-      vending:  ['userspace', 'hw'],
-      airdrum:  ['userspace', 'hw'],
-      store:    ['userspace', 'hw'],
-      rhythm:   ['userspace'],
-      gps:      ['boot', 'hw'],
-      awsslack: ['userspace']
-    };
+    /* ===== 중앙 설정(profile-config.js) 연동 — 산업(Industry) · 분야(Track) 즉각 전환 ===== */
+    const CFG = window.PORTFOLIO_CONFIG;
+    const allProjectKeys = CFG.allProjectKeys;
+    const TRACK_META = CFG.tracks;
+    const INDUSTRY_META = CFG.industries;
+    const PROJECT_LAYERS = CFG.projectLayers;
     const LAYER_BADGE = { userspace: 'L4', kernel: 'L3', boot: 'L2', hw: 'L1' };
-    const LAYER_NOTES = {
-      userspace: [
-        { href: 'posts/frame-integrity.html', ko: '프레임 수신 길이·CRC 검증', en: 'Frame length & CRC checks' },
-        { href: 'posts/qt-tcp-framing-troubleshooting.html', ko: 'Qt TCP 프레이밍·SQLite', en: 'Qt TCP framing & SQLite' },
-        { href: 'posts/qt-opencv-thread-safety-troubleshooting.html', ko: 'Qt OpenCV 스레드 안전성', en: 'Qt OpenCV thread safety' }
-      ],
-      kernel: [
-        { href: 'posts/qt-ledkey-device-file-event-loop.html', ko: '/dev/ledkey × Qt 이벤트 루프', en: '/dev/ledkey × Qt event loop' },
-        { href: 'posts/i2c-mutex-troubleshooting.html', ko: 'I²C 공유 버스 Mutex 중재', en: 'Shared I²C Mutex arbitration' },
-        { href: 'posts/stm32-gimbal-failsafe-architecture.html', ko: 'FreeRTOS 6-Task · Fail-Safe', en: 'FreeRTOS 6-Task & Fail-Safe' }
-      ],
-      boot: [
-        { href: 'posts/evse-flash-overlap-troubleshooting.html', ko: 'EVSE Flash 파티션 경계 분석', en: 'EVSE Flash partition overlap' },
-        { href: 'posts/ota-power-loss-gap-troubleshooting.html', ko: 'OTA 전원 차단 부팅 불가 방어', en: 'OTA power-loss brick defense' },
-        { href: 'posts/stm32-gimbal-resource-analysis.html', ko: '512KB Flash OTA 파티셔닝', en: '512KB Flash OTA partitioning' }
-      ],
-      hw: [
-        { href: 'posts/fpga-dht11-uart-reliability.html', ko: 'FPGA DHT11 1-Wire · UART 8N1', en: 'FPGA DHT11 1-Wire & UART 8N1' },
-        { href: 'posts/bms-fresh-ack-relay-troubleshooting.html', ko: 'CAN Fresh ACK 릴레이 판정', en: 'CAN fresh-ACK relay criteria' },
-        { href: 'posts/usb-can-zero-frame-troubleshooting.html', ko: 'USB-CAN 0프레임 인프라 분리', en: 'USB-CAN zero-frame isolation' }
-      ]
-    };
+    const LAYER_NOTES = CFG.layerNotes;
 
-    function readTrackFromUrl() {
-      const t = new URLSearchParams(location.search).get('track');
-      return TRACK_ORDER[t] ? t : 'all';
+    function readUrlState() {
+      const p = new URLSearchParams(location.search);
+      const t = p.get('track');
+      const ind = p.get('industry');
+      return {
+        track: TRACK_META[t] ? t : (CFG.defaultTrack || 'all'),
+        industry: (ind && INDUSTRY_META[ind]) ? ind : (CFG.defaultIndustry || 'general')
+      };
     }
-    let activeTrack = readTrackFromUrl();
+    const initState = readUrlState();
+    let activeTrack = initState.track;
+    let activeIndustry = initState.industry;
     let activeLayer = null;
-    let mainProjects = TRACK_ORDER[activeTrack];
+
+    function resolveActiveProfile() {
+      const trackCfg = TRACK_META[activeTrack] || TRACK_META.all;
+      const indCfg = (activeIndustry !== 'general' && INDUSTRY_META[activeIndustry]) ? INDUSTRY_META[activeIndustry] : null;
+      // 특정 분야(track != all)를 직접 눌렀으면 track 우선, 기본(all)에서는 industry 프리셋 적용
+      if (indCfg && activeTrack === 'all') {
+        return {
+          order: indCfg.order,
+          eyebrow: indCfg.eyebrow,
+          lead_ko: indCfg.lead_ko,
+          lead_en: indCfg.lead_en,
+          cases: indCfg.cases,
+          industry: indCfg
+        };
+      }
+      return {
+        order: trackCfg.order,
+        eyebrow: trackCfg.eyebrow,
+        lead_ko: trackCfg.lead_ko,
+        lead_en: trackCfg.lead_en,
+        cases: trackCfg.cases,
+        industry: indCfg
+      };
+    }
+
+    let mainProjects = resolveActiveProfile().order;
     let subProjects = allProjectKeys.filter(k => !mainProjects.includes(k));
     let projectOrder = [...mainProjects, ...subProjects];
 
@@ -2668,13 +2675,21 @@ exports.handler = async (event) => {
 
     function renderTrackHeroAndNotes() {
       const lang = Site.getLanguage();
-      const meta = TRACK_META[activeTrack] || TRACK_META.all;
-      document.getElementById('hero-eyebrow').textContent = meta.eyebrow;
+      const profile = resolveActiveProfile();
+      const trackCfg = TRACK_META[activeTrack] || TRACK_META.all;
+      document.getElementById('hero-eyebrow').textContent = profile.eyebrow;
       const leadEl = document.getElementById('hero-lead');
-      leadEl.setAttribute('data-ko', meta.lead_ko);
-      leadEl.setAttribute('data-en', meta.lead_en);
-      leadEl.textContent = lang === 'en' ? meta.lead_en : meta.lead_ko;
-      document.getElementById('track-note').textContent = lang === 'en' ? meta.note_en : meta.note_ko;
+      leadEl.setAttribute('data-ko', profile.lead_ko);
+      leadEl.setAttribute('data-en', profile.lead_en);
+      leadEl.textContent = lang === 'en' ? profile.lead_en : profile.lead_ko;
+      const noteEl = document.getElementById('track-note');
+      if (profile.industry) {
+        const indLabel = lang === 'en' ? profile.industry.label_en : profile.industry.label_ko;
+        const resetLabel = lang === 'en' ? 'Reset' : '기본 보기';
+        noteEl.innerHTML = `<span class="industry-pill">${indLabel}<a href="index.html" id="industry-reset">${resetLabel}</a></span>`;
+      } else {
+        noteEl.textContent = lang === 'en' ? trackCfg.note_en : trackCfg.note_ko;
+      }
       document.querySelectorAll('#track-bar .track-btn').forEach(btn => {
         const on = btn.dataset.track === activeTrack;
         btn.classList.toggle('active', on);
@@ -2682,12 +2697,17 @@ exports.handler = async (event) => {
       });
       const casesEl = document.getElementById('hero-cases');
       casesEl.innerHTML = `<p class="eyebrow" data-ko="문제 해결 기록" data-en="Engineering notes">${lang === 'en' ? 'Engineering notes' : '문제 해결 기록'}</p>` +
-        meta.cases.map(c => `<a href="${c.href}"><span>${c.tag}</span><strong data-ko="${c.ko}" data-en="${c.en}">${lang === 'en' ? c.en : c.ko}</strong><b aria-hidden="true">↗</b></a>`).join('');
+        profile.cases.map(c => `<a href="${c.href}"><span>${c.tag}</span><strong data-ko="${c.ko}" data-en="${c.en}">${lang === 'en' ? c.en : c.ko}</strong><b aria-hidden="true">↗</b></a>`).join('');
+      const resumeHref = activeIndustry !== 'general' ? `resume.html?industry=${activeIndustry}` : 'resume.html';
+      ['hero-resume-link', 'contact-resume-link'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', resumeHref);
+      });
       Site.updateLanguageLinks();
     }
 
     function renderProjectGrids() {
-      mainProjects = TRACK_ORDER[activeTrack] || TRACK_ORDER.all;
+      mainProjects = resolveActiveProfile().order;
       subProjects = allProjectKeys.filter(k => !mainProjects.includes(k));
       projectOrder = [...mainProjects, ...subProjects];
       document.getElementById('project-count').textContent = '(' + subProjects.length + ')';
@@ -2854,6 +2874,17 @@ exports.handler = async (event) => {
       html += `<h3>${ui().arch}</h3>`;
       html += `<ul>${p.architecture.map(a => `<li>${a}</li>`).join('')}</ul>`;
 
+      /* 핵심 난관 · 해결 방법 및 선택 이유 (Engineering Decisions) */
+      if (p.decisions && p.decisions.length) {
+        html += `<h3 style="margin-top:26px">${ui().decisions}</h3>`;
+        html += `<div class="decision-list">${p.decisions.map(d => `
+          <div class="decision-card">
+            <div class="decision-row"><span class="decision-key">${ui().decChallenge}</span><span class="decision-val">${d.challenge}</span></div>
+            <div class="decision-row decision-row--why"><span class="decision-key">${ui().decWhy}</span><span class="decision-val">${d.why}</span></div>
+            <div class="decision-row decision-row--verif"><span class="decision-key">${ui().decVerif}</span><span class="decision-val">${d.verif}</span></div>
+          </div>`).join('')}</div>`;
+      }
+
       /* 핵심 구현 섹션 (detailSections) */
       if (p.detailSections && p.detailSections.length) {
         html += `<h3 style="margin-top:32px;font-size:18px;border-bottom:2px solid var(--line);padding-bottom:10px">${ui().detail}</h3>`;
@@ -2939,12 +2970,15 @@ exports.handler = async (event) => {
 
     function buildIndexUrl(overrides = {}) {
       const nextTrack = overrides.track !== undefined ? overrides.track : activeTrack;
+      const nextIndustry = overrides.industry !== undefined ? overrides.industry : activeIndustry;
       const nextProject = overrides.project !== undefined ? overrides.project : currentModalKey;
       const url = new URL(location.href);
       url.searchParams.delete('track');
+      url.searchParams.delete('industry');
       url.searchParams.delete('project');
       url.searchParams.delete('lang');
       if (overrides.includeLang) url.searchParams.set('lang', Site.getLanguage());
+      if (nextIndustry && nextIndustry !== 'general') url.searchParams.set('industry', nextIndustry);
       if (nextTrack && nextTrack !== 'all') url.searchParams.set('track', nextTrack);
       if (nextProject) url.searchParams.set('project', nextProject);
       return url;
@@ -3021,7 +3055,7 @@ exports.handler = async (event) => {
     }
 
     function setTrack(track, pushHistory = true) {
-      const next = TRACK_ORDER[track] ? track : 'all';
+      const next = TRACK_META[track] ? track : 'all';
       if (next === activeTrack) return;
       activeTrack = next;
       renderTrackHeroAndNotes();
@@ -3032,19 +3066,29 @@ exports.handler = async (event) => {
     }
 
     document.getElementById('track-bar').addEventListener('click', e => {
+      const resetLink = e.target.closest('#industry-reset');
+      if (resetLink) {
+        e.preventDefault();
+        activeIndustry = 'general';
+        activeTrack = 'all';
+        renderTrackHeroAndNotes();
+        renderProjectGrids();
+        try { history.pushState(null, '', buildIndexUrl({ industry: 'general', track: 'all' })); } catch (err) {}
+        return;
+      }
       const btn = e.target.closest('.track-btn');
       if (btn) setTrack(btn.dataset.track, true);
     });
 
     window.addEventListener('popstate', () => {
-      const params = new URLSearchParams(location.search);
-      const urlTrack = TRACK_ORDER[params.get('track')] ? params.get('track') : 'all';
-      if (urlTrack !== activeTrack) {
-        activeTrack = urlTrack;
+      const s = readUrlState();
+      if (s.track !== activeTrack || s.industry !== activeIndustry) {
+        activeTrack = s.track;
+        activeIndustry = s.industry;
         renderTrackHeroAndNotes();
         renderProjectGrids();
       }
-      const urlProject = params.get('project');
+      const urlProject = new URLSearchParams(location.search).get('project');
       if (urlProject && (urlProject === 'all' || projects[urlProject])) {
         openModal(urlProject, false);
       } else if (currentModalKey) {

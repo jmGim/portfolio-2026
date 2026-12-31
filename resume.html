@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <script src="site-common.js"></script>
+  <script src="profile-config.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jongmin Kim — Resume | Embedded Linux BSP, Device Driver &amp; Firmware</title>
   <meta name="description" content="1-Page ATS resume of Jongmin Kim — Embedded Linux BSP, Device Driver, RTOS Firmware and HIL Verification." />
@@ -191,6 +192,7 @@
         ],
         categories: [
           {
+            id: 'bsp',
             label: 'Embedded Linux BSP & Device Driver',
             items: [
               {
@@ -218,6 +220,7 @@
             ]
           },
           {
+            id: 'fw',
             label: 'MCU Firmware, RTOS & Hardware Timing',
             items: [
               {
@@ -245,6 +248,7 @@
             ]
           },
           {
+            id: 'verif',
             label: 'System Verification, HIL & Edge Integration',
             items: [
               {
@@ -289,6 +293,7 @@
         ],
         categories: [
           {
+            id: 'bsp',
             label: 'Embedded Linux BSP · Device Driver',
             items: [
               {
@@ -316,6 +321,7 @@
             ]
           },
           {
+            id: 'fw',
             label: 'MCU Firmware · RTOS · Hardware Timing',
             items: [
               {
@@ -343,6 +349,7 @@
             ]
           },
           {
+            id: 'verif',
             label: 'System Verification · HIL · Edge Integration',
             items: [
               {
@@ -376,10 +383,25 @@
       }
     };
 
+    function resolveIndustryPreset() {
+      const cfg = window.PORTFOLIO_CONFIG || {};
+      const ind = new URLSearchParams(location.search).get('industry') || cfg.defaultIndustry || 'general';
+      return (ind !== 'general' && cfg.industries && cfg.industries[ind]) ? cfg.industries[ind] : null;
+    }
+
+    function getOrderedCategories(d, ind) {
+      if (!ind || !ind.resumeCategoryOrder) return d.categories;
+      const byId = Object.fromEntries(d.categories.map(c => [c.id, c]));
+      return ind.resumeCategoryOrder.map(id => byId[id]).filter(Boolean);
+    }
+
     function renderResume() {
       const lang = Site.getLanguage();
       const en = lang === 'en';
       const d = RESUME_DATA[lang];
+      const ind = resolveIndustryPreset();
+      const summaryText = ind ? (en ? ind.resumeSummary_en : ind.resumeSummary_ko) : d.summary;
+      const orderedCats = getOrderedCategories(d, ind);
       document.title = en
         ? 'Jongmin Kim — Resume | Embedded Linux BSP, Device Driver & Firmware'
         : '김종민 — 이력서 | Embedded Linux BSP · Device Driver · Firmware';
@@ -389,7 +411,7 @@
       document.getElementById('print-btn').textContent = en ? 'Print / Save PDF' : '인쇄 / PDF 저장';
       document.getElementById('copy-ats-btn').textContent = en ? 'Copy ATS Text' : 'ATS 텍스트 복사';
 
-      const categoriesHtml = d.categories.map(cat => `
+      const categoriesHtml = orderedCats.map(cat => `
         <div class="cat-block">
           <div class="cat-label">${cat.label}</div>
           ${cat.items.map(p => {
@@ -424,7 +446,7 @@
 
         <section class="cv-sec">
           <h2>${en ? 'Summary' : '요약'}</h2>
-          <p class="cv-summary">${d.summary}</p>
+          <p class="cv-summary">${summaryText}</p>
         </section>
 
         <section class="cv-sec">
@@ -455,6 +477,9 @@
     function buildPlainAtsText() {
       const lang = Site.getLanguage();
       const d = RESUME_DATA[lang];
+      const ind = resolveIndustryPreset();
+      const summaryText = ind ? (lang === 'en' ? ind.resumeSummary_en : ind.resumeSummary_ko) : d.summary;
+      const orderedCats = getOrderedCategories(d, ind);
       const lines = [
         d.name,
         d.role,
@@ -462,14 +487,14 @@
         d.mobility,
         '',
         'SUMMARY',
-        d.summary,
+        summaryText,
         '',
         'TECHNICAL SKILLS',
         ...d.skills.map(([k, v]) => `- ${k}: ${v}`),
         '',
         'SELECTED PROJECTS'
       ];
-      d.categories.forEach(cat => {
+      orderedCats.forEach(cat => {
         lines.push(`[${cat.label}]`);
         cat.items.forEach(p => {
           lines.push(`${p.title} (${p.period}) — ${p.stack}`);

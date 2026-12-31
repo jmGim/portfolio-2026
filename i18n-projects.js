@@ -14,6 +14,8 @@ const UI = {
     notesCount: n => `📝 기술 기록 ${n}건`,
     layerNotesLabel: '연관 기술 기록:',
     role: '💼 담당 역할', arch: '🏗️ 시스템 구성',
+    decisions: '🎯 난관 · 해결 방법 및 선택 이유',
+    decChallenge: '난관', decWhy: '해결 · 이유', decVerif: '검증 · 경계',
     detail: '📌 핵심 구현 및 동작 원리', verif: '📊 동작 조건 및 검증 근거',
     ts: '🔧 트러블 슈팅 (Troubleshooting)', tsSimple: '🔧 트러블슈팅 / 오차 검증 경험',
     symptom: '증상:', cause: '원인 분석:', fix: '해결 및 개선:',
@@ -30,6 +32,8 @@ const UI = {
     notesCount: n => `📝 ${n} ${n === 1 ? 'Note' : 'Notes'}`,
     layerNotesLabel: 'Related notes:',
     role: '💼 Role & Responsibilities', arch: '🏗️ System Architecture',
+    decisions: '🎯 Key Challenges, Solutions & Trade-off Rationale',
+    decChallenge: 'Challenge', decWhy: 'Fix & Why', decVerif: 'Verification',
     detail: '📌 Key Implementation & How It Works', verif: '📊 Operating Conditions & Verification',
     ts: '🔧 Troubleshooting', tsSimple: '🔧 Troubleshooting / Error Verification',
     symptom: 'Symptom:', cause: 'Root Cause:', fix: 'Fix & Improvement:',
@@ -58,6 +62,7 @@ function localizeProject(key) {
   const mergeByIndex = (base, over) => base.map((x, i) => Object.assign({}, x, (over && over[i]) || {}));
   if (e.detailSections && p.detailSections) o.detailSections = mergeByIndex(p.detailSections, e.detailSections);
   if (e.troubleDetail && p.troubleDetail) o.troubleDetail = mergeByIndex(p.troubleDetail, e.troubleDetail);
+  if (e.decisions && p.decisions) o.decisions = mergeByIndex(p.decisions, e.decisions);
   if (e.snapshot && p.snapshot) o.snapshot = Object.assign({}, p.snapshot, e.snapshot);
   if (e.links && p.links) o.links = p.links.map(([l, u], i) => [e.links[i] || l, u]);
   return o;
